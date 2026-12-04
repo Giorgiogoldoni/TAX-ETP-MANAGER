@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "fetched_at": "2026-12-03T21:26:08+00:00",
+  "fetched_at": "2026-12-04T10:58:51+00:00",
   "start": "2024-01-01",
   "latest_date": "2026-12-03",
   "status": "ok",
@@ -4454,10 +4454,16 @@
           "close": 739.57000732,
           "quote_close": 739.57000732,
           "quote_currency": "EUR"
+        },
+        {
+          "date": "2026-12-04",
+          "close": 735.92999268,
+          "quote_close": 735.92999268,
+          "quote_currency": "EUR"
         }
       ],
       "first_date": "2024-01-02",
-      "last_date": "2026-12-03",
+      "last_date": "2026-12-04",
       "fx_missing_rows": 0
     },
     "V_TECH": {
@@ -8909,10 +8915,16 @@
           "close": 59.34999847,
           "quote_close": 59.34999847,
           "quote_currency": "EUR"
+        },
+        {
+          "date": "2026-12-04",
+          "close": 58.34000015,
+          "quote_close": 58.34000015,
+          "quote_currency": "EUR"
         }
       ],
       "first_date": "2024-01-02",
-      "last_date": "2026-12-03",
+      "last_date": "2026-12-04",
       "fx_missing_rows": 0
     },
     "V_EU": {
@@ -13358,10 +13370,16 @@
           "close": 107.30000305,
           "quote_close": 107.30000305,
           "quote_currency": "EUR"
+        },
+        {
+          "date": "2026-12-04",
+          "close": 107.41999817,
+          "quote_close": 107.41999817,
+          "quote_currency": "EUR"
         }
       ],
       "first_date": "2024-01-02",
-      "last_date": "2026-12-03",
+      "last_date": "2026-12-04",
       "fx_missing_rows": 0
     },
     "V_EM": {
@@ -17813,10 +17831,16 @@
           "close": 77.93399811,
           "quote_close": 77.93399811,
           "quote_currency": "EUR"
+        },
+        {
+          "date": "2026-12-04",
+          "close": 76.33799744,
+          "quote_close": 76.33799744,
+          "quote_currency": "EUR"
         }
       ],
       "first_date": "2024-01-02",
-      "last_date": "2026-12-03",
+      "last_date": "2026-12-04",
       "fx_missing_rows": 0
     },
     "V_TB": {
@@ -23018,14 +23042,21 @@
         },
         {
           "date": "2026-12-03",
-          "close": 113.55950422,
+          "close": 113.29658709,
           "quote_close": 122.86000061,
           "quote_currency": "USD",
-          "eurusd": 1.08189976
+          "eurusd": 1.08441043
+        },
+        {
+          "date": "2026-12-04",
+          "close": 113.79916215,
+          "quote_close": 122.87999725,
+          "quote_currency": "USD",
+          "eurusd": 1.07979703
         }
       ],
       "first_date": "2024-01-02",
-      "last_date": "2026-12-03",
+      "last_date": "2026-12-04",
       "fx_missing_rows": 0
     },
     "V_IG": {
@@ -27477,10 +27508,16 @@
           "close": 162.50999451,
           "quote_close": 162.50999451,
           "quote_currency": "EUR"
+        },
+        {
+          "date": "2026-12-04",
+          "close": 162.88000488,
+          "quote_close": 162.88000488,
+          "quote_currency": "EUR"
         }
       ],
       "first_date": "2024-01-02",
-      "last_date": "2026-12-03",
+      "last_date": "2026-12-04",
       "fx_missing_rows": 0
     },
     "V_EMB": {
@@ -37137,14 +37174,21 @@
         },
         {
           "date": "2026-12-03",
-          "close": 10.14142022,
+          "close": 10.11794043,
           "quote_close": 10.97200012,
           "quote_currency": "USD",
-          "eurusd": 1.08189976
+          "eurusd": 1.08441043
+        },
+        {
+          "date": "2026-12-04",
+          "close": 9.96483592,
+          "quote_close": 10.76000023,
+          "quote_currency": "USD",
+          "eurusd": 1.07979703
         }
       ],
       "first_date": "2024-01-02",
-      "last_date": "2026-12-03",
+      "last_date": "2026-12-04",
       "fx_missing_rows": 0
     },
     "V_WORLD": {
@@ -41596,10 +41640,16 @@
           "close": 130.92999268,
           "quote_close": 130.92999268,
           "quote_currency": "EUR"
+        },
+        {
+          "date": "2026-12-04",
+          "close": 130.42999268,
+          "quote_close": 130.42999268,
+          "quote_currency": "EUR"
         }
       ],
       "first_date": "2024-01-02",
-      "last_date": "2026-12-03",
+      "last_date": "2026-12-04",
       "fx_missing_rows": 0
     }
   },
