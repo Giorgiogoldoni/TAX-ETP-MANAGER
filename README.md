@@ -68,7 +68,7 @@ Strumento di supporto informativo, non consulenza finanziaria o fiscale personal
 
 ## Audit triennale e rotazione dinamica
 
-Il workflow estende lo storico prezzi dal **1 gennaio 2020**, così da disporre di quasi due anni di riscaldamento e testare esattamente il triennio **7 dicembre 2023 – 7 dicembre 2026**. Esegue anche `scripts/calculate_dynamic_rotation.py` e pubblica `data/dynamic_rotation.json`.
+Il workflow estende lo storico prezzi dal **1 gennaio 2020**, così da disporre di quasi due anni di riscaldamento e testare il triennio dal **7 dicembre 2023** fino all'ultima chiusura disponibile. Esegue anche `scripts/calculate_dynamic_rotation.py` e pubblica `data/dynamic_rotation.json`.
 
 Il motore confronta tre varianti:
 1. **Rotazione mensile a pesi uguali:** massimo cinque strumenti, 20% ciascuno; liquidità residua se i candidati sono meno di cinque.
