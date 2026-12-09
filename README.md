@@ -48,6 +48,17 @@ La dashboard legge file JSON versionati nel repository. In questa prima fase non
 4. Ranking dinamico e proposte di rotazione.
 5. Simulatore fiscale delle operazioni candidate.
 
+
+## Rendimenti dei portafogli modello e tracciamento pesi
+
+Il workflow `update-history.yml`, dopo l'aggiornamento dello storico prezzi, esegue anche `scripts/calculate_portfolio_performance.py` e aggiorna:
+
+- `data/portfolio_performance.json`: rendimenti cumulati, CAGR, volatilità annualizzata, massimo drawdown, Sharpe con tasso privo di rischio pari a zero e serie Base 100 per ciascun portafoglio.
+- `data/target_changes.json`: baseline delle allocazioni e registro delle successive variazioni di composizione e peso.
+- La dashboard mostra un grafico comparativo dei quattro portafogli, normalizzato a Base 100 sulle sole date comuni a tutti gli strumenti.
+
+**Metodo:** investimento iniziale sui pesi obiettivo, buy-and-hold senza ribilanciamenti; prezzo rettificato quando disponibile, altrimenti chiusura; liquidità a rendimento zero. Non vengono interpolati prezzi mancanti. I costi, le imposte e le commissioni sono esclusi. Le simulazioni non rappresentano il rendimento del conto reale. Il registro delle variazioni parte dalla prima baseline generata dal nuovo motore: non ricostruisce retroattivamente le modifiche precedenti.
+
 ## Avvertenza
 
 Strumento di supporto informativo, non consulenza finanziaria o fiscale personalizzata. Le regole fiscali vanno verificate con l'intermediario o un professionista. Non inserire credenziali, dati bancari o documenti personali nel repository pubblico.
