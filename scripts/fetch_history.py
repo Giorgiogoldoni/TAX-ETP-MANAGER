@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download daily closing prices from 2026-01-01 for portfolio instruments."""
+"""Download daily closing prices from 2020-01-01 for portfolio instruments."""
 import json
 import os
 import urllib.request
@@ -14,7 +14,7 @@ OUT = ROOT / "data" / "history.json"
 WATCHLIST = ROOT / "data" / "watchlist.json"
 INSTRUMENTS = ROOT / "data" / "instruments.json"
 TARGETS = ROOT / "data" / "targets.json"
-START = "2026-01-01"
+START = "2020-01-01"
 END = (date.today() + timedelta(days=1)).isoformat()
 
 # Prefer EUR trading lines. A candidate is accepted only when it returns
