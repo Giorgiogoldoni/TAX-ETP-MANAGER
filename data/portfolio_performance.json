@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T13:23:39+00:00",
-  "source_history_fetched_at": "2026-12-09T13:23:36+00:00",
+  "generated_at": "2026-12-09T18:56:17+00:00",
+  "source_history_fetched_at": "2026-12-09T18:56:13+00:00",
   "source_history_latest_date": "2026-12-09",
   "source": "Yahoo Finance chart history",
   "methodology": {
@@ -159,12 +159,12 @@
       "start_date": "2026-12-02",
       "end_date": "2026-12-09",
       "sessions": 6,
-      "total_return_pct": -1.3741,
-      "cagr_pct": -51.4201,
-      "annualized_volatility_pct": 11.3461,
+      "total_return_pct": -1.0228,
+      "cagr_pct": -41.5175,
+      "annualized_volatility_pct": 12.5059,
       "max_drawdown_pct": -2.0851,
-      "sharpe_rf0": -6.0922,
-      "final_index": 98.6259,
+      "sharpe_rf0": -4.0889,
+      "final_index": 98.9772,
       "cash_weight": 0,
       "components": [
         {
@@ -172,64 +172,64 @@
           "name": "iShares Core S&P 500 UCITS ETF USD (Acc)",
           "weight": 28.0,
           "price_field": "adjclose",
-          "return_pct": -2.5739,
-          "contribution_pp": -0.7207
+          "return_pct": -2.2255,
+          "contribution_pp": -0.6231
         },
         {
           "ticker": "SMEA",
           "name": "iShares Core MSCI Europe UCITS ETF EUR (Acc)",
           "weight": 17.0,
           "price_field": "adjclose",
-          "return_pct": -0.3172,
-          "contribution_pp": -0.0539
+          "return_pct": -0.0373,
+          "contribution_pp": -0.0063
         },
         {
           "ticker": "SJPA",
           "name": "iShares Core MSCI Japan IMI UCITS ETF",
           "weight": 8.0,
           "price_field": "adjclose",
-          "return_pct": -2.3384,
-          "contribution_pp": -0.1871
+          "return_pct": -1.6919,
+          "contribution_pp": -0.1354
         },
         {
           "ticker": "XMME",
           "name": "Xtrackers MSCI Emerging Markets UCITS ETF 1C",
           "weight": 17.0,
           "price_field": "adjclose",
-          "return_pct": -2.4856,
-          "contribution_pp": -0.4225
+          "return_pct": -1.8505,
+          "contribution_pp": -0.3146
         },
         {
           "ticker": "IWQU",
           "name": "iShares Edge MSCI World Quality Factor UCITS ETF (Acc)",
           "weight": 10.0,
           "price_field": "adjclose",
-          "return_pct": -1.6995,
-          "contribution_pp": -0.17
+          "return_pct": -1.4901,
+          "contribution_pp": -0.149
         },
         {
           "ticker": "CEMK",
           "name": "iShares € Govt Bond 0-1yr UCITS ETF",
           "weight": 10.0,
           "price_field": "adjclose",
-          "return_pct": 0.0273,
-          "contribution_pp": 0.0027
+          "return_pct": 0.0741,
+          "contribution_pp": 0.0074
         },
         {
           "ticker": "XBLC",
           "name": "Xtrackers II EUR Corporate Bond UCITS ETF 1C",
           "weight": 5.0,
           "price_field": "adjclose",
-          "return_pct": 0.4,
-          "contribution_pp": 0.02
+          "return_pct": 0.4492,
+          "contribution_pp": 0.0225
         },
         {
           "ticker": "SGLN",
           "name": "iShares Physical Gold ETC",
           "weight": 5.0,
           "price_field": "adjclose",
-          "return_pct": 3.1466,
-          "contribution_pp": 0.1573
+          "return_pct": 3.515,
+          "contribution_pp": 0.1757
         }
       ]
     },
@@ -240,14 +240,14 @@
       "targets_as_of": "2026-11-18",
       "status": "ok",
       "start_date": "2020-01-02",
-      "end_date": "2026-12-08",
-      "sessions": 1764,
-      "total_return_pct": 101.0655,
-      "cagr_pct": 10.6006,
-      "annualized_volatility_pct": 15.394,
+      "end_date": "2026-12-09",
+      "sessions": 1765,
+      "total_return_pct": 102.2927,
+      "cagr_pct": 10.6933,
+      "annualized_volatility_pct": 15.3911,
       "max_drawdown_pct": -33.5719,
-      "sharpe_rf0": 0.7261,
-      "final_index": 201.0655,
+      "sharpe_rf0": 0.7315,
+      "final_index": 202.2927,
       "cash_weight": 0,
       "components": [
         {
@@ -255,56 +255,56 @@
           "name": "iShares J.P. Morgan $ EM Bond UCITS ETF EUR (Dist)",
           "weight": 3.31,
           "price_field": "adjclose",
-          "return_pct": 8.063,
-          "contribution_pp": 0.2669
+          "return_pct": 8.3464,
+          "contribution_pp": 0.2763
         },
         {
           "ticker": "HYLD",
           "name": "iShares Global High Yield Corp Bond UCITS ETF EUR (Dist)",
           "weight": 3.72,
           "price_field": "adjclose",
-          "return_pct": 25.5711,
-          "contribution_pp": 0.9512
+          "return_pct": 25.7817,
+          "contribution_pp": 0.9591
         },
         {
           "ticker": "EROX",
           "name": "State Street SPDR MSCI Europe UCITS ETF",
           "weight": 18.32,
           "price_field": "adjclose",
-          "return_pct": 87.2127,
-          "contribution_pp": 15.9774
+          "return_pct": 87.9491,
+          "contribution_pp": 16.1123
         },
         {
           "ticker": "CSSPX",
           "name": "iShares Core S&P 500 UCITS ETF EUR (Acc)",
           "weight": 21.99,
           "price_field": "adjclose",
-          "return_pct": 149.185,
-          "contribution_pp": 32.8058
+          "return_pct": 150.7142,
+          "contribution_pp": 33.1421
         },
         {
           "ticker": "SWDA",
           "name": "iShares Core MSCI World UCITS ETF EUR (Acc)",
           "weight": 31.14,
           "price_field": "adjclose",
-          "return_pct": 124.9868,
-          "contribution_pp": 38.9209
+          "return_pct": 126.3446,
+          "contribution_pp": 39.3437
         },
         {
           "ticker": "EIMI",
           "name": "iShares Core MSCI EM IMI UCITS ETF",
           "weight": 8.82,
           "price_field": "adjclose",
-          "return_pct": 60.0438,
-          "contribution_pp": 5.2959
+          "return_pct": 62.1218,
+          "contribution_pp": 5.4791
         },
         {
           "ticker": "SMCX",
           "name": "State Street SPDR MSCI Europe Small Cap UCITS ETF",
           "weight": 12.7,
           "price_field": "adjclose",
-          "return_pct": 53.9176,
-          "contribution_pp": 6.8475
+          "return_pct": 54.9623,
+          "contribution_pp": 6.9802
         }
       ]
     }
