@@ -80,3 +80,6 @@ L'universo dinamico include esclusivamente strumenti marcati `unleveraged` in `d
 I quattro portafogli statici esistenti sono mantenuti come benchmark buy-and-hold. L'audit riporta rendimento totale, CAGR, volatilità annualizzata, massimo drawdown, Sharpe a tasso zero, turnover e una sensibilità netta ipotetica con costo di 10 bps per turnover. Nessuna interpolazione dei prezzi; i giorni di chiusura del singolo mercato non generano rendimento per quello strumento. Costi effettivi, spread, imposte e commissioni non sono inclusi. Se un benchmark non dispone dello storico necessario, viene marcato incompleto anziché ricostruito.
 
 **Nota:** l'estensione a cinque anni è subordinata al completamento del primo download storico da Yahoo Finance. Finché il nuovo workflow non termina, la dashboard può mostrare l'audit come non ancora disponibile. I risultati sono simulazioni e non performance di un conto reale.
+
+
+**Limiti dell'audit storico:** l'universo dinamico deriva dall'anagrafica attuale e non ricostruisce le disponibilità storiche degli strumenti (possibile survivorship bias). I portafogli statici sono pesi obiettivo attuali riapplicati al passato, non registrazioni di portafogli realmente detenuti nel 2021. La comparazione va quindi letta come test metodologico esplorativo, non come prova di rendimento ottenibile ex ante.
