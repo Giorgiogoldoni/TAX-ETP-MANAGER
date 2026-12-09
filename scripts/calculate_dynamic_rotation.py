@@ -75,8 +75,10 @@ def signal(ticker, day, prices, date_lists):
         return None
     vals = [x[1] for x in rows]
     close = vals[idx]
+    ma20 = sum(vals[idx-19:idx+1]) / 20
     ma38 = sum(vals[idx-37:idx+1]) / 38
     ma200 = sum(vals[idx-199:idx+1]) / 200
+    roc20 = close / vals[idx-20] - 1
     roc38 = close / vals[idx-38] - 1
     roc63 = close / vals[idx-63] - 1
     roc126 = close / vals[idx-126] - 1
@@ -90,16 +92,21 @@ def signal(ticker, day, prices, date_lists):
     dd63 = close/peak63-1
     momentum = 0.40*roc63 + 0.35*roc126 + 0.25*roc252
     return {
-        "close": close, "ma38": ma38, "ma200": ma200, "roc38": roc38,
+        "close": close, "ma20": ma20, "ma38": ma38, "ma200": ma200,
+        "roc20": roc20, "roc38": roc38,
         "roc63": roc63, "roc126": roc126, "roc252": roc252,
         "vol20": vol20, "dd63": dd63, "momentum": momentum
     }
 
-def rank_candidates(day, universe, prices, date_lists, strict=False):
+def rank_candidates(day, universe, prices, date_lists, strict=False, filter_mode="base"):
     candidates = []
     for ticker in universe:
         s = signal(ticker, day, prices, date_lists)
         if not s or s["close"] <= s["ma200"] or s["roc38"] <= 0:
+            continue
+        if filter_mode == "roc20" and s["roc20"] <= 0:
+            continue
+        if filter_mode == "ma20_38" and (s["close"] <= s["ma20"] or s["close"] <= s["ma38"]):
             continue
         if strict and (s["roc63"] <= 0 or s["vol20"] > 0.40 or s["dd63"] < -0.18):
             continue
@@ -108,8 +115,10 @@ def rank_candidates(day, universe, prices, date_lists, strict=False):
 
 def assign_weights(ranked, mode):
     selected = ranked[:MAX_HOLDINGS]
-    if mode == "equal":
+    if mode in ("equal", "roc20", "ma20_38"):
         raw = [20.0] * len(selected)
+    elif mode == "momentum_guard":
+        raw = [20.0 if x["roc20"] > 0 else 10.0 for x in selected]
     else:
         raw = [30.0,25.0,20.0,15.0,10.0][:len(selected)]
     total = sum(raw)
@@ -154,8 +163,9 @@ def main():
     for i,day in enumerate(all_dates):
         if day >= "2020-12-01":
             month_ends[day[:7]] = (i,day)
-    schedules = {"equal":{}, "modulated":{}, "strict":{}}
-    rebalance_log = {"equal":[], "modulated":[], "strict":[]}
+    modes = ("equal", "modulated", "strict", "roc20", "ma20_38", "momentum_guard")
+    schedules = {mode:{} for mode in modes}
+    rebalance_log = {mode:[] for mode in modes}
     first_audit_idx = bisect.bisect_left(all_dates, AUDIT_START)
     if first_audit_idx == 0 or first_audit_idx >= len(all_dates):
         raise SystemExit("Impossibile inizializzare il portafoglio all'inizio del quinquennio.")
@@ -163,7 +173,13 @@ def main():
     initial_signal_day = all_dates[first_audit_idx-1]
     initial_ranked = rank_candidates(initial_signal_day, universe, prices, date_lists, False)
     initial_strict = rank_candidates(initial_signal_day, universe, prices, date_lists, True)
-    for mode, candidates in (("equal",initial_ranked),("modulated",initial_ranked),("strict",initial_strict)):
+    initial_candidates = {
+        "equal": initial_ranked, "modulated": initial_ranked, "strict": initial_strict,
+        "roc20": rank_candidates(initial_signal_day, universe, prices, date_lists, filter_mode="roc20"),
+        "ma20_38": rank_candidates(initial_signal_day, universe, prices, date_lists, filter_mode="ma20_38"),
+        "momentum_guard": initial_ranked
+    }
+    for mode, candidates in initial_candidates.items():
         weights = assign_weights(candidates, mode)
         schedules[mode][first_audit_day] = weights
         rebalance_log[mode].append({
@@ -182,7 +198,13 @@ def main():
             continue
         ranked = rank_candidates(day, universe, prices, date_lists, False)
         strict_ranked = rank_candidates(day, universe, prices, date_lists, True)
-        for mode, candidates in (("equal",ranked),("modulated",ranked),("strict",strict_ranked)):
+        candidates_by_mode = {
+            "equal": ranked, "modulated": ranked, "strict": strict_ranked,
+            "roc20": rank_candidates(day, universe, prices, date_lists, filter_mode="roc20"),
+            "ma20_38": rank_candidates(day, universe, prices, date_lists, filter_mode="ma20_38"),
+            "momentum_guard": ranked
+        }
+        for mode, candidates in candidates_by_mode.items():
             weights = assign_weights(candidates, mode)
             schedules[mode][next_day] = weights
             rebalance_log[mode].append({
@@ -322,7 +344,15 @@ def main():
 
     variants = []
     variant_series = {}
-    for mode,label in (("equal","Rotazione mensile · pesi uguali"),("modulated","Rotazione mensile · pesi modulati"),("strict","Rotazione modulata · filtro rischio severo")):
+    labels = {
+        "equal":"Rotazione mensile · pesi uguali",
+        "modulated":"Rotazione mensile · pesi modulati",
+        "strict":"Rotazione modulata · filtro rischio severo",
+        "roc20":"SPERIMENTALE · filtro ROC20 positivo",
+        "ma20_38":"SPERIMENTALE · prezzo sopra MA20 e MA38",
+        "momentum_guard":"SPERIMENTALE · dimezza peso con ROC20 negativo"
+    }
+    for mode,label in labels.items():
         ds, gross_values, turnover, count, _ = simulate_integer_portfolio(mode, 0)
         nds, net_values, net_turnover, _, monthly_rows = simulate_integer_portfolio(mode, COST_BPS)
         if len(gross_values) < 2 or len(net_values) != len(gross_values):
