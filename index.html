@@ -70,6 +70,8 @@ table{width:100%;border-collapse:collapse;font-size:13px;min-width:650px}th,td{t
 
 <section class="panel performance-panel" id="portfolio-comparison"><div class="head"><div><h2>Confronto rendimenti dei quattro portafogli</h2><div class="hint">Base 100 · stessi giorni di mercato · pesi iniziali buy-and-hold</div></div><span class="muted" id="comparison-period">—</span></div><svg id="portfolio-comparison-chart" class="performance-chart" viewBox="0 0 1100 360" role="img" aria-label="Grafico comparativo dei quattro portafogli modello"></svg><div id="portfolio-comparison-legend" class="performance-legend"></div><div style="overflow-x:auto"><table class="contribution-table"><thead><tr><th>Portafoglio</th><th>Rendimento</th><th>CAGR</th><th>Volatilità</th><th>Max drawdown</th></tr></thead><tbody id="portfolio-comparison-body"><tr><td colspan="5">Calcolo in corso…</td></tr></tbody></table></div><div class="hint">Il confronto usa esclusivamente le date disponibili per tutti gli strumenti dei quattro modelli: nessun prezzo viene interpolato o riportato in avanti. Rendimenti in EUR; costi, imposte e commissioni esclusi.</div></section>
 
+<section class="panel performance-panel" id="monthly-performance"><div class="head"><div><h2>Rendimenti mensili dei portafogli</h2><div class="hint">Variazione tra le chiusure mensili · calendario comune per tutti i modelli</div></div><span class="muted" id="monthly-period">—</span></div><svg id="monthly-comparison-chart" class="performance-chart" viewBox="0 0 1100 360" role="img" aria-label="Grafico dei rendimenti mensili dei quattro portafogli"></svg><div id="monthly-comparison-legend" class="performance-legend"></div><div style="overflow-x:auto"><table class="contribution-table"><thead id="monthly-comparison-head"><tr><th>Mese</th><th>Core + satellite</th><th>ETP senza leva</th><th>Globale bilanciato</th><th>ADVICE</th></tr></thead><tbody id="monthly-comparison-body"><tr><td colspan="5">Calcolo in corso…</td></tr></tbody></table></div><div class="hint">* Primo e ultimo mese sono parziali: il primo parte dalla prima seduta disponibile del 2026; l'ultimo termina all'ultima seduta disponibile. Gli altri mesi sono calcolati da chiusura a chiusura. Rendimenti lordi, senza costi, imposte e commissioni; simulazione buy-and-hold senza ribilanciamento.</div></section>
+
 <section class="panel performance-panel"><div class="head"><div><h2>Performance e contributo dei singoli ETF/ETN</h2><div class="hint">Base 100 · confronto omogeneo · linea portafoglio ponderata sui pesi iniziali</div></div><span class="muted" id="performance-period">—</span></div><div class="performance-toolbar"><label for="performance-select">Portafoglio da analizzare</label><select id="performance-select"></select><span class="muted" id="performance-status">Calcolo serie…</span></div><svg id="performance-chart" class="performance-chart" viewBox="0 0 1100 360" role="img" aria-label="Confronto della performance del portafoglio e dei singoli strumenti"></svg><div id="performance-legend" class="performance-legend"></div><div class="hint">La linea del portafoglio rappresenta un investimento iniziale a pesi fissi, con liquidità stabile e pesi che evolvono con i prezzi (buy-and-hold, senza ribilanciamenti). La performance usa il prezzo rettificato quando disponibile; include le rettifiche per distribuzioni registrate dalla fonte, ma non costi, imposte o commissioni. È una simulazione dei pesi obiettivo, non il rendimento del conto reale.</div><h3 style="font-size:14px;margin:16px 0 6px">Contributo alla performance del portafoglio</h3><div style="overflow-x:auto"><table class="contribution-table"><thead><tr><th>Strumento</th><th>Peso iniziale</th><th>Rendimento</th><th>Contributo (punti %)</th></tr></thead><tbody id="contribution-body"><tr><td colspan="4">Calcolo…</td></tr></tbody></table></div></section>
 <section class="two">
 <div class="panel"><div class="head"><h2>Rischio di mercato</h2><span class="muted" id="risk-date">—</span></div><div class="risk-grid" id="risk-grid"></div><div class="hint">VIX e VSTOXX misurano la volatilità implicita attesa. Sono indicatori di contesto, non segnali autonomi di acquisto o vendita.</div></div>
@@ -109,6 +111,30 @@ function drawPortfolioComparison(performance){
  $('comparison-period').textContent=dates[0]+' → '+dates.at(-1)+' · '+dates.length+' sedute comuni';
  $('portfolio-comparison-legend').innerHTML=series.map((x,i)=>'<span><i style="background:'+colors[i%colors.length]+'"></i>'+esc(x.name)+'</span>').join('');
  $('portfolio-comparison-body').innerHTML=series.map((x,i)=>{const m=x.metrics||{};const ret=m.total_return_pct,cagr=m.cagr_pct,vol=m.annualized_volatility_pct,mdd=m.max_drawdown_pct;return '<tr><td>'+esc(x.name)+'</td><td class="'+(ret>=0?'positive':'negative')+'">'+pct(ret)+'</td><td>'+pct(cagr)+'</td><td>'+(Number.isFinite(vol)?vol.toFixed(2)+'%':'—')+'</td><td class="negative">'+pct(mdd)+'</td></tr>'}).join('');
+}
+
+function drawMonthlyComparison(performance){
+ const data=performance?.monthly_comparison||{},periods=data.periods||[],series=data.series||[];
+ const svg=$('monthly-comparison-chart');
+ if(!periods.length||!series.length){svg.innerHTML='<text x="24" y="35" font-size="14" fill="#697586">Rendimenti mensili non ancora disponibili. Attendere il prossimo aggiornamento dei dati.</text>';return}
+ const vals=series.flatMap(x=>x.returns_pct||[]).filter(Number.isFinite),min=Math.min(0,...vals),max=Math.max(0,...vals),span=Math.max(1,max-min),lo=min-span*.12,hi=max+span*.12;
+ const W=1100,H=360,L=62,R=18,T=18,B=48,plotH=H-T-B,zeroY=H-B-(0-lo)/(hi-lo)*plotH;
+ let grid='';
+ for(let k=0;k<5;k++){const v=hi-k*(hi-lo)/4,y=H-B-(v-lo)/(hi-lo)*plotH;grid+='<line x1="'+L+'" y1="'+y.toFixed(1)+'" x2="'+(W-R)+'" y2="'+y.toFixed(1)+'" stroke="'+(Math.abs(v)<.0001?'#8994a3':'#e8edf2')+'" stroke-width="'+(Math.abs(v)<.0001?1.5:1)+'"/><text x="'+(L-9)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" font-size="12" fill="#697586">'+v.toFixed(1)+'%</text>'}
+ const groupW=(W-L-R)/periods.length,barW=Math.min(15,groupW/(series.length+1));
+ let bars='';
+ periods.forEach((p,pi)=>series.forEach((item,si)=>{
+  const v=Number(item.returns_pct[pi]||0),x=L+pi*groupW+groupW/2+(si-(series.length-1)/2)*barW*1.12,y=H-B-(v-lo)/(hi-lo)*plotH;
+  const top=Math.min(y,zeroY),height=Math.max(1,Math.abs(zeroY-y));
+  bars+='<rect x="'+(x-barW/2).toFixed(1)+'" y="'+top.toFixed(1)+'" width="'+(barW*.88).toFixed(1)+'" height="'+height.toFixed(1)+'" rx="2" fill="'+colors[si%colors.length]+'"><title>'+esc(item.name)+' · '+p.month+' · '+(v>=0?'+':'')+v.toFixed(2)+'%</title></rect>';
+ }));
+ const monthNames=['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
+ const labels=periods.map((p,i)=>'<text x="'+(L+i*groupW+groupW/2).toFixed(1)+'" y="'+(H-16)+'" text-anchor="middle" font-size="12" fill="#697586">'+monthNames[Number(p.month.slice(5,7))-1]+(p.partial_start||p.partial_end?'*':'')+'</text>').join('');
+ svg.innerHTML=grid+bars+labels;
+ $('monthly-period').textContent=periods[0].end_date+' → '+periods.at(-1).end_date+' · '+periods.length+' periodi';
+ $('monthly-comparison-legend').innerHTML=series.map((x,i)=>'<span><i style="background:'+colors[i%colors.length]+'"></i>'+esc(x.name)+'</span>').join('');
+ $('monthly-comparison-head').innerHTML='<tr><th>Mese</th>'+series.map(x=>'<th>'+esc(x.name)+'</th>').join('')+'</tr>';
+ $('monthly-comparison-body').innerHTML=periods.map((p,i)=>'<tr><td>'+monthNames[Number(p.month.slice(5,7))-1]+' '+p.month.slice(0,4)+(p.partial_start||p.partial_end?'*':'')+'<div class="risk-note">'+p.end_date+'</div></td>'+series.map(x=>{const v=Number(x.returns_pct[i]);return '<td class="'+(v>=0?'positive':'negative')+'">'+(v>=0?'+':'')+v.toFixed(2)+'%</td>'}).join('')+'</tr>').join('');
 }
 
 function drawPerformance(portfolio,hist){
