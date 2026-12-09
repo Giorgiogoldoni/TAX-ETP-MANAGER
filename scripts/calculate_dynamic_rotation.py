@@ -147,7 +147,8 @@ def main():
     excluded = [{"ticker":t,"reason":"storico inferiore a 1.100 sedute o avvio dopo il periodo di warm-up"} for t in universe_all if t not in universe]
     if len(universe) < 5:
         raise SystemExit("Storico quinquennale insufficiente: meno di cinque strumenti non a leva con almeno 1.100 sedute.")
-    benchmark_tickers = {x.get("ticker") for p in targets.get("portfolios",[]) for x in p.get("allocations",[]) if x.get("ticker") and x.get("ticker") in returns}\n    calendar_tickers = sorted(set(universe) | benchmark_tickers)\n    all_dates = sorted(set().union(*(set(returns[t]) for t in calendar_tickers)))
+    benchmark_tickers = {x.get("ticker") for p in targets.get("portfolios",[]) for x in p.get("allocations",[]) if x.get("ticker") and x.get("ticker") in returns}
+    calendar_tickers = sorted(set(universe) | benchmark_tickers)\n    all_dates = sorted(set().union(*(set(returns[t]) for t in calendar_tickers)))
     month_ends = {}
     for i,day in enumerate(all_dates):
         if day >= "2020-12-01":
