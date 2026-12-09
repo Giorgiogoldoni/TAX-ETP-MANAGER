@@ -64,3 +64,19 @@ Il file `data/portfolio_performance.json` include anche `monthly_comparison`: re
 ## Avvertenza
 
 Strumento di supporto informativo, non consulenza finanziaria o fiscale personalizzata. Le regole fiscali vanno verificate con l'intermediario o un professionista. Non inserire credenziali, dati bancari o documenti personali nel repository pubblico.
+
+
+## Audit quinquennale e rotazione dinamica
+
+Il workflow estende lo storico prezzi dal **1 gennaio 2020**, così da disporre di almeno 12 mesi di riscaldamento degli indicatori prima dell'audit richiesto dal 1 gennaio 2021. Esegue anche `scripts/calculate_dynamic_rotation.py` e pubblica `data/dynamic_rotation.json`.
+
+Il motore confronta tre varianti:
+1. **Rotazione mensile a pesi uguali:** massimo cinque strumenti, 20% ciascuno; liquidità residua se i candidati sono meno di cinque.
+2. **Rotazione mensile modulata:** pesi 30%, 25%, 20%, 15%, 10% in ordine di forza relativa; la liquidità resta non investita se mancano candidati.
+3. **Rotazione modulata con filtro severo:** stessa modulazione, ma richiede anche ROC63 positivo, volatilità a 20 sedute non superiore al 40% e drawdown dal massimo a 63 sedute non peggiore di -18%.
+
+L'universo dinamico include esclusivamente strumenti marcati `unleveraged` in `data/instruments.json`, con almeno 1.100 osservazioni e storico utile al periodo di riscaldamento. Il ranking combina ROC63 (40%), ROC126 (35%) e ROC252 (25%); il filtro comune richiede prezzo sopra MA200 e ROC38 positivo. Il segnale è calcolato a fine mese e applicato dalla seduta successiva, per evitare look-ahead.
+
+I quattro portafogli statici esistenti sono mantenuti come benchmark buy-and-hold. L'audit riporta rendimento totale, CAGR, volatilità annualizzata, massimo drawdown, Sharpe a tasso zero, turnover e una sensibilità netta ipotetica con costo di 10 bps per turnover. Nessuna interpolazione dei prezzi; i giorni di chiusura del singolo mercato non generano rendimento per quello strumento. Costi effettivi, spread, imposte e commissioni non sono inclusi. Se un benchmark non dispone dello storico necessario, viene marcato incompleto anziché ricostruito.
+
+**Nota:** l'estensione a cinque anni è subordinata al completamento del primo download storico da Yahoo Finance. Finché il nuovo workflow non termina, la dashboard può mostrare l'audit come non ancora disponibile. I risultati sono simulazioni e non performance di un conto reale.
