@@ -454,12 +454,103 @@ def main():
                     "method": "buy-and-hold; quote intere; liquidità residua; nessun ribilanciamento"
                 })
         valid_variants=[{"id":x["id"],"name":x["name"],"metrics":x["metrics"],"net_metrics":x["net_metrics"],"series":x["series"]} for x in variants]
+    # Hybrid core-satellite portfolios: permanent SWDA core plus the existing
+    # strict monthly rotation sleeve. Target weights are rounded to whole
+    # percentage points with largest-remainder allocation; execution uses
+    # integer ETF units and the same 10 bps one-way turnover cost assumption.
+    hybrid_variants=[]
+    if "SWDA" in prices and date_lists.get("SWDA"):
+        for core_pct in (70,50,30):
+            def simulate_hybrid(cost_bps):
+                shares={}
+                cash=REFERENCE_CAPITAL_EUR
+                previous_prices={}
+                out_dates=[]
+                values=[]
+                turnover_total=0.0
+                rebalance_count=0
+                hybrid_log=[]
+                for day in all_dates:
+                    if day < AUDIT_START:
+                        continue
+                    current_prices={}
+                    for ticker in set(universe)|{"SWDA"}:
+                        rows=prices.get(ticker,[])
+                        ds=date_lists.get(ticker,[])
+                        idx=bisect.bisect_right(ds,day)-1
+                        if idx>=0:
+                            current_prices[ticker]=rows[idx][1]
+                    nav_marked=cash+sum(q*current_prices.get(t,previous_prices.get(t,0.0)) for t,q in shares.items())
+                    if day in schedules["strict"]:
+                        satellite=schedules["strict"][day]
+                        raw={t:(100-core_pct)*w/100.0 for t,w in satellite.items()}
+                        rounded={t:int(math.floor(w)) for t,w in raw.items()}
+                        target_total=int(round(sum(raw.values())))
+                        remainder=max(0,target_total-sum(rounded.values()))
+                        for ticker,_ in sorted(raw.items(),key=lambda z:(z[1]-math.floor(z[1]),z[0]),reverse=True)[:remainder]:
+                            rounded[ticker]+=1
+                        target_weights={"SWDA":core_pct,**rounded}
+                        desired={}
+                        for ticker,weight in target_weights.items():
+                            px=current_prices.get(ticker)
+                            if px is not None and px>0 and weight>0:
+                                desired[ticker]=int(math.floor((nav_marked*weight/100.0)/px))
+                        buys=sells=0.0
+                        for ticker in set(shares)|set(desired):
+                            px=current_prices.get(ticker,previous_prices.get(ticker))
+                            if px is None or px<=0:
+                                continue
+                            delta=desired.get(ticker,0)-shares.get(ticker,0)
+                            if delta>0: buys+=delta*px
+                            elif delta<0: sells+=(-delta)*px
+                        one_way=buys if rebalance_count==0 else (buys+sells)/2.0
+                        fee=one_way*cost_bps/10000.0
+                        cash+=sells-buys-fee
+                        shares={t:q for t,q in desired.items() if q>0}
+                        turnover_total+=(one_way/nav_marked*100.0) if nav_marked>0 else 0.0
+                        rebalance_count+=1
+                        nav_after=cash+sum(q*current_prices.get(t,0.0) for t,q in shares.items())
+                        hybrid_log.append({
+                            "effective_date":day,
+                            "holdings":[{"ticker":t,"weight_pct":target_weights.get(t,0),"shares":q,
+                                "price_eur":round(current_prices.get(t,0.0),4),
+                                "actual_weight_pct":round(q*current_prices.get(t,0.0)/nav_after*100.0,2) if nav_after>0 else 0.0}
+                                for t,q in sorted(shares.items())],
+                            "cash_eur":round(cash,2),
+                            "cash_weight_pct":round(cash/nav_after*100.0,2) if nav_after>0 else 100.0,
+                            "transaction_cost_eur":round(fee,2),
+                            "portfolio_value_eur":round(nav_after,2)
+                        })
+                        nav_marked=nav_after
+                    out_dates.append(day)
+                    values.append(nav_marked)
+                    previous_prices=current_prices
+                return out_dates,values,turnover_total,rebalance_count,hybrid_log
+            ds,gross_values,turnover,count,hybrid_log=simulate_hybrid(0)
+            nds,net_values,_,_,_=simulate_hybrid(COST_BPS)
+            if len(gross_values)>1 and len(net_values)==len(gross_values):
+                hybrid_variants.append({
+                    "id":"hybrid-"+str(core_pct)+"-"+str(100-core_pct),
+                    "name":"Core SWDA "+str(core_pct)+"% + rotazione tattica "+str(100-core_pct)+"%",
+                    "core_weight_pct":core_pct,
+                    "satellite_weight_pct":100-core_pct,
+                    "metrics":metric(ds,gross_values),
+                    "net_metrics":metric(nds,[REFERENCE_CAPITAL_EUR]+net_values[1:]),
+                    "turnover_total_pct":round(turnover,2),
+                    "rebalance_count":count,
+                    "estimated_cost_bps_per_turnover":COST_BPS,
+                    "rebalance_log":hybrid_log,
+                    "series":[round(x/gross_values[0]*100,5) for x in gross_values],
+                    "net_series":[round(x/REFERENCE_CAPITAL_EUR*100,5) for x in net_values]
+                })
     comparison={"dates":[d for d in all_dates if d>=AUDIT_START],"series":[]}
     for b in benchmarks:
         if b.get("status")=="ok":
             comparison["series"].append({"id":b["id"],"name":b["name"],"type":"buy_and_hold","values":b["series"],"metrics":b["metrics"]})
     for x in valid_variants:
         comparison["series"].append({"id":x["id"],"name":x["name"],"type":"dynamic","values":x["series"],"metrics":x["metrics"]})
+    for x in hybrid_variants:
+        comparison["series"].append({"id":x["id"],"name":x["name"],"type":"hybrid","values":x["series"],"metrics":x["metrics"]})
     payload={
         "schema_version":1,"generated_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "history_period_start":history.get("period_start"),"history_latest_date":history.get("latest_date"),
@@ -467,7 +558,7 @@ def main():
         "universe":{"eligible_count":len(universe),"eligible_tickers":universe,"excluded":excluded,"rule":"solo strumenti classificati unleveraged; almeno 1.100 sedute e storico dal periodo di warm-up"},
         "methodology":{"rebalance":"mensile; segnale calcolato alla chiusura del mese e applicato dalla seduta successiva","lookahead":"nessuno: indicatori usano solo prezzi disponibili alla data del segnale","momentum":"ROC63 40% + ROC126 35% + ROC252 25%; ranking relativo","base_filter":"prezzo sopra MA200 e ROC38 positivo","equal_variant":"massimo 5 strumenti al 20% ciascuno; residuo in liquidità; pesi in percentuali intere","modulated_variant":"pesi lordi 30/25/20/15/10 sui primi cinque; residuo in liquidità se meno di cinque; pesi in percentuali intere","strict_variant":"filtro base più ROC63 positivo, volatilità 20 sedute <=40% e drawdown dal massimo 63 sedute non inferiore a -18%","price_basis":"adjusted close se disponibile, altrimenti close","missing_data":"nessuna interpolazione o riempimento prezzi; rendimento strumento calcolato solo tra sue osservazioni consecutive; giorni di chiusura mercato non generano rendimento per quello strumento","cash_return_pct":0,"integer_shares":True,"whole_percentage_weights":True,"reference_capital_eur":100000,"execution":"capitale di riferimento EUR 100.000; acquisto di sole quote intere (arrotondamento sempre per difetto); prezzi adjusted close usati come proxy esecutiva e di valorizzazione; liquidità residua non investita; pesi obiettivo in percentuali intere; ribilanciamento solo alla seduta mensile prevista; pesi effettivi liberi di derivare tra i ribilanciamenti","benchmark_execution":"portafogli statici acquistati una sola volta con quote intere e poi mantenuti; nessun ribilanciamento quotidiano o mensile",
         "costs":"metriche lorde; sensitività netta con costo ipotetico di 10 bps sul turnover one-way; commissioni, spread e imposte reali esclusi","taxes":"escluse","universe_excludes_leveraged":True},
-        "variants":variants,"benchmarks":benchmarks,"comparison":comparison,
+        "variants":variants,"hybrid_variants":hybrid_variants,"benchmarks":benchmarks,"comparison":comparison,
         "notes":["Backtest simulato, non rendimento di un conto reale.","I portafogli statici sono benchmark buy-and-hold con quote intere; SWDA è il benchmark azionario globale passivo (MSCI World, sviluppati) e le varianti dinamiche sono ribilanciate solo mensilmente.","Se uno strumento benchmark non dispone di almeno la storia richiesta, il relativo benchmark è marcato incompleto e non viene ricostruito."]
     }
     OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
