@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T10:07:19+00:00",
-  "source_history_fetched_at": "2026-12-09T10:07:16+00:00",
+  "generated_at": "2026-12-09T10:10:44+00:00",
+  "source_history_fetched_at": "2026-12-09T10:10:40+00:00",
   "source_history_latest_date": "2026-12-09",
   "source": "Yahoo Finance chart history",
   "methodology": {
@@ -159,12 +159,12 @@
       "start_date": "2026-12-02",
       "end_date": "2026-12-09",
       "sessions": 6,
-      "total_return_pct": -1.4353,
-      "cagr_pct": -52.9674,
-      "annualized_volatility_pct": 11.1906,
+      "total_return_pct": -1.4397,
+      "cagr_pct": -53.0768,
+      "annualized_volatility_pct": 11.1799,
       "max_drawdown_pct": -2.0851,
-      "sharpe_rf0": -6.4567,
-      "final_index": 98.5647,
+      "sharpe_rf0": -6.4829,
+      "final_index": 98.5603,
       "cash_weight": 0,
       "components": [
         {
@@ -188,8 +188,8 @@
           "name": "iShares Core MSCI Japan IMI UCITS ETF",
           "weight": 8.0,
           "price_field": "adjclose",
-          "return_pct": -2.3246,
-          "contribution_pp": -0.186
+          "return_pct": -2.3796,
+          "contribution_pp": -0.1904
         },
         {
           "ticker": "XMME",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "fetched_at": "2026-12-09T10:07:18+00:00",
+  "fetched_at": "2026-12-09T10:10:43+00:00",
   "start": "2024-01-01",
   "latest_date": "2026-12-09",
   "status": "ok",
@@ -23142,8 +23142,8 @@
         },
         {
           "date": "2026-12-09",
-          "close": 113.06181171,
-          "quote_close": 122.91999817,
+          "close": 113.0434188,
+          "quote_close": 122.90000153,
           "quote_currency": "USD",
           "eurusd": 1.08719289
         }
@@ -41817,8 +41817,8 @@
         },
         {
           "date": "2026-12-09",
-          "close": 127.66999817,
-          "quote_close": 127.66999817,
+          "close": 127.73000336,
+          "quote_close": 127.73000336,
           "quote_currency": "EUR"
         }
       ],
