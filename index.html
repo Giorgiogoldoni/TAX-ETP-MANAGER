@@ -105,7 +105,7 @@ function sparkline(points){
 
 function drawDynamicAudit(data){
  const svg=$('dynamic-audit-chart'),comparison=data?.comparison||{},dates=comparison.dates||[],series=comparison.series||[];
- $('dynamic-audit-period').textContent=(data?.audit_start_actual||'—')+' — '+(data?.history_latest_date||'—')+' · '+(data?.universe?.eligible_count||0)+' strumenti eleggibili';
+ $('dynamic-audit-period').textContent=(data?.audit_start_actual||'—')+' — '+(dates.at(-1)||'—')+' · '+(data?.universe?.eligible_count||0)+' strumenti eleggibili';
  if(dates.length<2||!series.length){svg.innerHTML='<text x="24" y="35" font-size="14" fill="#697586">Audit non ancora disponibile: attendere il completamento dello storico dal 2020.</text>';return}
  const vals=series.flatMap(x=>x.values||[]).filter(Number.isFinite),min=Math.min(...vals),max=Math.max(...vals),span=max-min||1,lo=min-span*.08,hi=max+span*.08,W=1100,H=360,L=68,R=18,T=18,B=36;
  let grid='';for(let k=0;k<5;k++){const y=T+k*(H-T-B)/4,v=hi-k*(hi-lo)/4;grid+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#e8edf2"/><text x="'+(L-9)+'" y="'+(y+4)+'" text-anchor="end" font-size="12" fill="#697586">'+v.toFixed(1)+'</text>'}
