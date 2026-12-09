@@ -68,6 +68,8 @@ table{width:100%;border-collapse:collapse;font-size:13px;min-width:650px}th,td{t
  <p class="hint"><b>Nota operativa:</b> questa è una lettura qualitativa delle esposizioni e dello scenario, non una previsione certa né una raccomandazione di acquisto. I pesi sono obiettivi modello, non posizioni reali; prima di intervenire occorre verificare KID, ISIN, valuta, collateralizzazione e rischio emittente di ogni ETN.</p>
 </section>
 
+<section class="panel performance-panel" id="dynamic-audit"><div class="head"><div><h2>Audit quinquennale · rotazione dinamica</h2><div class="hint">Tre varianti dinamiche confrontate con i quattro portafogli buy-and-hold · base 100 · dal 2021</div></div><span class="muted" id="dynamic-audit-period">—</span></div><svg id="dynamic-audit-chart" class="performance-chart" viewBox="0 0 1100 360" role="img" aria-label="Confronto quinquennale tra strategie dinamiche e portafogli benchmark"></svg><div id="dynamic-audit-legend" class="performance-legend"></div><div style="overflow-x:auto"><table class="contribution-table"><thead><tr><th>Strategia / benchmark</th><th>Rendimento lordo</th><th>CAGR</th><th>Volatilità</th><th>Max drawdown</th><th>Sharpe</th><th>Netto stimato 10 bps</th><th>Turnover cumulato</th></tr></thead><tbody id="dynamic-audit-body"><tr><td colspan="8">Audit quinquennale in attesa dello storico esteso.</td></tr></tbody></table></div><div class="hint">Rotazione mensile: segnale alla chiusura del mese, applicazione dalla seduta successiva. Pesi uguali, pesi modulati 30/25/20/15/10 e filtro di rischio severo. Universo senza leva. Il costo netto è una sensibilità teorica di 10 bps per turnover; non include spread, imposte o costi reali. I benchmark incompleti sono indicati separatamente.</div></section>
+
 <section class="panel performance-panel" id="portfolio-comparison"><div class="head"><div><h2>Confronto rendimenti dei quattro portafogli</h2><div class="hint">Base 100 · stessi giorni di mercato · pesi iniziali buy-and-hold</div></div><span class="muted" id="comparison-period">—</span></div><svg id="portfolio-comparison-chart" class="performance-chart" viewBox="0 0 1100 360" role="img" aria-label="Grafico comparativo dei quattro portafogli modello"></svg><div id="portfolio-comparison-legend" class="performance-legend"></div><div style="overflow-x:auto"><table class="contribution-table"><thead><tr><th>Portafoglio</th><th>Rendimento</th><th>CAGR</th><th>Volatilità</th><th>Max drawdown</th></tr></thead><tbody id="portfolio-comparison-body"><tr><td colspan="5">Calcolo in corso…</td></tr></tbody></table></div><div class="hint">Il confronto usa esclusivamente le date disponibili per tutti gli strumenti dei quattro modelli: nessun prezzo viene interpolato o riportato in avanti. Rendimenti in EUR; costi, imposte e commissioni esclusi.</div></section>
 
 <section class="panel performance-panel" id="monthly-performance"><div class="head"><div><h2>Rendimenti mensili dei portafogli</h2><div class="hint">Variazione tra le chiusure mensili · calendario comune per tutti i modelli</div></div><span class="muted" id="monthly-period">—</span></div><svg id="monthly-comparison-chart" class="performance-chart" viewBox="0 0 1100 360" role="img" aria-label="Grafico dei rendimenti mensili dei quattro portafogli"></svg><div id="monthly-comparison-legend" class="performance-legend"></div><div style="overflow-x:auto"><table class="contribution-table"><thead id="monthly-comparison-head"><tr><th>Mese</th><th>Core + satellite</th><th>ETP senza leva</th><th>Globale bilanciato</th><th>ADVICE</th></tr></thead><tbody id="monthly-comparison-body"><tr><td colspan="5">Calcolo in corso…</td></tr></tbody></table></div><div class="hint">* Primo e ultimo mese sono parziali: il primo parte dalla prima seduta disponibile del 2026; l'ultimo termina all'ultima seduta disponibile. Gli altri mesi sono calcolati da chiusura a chiusura. Rendimenti lordi, senza costi, imposte e commissioni; simulazione buy-and-hold senza ribilanciamento.</div></section>
@@ -99,6 +101,21 @@ function sparkline(points){
  const xy=vals.map((v,i)=>[pad+i*(w-2*pad)/(vals.length-1),h-pad-(v-min)*(h-2*pad)/span]);
  const line=xy.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
  return '<svg class="chart" viewBox="0 0 '+w+' '+h+'"><line class="chart-grid" x1="0" y1="42" x2="'+w+'" y2="42"/><path class="chart-line" d="'+line+'"/></svg>';
+}
+
+function drawDynamicAudit(data){
+ const svg=$('dynamic-audit-chart'),comparison=data?.comparison||{},dates=comparison.dates||[],series=comparison.series||[];
+ $('dynamic-audit-period').textContent=(data?.audit_start_actual||'—')+' — '+(data?.history_latest_date||'—')+' · '+(data?.universe?.eligible_count||0)+' strumenti eleggibili';
+ if(dates.length<2||!series.length){svg.innerHTML='<text x="24" y="35" font-size="14" fill="#697586">Audit non ancora disponibile: attendere il completamento dello storico dal 2020.</text>';return}
+ const vals=series.flatMap(x=>x.values||[]).filter(Number.isFinite),min=Math.min(...vals),max=Math.max(...vals),span=max-min||1,lo=min-span*.08,hi=max+span*.08,W=1100,H=360,L=68,R=18,T=18,B=36;
+ let grid='';for(let k=0;k<5;k++){const y=T+k*(H-T-B)/4,v=hi-k*(hi-lo)/4;grid+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#e8edf2"/><text x="'+(L-9)+'" y="'+(y+4)+'" text-anchor="end" font-size="12" fill="#697586">'+v.toFixed(1)+'</text>'}
+ const paths=series.map((item,i)=>{const d=item.values.map((v,j)=>{const x=L+j*(W-L-R)/(dates.length-1),y=H-B-(v-lo)/(hi-lo)*(H-T-B);return (j?'L':'M')+x.toFixed(1)+','+y.toFixed(1)}).join(' ');const dash=item.type==='dynamic'?'':' stroke-dasharray="7 5"';return '<path d="'+d+'" fill="none" stroke="'+colors[i%colors.length]+'" stroke-width="'+(item.type==='dynamic'?3.5:2.2)+'"'+dash+' stroke-linecap="round" stroke-linejoin="round"/>'}).join('');
+ svg.innerHTML=grid+paths;
+ $('dynamic-audit-legend').innerHTML=series.map((x,i)=>'<span><i style="background:'+colors[i%colors.length]+'"></i>'+esc(x.name)+(x.type==='dynamic'?' · dinamico':' · buy-and-hold')+'</span>').join('');
+ const rows=[];
+ (data?.benchmarks||[]).forEach(x=>{if(x.status==='ok'){const m=x.metrics||{};rows.push({name:x.name,m,net:null,turn:null,type:'benchmark'})}else rows.push({name:x.name,m:null,net:null,turn:null,status:x.status})});
+ (data?.variants||[]).forEach(x=>rows.push({name:x.name,m:x.metrics,net:x.net_metrics,turn:x.turnover_total_pct,type:'dynamic'}));
+ $('dynamic-audit-body').innerHTML=rows.map(x=>{if(!x.m)return '<tr><td>'+esc(x.name)+'</td><td colspan="7">Benchmark incompleto: '+esc(x.status||'dati mancanti')+'</td></tr>';const m=x.m,n=x.net;return '<tr><td>'+esc(x.name)+(x.type==='dynamic'?' · dinamico':' · buy-and-hold')+'</td><td class="'+(m.total_return_pct>=0?'positive':'negative')+'">'+pct(m.total_return_pct)+'</td><td>'+pct(m.cagr_pct)+'</td><td>'+pct(m.annualized_volatility_pct)+'</td><td class="negative">'+pct(m.max_drawdown_pct)+'</td><td>'+(Number.isFinite(m.sharpe_rf0)?m.sharpe_rf0.toFixed(2):'—')+'</td><td>'+(n?pct(n.total_return_pct):'—')+'</td><td>'+(x.turn===null?'—':pct(x.turn))+'</td></tr>'}).join('');
 }
 
 function drawPortfolioComparison(performance){
@@ -164,12 +181,13 @@ function portfolioCard(portfolio,index){
 }
 (async()=>{
  try{
-  const [targets,hist,instruments,watchData,performance]=await Promise.all([
+  const [targets,hist,instruments,watchData,performance,dynamicAudit]=await Promise.all([
    fetch('./data/targets.json').then(r=>{if(!r.ok)throw Error('targets.json');return r.json()}),
    fetch('./data/history.json').then(r=>{if(!r.ok)throw Error('history.json');return r.json()}),
    fetch('./data/instruments.json').then(r=>{if(!r.ok)throw Error('instruments.json');return r.json()}),
    fetch('./data/watchlist.json').then(r=>r.ok?r.json():{tickers:[]}),
-   fetch('./data/portfolio_performance.json').then(r=>r.ok?r.json():null)
+   fetch('./data/portfolio_performance.json').then(r=>r.ok?r.json():null),
+   fetch('./data/dynamic_rotation.json').then(r=>r.ok?r.json():null)
   ]);
   const portfolios=targets.portfolios||[],allItems=portfolios.flatMap(p=>p.allocations||[]),watchTickers=watchData.tickers||[],master=(instruments.instruments||[]),tickers=[...new Set([...allItems.map(x=>x.ticker),...watchTickers,...master.map(x=>x.ticker)].filter(Boolean))];
   $('portfolios').innerHTML=portfolios.map(portfolioCard).join('');
