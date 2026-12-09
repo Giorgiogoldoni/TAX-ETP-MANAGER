@@ -331,7 +331,7 @@ def main():
             "id": mode,
             "name": label,
             "metrics": metric(ds, gross_values),
-            "net_metrics": metric(nds, net_values),
+            "net_metrics": metric(nds, [REFERENCE_CAPITAL_EUR] + net_values[1:]),
             "turnover_total_pct": round(turnover, 2),
             "rebalance_count": count,
             "average_monthly_turnover_pct": round(turnover / max(1, count), 2),
