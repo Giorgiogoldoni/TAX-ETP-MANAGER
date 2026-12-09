@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "fetched_at": "2026-12-09T10:01:39+00:00",
+  "fetched_at": "2026-12-09T10:03:08+00:00",
   "start": "2024-01-01",
   "latest_date": "2026-12-09",
   "status": "ok",
@@ -13427,8 +13427,8 @@
         },
         {
           "date": "2026-12-09",
-          "close": 107.19999695,
-          "quote_close": 107.19999695,
+          "close": 107.18000031,
+          "quote_close": 107.18000031,
           "quote_currency": "EUR"
         }
       ],
@@ -23142,10 +23142,10 @@
         },
         {
           "date": "2026-12-09",
-          "close": 113.07411096,
-          "quote_close": 122.91999817,
+          "close": 113.0434188,
+          "quote_close": 122.90000153,
           "quote_currency": "USD",
-          "eurusd": 1.08707464
+          "eurusd": 1.08719289
         }
       ],
       "first_date": "2024-01-02",
@@ -37337,10 +37337,10 @@
         },
         {
           "date": "2026-12-09",
-          "close": 9.90180395,
-          "quote_close": 10.76399994,
+          "close": 9.91689703,
+          "quote_close": 10.78157997,
           "quote_currency": "USD",
-          "eurusd": 1.08707464
+          "eurusd": 1.08719289
         }
       ],
       "first_date": "2024-01-02",
@@ -41817,8 +41817,8 @@
         },
         {
           "date": "2026-12-09",
-          "close": 127.73000336,
-          "quote_close": 127.73000336,
+          "close": 127.70999908,
+          "quote_close": 127.70999908,
           "quote_currency": "EUR"
         }
       ],
