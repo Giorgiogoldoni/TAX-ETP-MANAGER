@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T10:05:37+00:00",
-  "source_history_fetched_at": "2026-12-09T10:05:34+00:00",
+  "generated_at": "2026-12-09T10:07:19+00:00",
+  "source_history_fetched_at": "2026-12-09T10:07:16+00:00",
   "source_history_latest_date": "2026-12-09",
   "source": "Yahoo Finance chart history",
   "methodology": {
@@ -159,12 +159,12 @@
       "start_date": "2026-12-02",
       "end_date": "2026-12-09",
       "sessions": 6,
-      "total_return_pct": -1.4398,
-      "cagr_pct": -53.0806,
-      "annualized_volatility_pct": 11.1796,
+      "total_return_pct": -1.4353,
+      "cagr_pct": -52.9674,
+      "annualized_volatility_pct": 11.1906,
       "max_drawdown_pct": -2.0851,
-      "sharpe_rf0": -6.4839,
-      "final_index": 98.5602,
+      "sharpe_rf0": -6.4567,
+      "final_index": 98.5647,
       "cash_weight": 0,
       "components": [
         {
@@ -172,8 +172,8 @@
           "name": "iShares Core S&P 500 UCITS ETF USD (Acc)",
           "weight": 28.0,
           "price_field": "adjclose",
-          "return_pct": -2.8219,
-          "contribution_pp": -0.7901
+          "return_pct": -2.8056,
+          "contribution_pp": -0.7856
         },
         {
           "ticker": "SMEA",
