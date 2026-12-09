@@ -57,6 +57,8 @@ Il workflow `update-history.yml`, dopo l'aggiornamento dello storico prezzi, ese
 - `data/target_changes.json`: baseline delle allocazioni e registro delle successive variazioni di composizione e peso.
 - La dashboard mostra un grafico comparativo dei quattro portafogli, normalizzato a Base 100 sulle sole date comuni a tutti gli strumenti.
 
+Il file `data/portfolio_performance.json` include anche `monthly_comparison`: rendimenti mensili dei quattro portafogli calcolati sulle stesse date comuni, da chiusura mensile a chiusura mensile. Il primo mese è parziale perché la serie inizia dalla prima seduta disponibile; anche l'ultimo mese è indicato come parziale se lo storico non arriva all'ultima seduta del mese. La dashboard presenta grafico a barre e tabella mensile.
+
 **Metodo:** investimento iniziale sui pesi obiettivo, buy-and-hold senza ribilanciamenti; prezzo rettificato quando disponibile, altrimenti chiusura; liquidità a rendimento zero. Non vengono interpolati prezzi mancanti. I costi, le imposte e le commissioni sono esclusi. Le simulazioni non rappresentano il rendimento del conto reale. Il registro delle variazioni parte dalla prima baseline generata dal nuovo motore: non ricostruisce retroattivamente le modifiche precedenti.
 
 ## Avvertenza
