@@ -25,7 +25,7 @@ permissions:
   contents: write
 concurrency:
   group: portfolio-history
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   update-history:
     runs-on: ubuntu-latest
@@ -61,7 +61,21 @@ jobs:
           else
             git commit -m "Update portfolio market data"
             for attempt in 1 2 3; do
-              git pull --rebase origin main
+              if ! git pull --rebase origin main; then
+                if git status --porcelain | grep -q '^UU '; then
+                  echo "Concurrent market-data update detected; keep this run's freshly calculated output files."
+                  for file in data/history.json data/observatory_etf_history.json data/portfolio_performance.json data/target_changes.json data/dynamic_rotation.json; do
+                    git checkout --theirs "$file" 2>/dev/null || true
+                  done
+                  git add data/history.json data/observatory_etf_history.json data/portfolio_performance.json data/target_changes.json data/dynamic_rotation.json
+                  GIT_EDITOR=true git rebase --continue
+                else
+                  git rebase --abort || true
+                  echo "Rebase failed for a non-data conflict; retrying."
+                  sleep 2
+                  continue
+                fi
+              fi
               if git push; then exit 0; fi
               echo "Push attempt $attempt failed; retrying after syncing with main."
               sleep 2
