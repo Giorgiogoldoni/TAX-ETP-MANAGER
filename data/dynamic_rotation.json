@@ -123,7 +123,7 @@
           "start_date": "2023-12-07",
           "end_date": "2023-12-29",
           "return_pct": 2.12,
-          "start_value_eur": 100000.0,
+          "start_value_eur": 100000,
           "end_value_eur": 102120.19,
           "transaction_cost_pct": -0.1,
           "contributions": [
@@ -723,7 +723,7 @@
           "end_date": "2025-01-31",
           "return_pct": 4.717,
           "start_value_eur": 117410.03,
-          "end_value_eur": 122948.0,
+          "end_value_eur": 122948,
           "transaction_cost_pct": -0.021,
           "contributions": [
             {
@@ -765,7 +765,7 @@
           "start_date": "2025-01-31",
           "end_date": "2025-02-28",
           "return_pct": 0.945,
-          "start_value_eur": 122948.0,
+          "start_value_eur": 122948,
           "end_value_eur": 124109.59,
           "transaction_cost_pct": -0.02,
           "contributions": [
@@ -1907,7 +1907,7 @@
               "vol20_pct": 9.75,
               "shares": 2510,
               "execution_price_proxy_eur": 8.174,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SMEA",
@@ -1924,7 +1924,7 @@
           "cash_weight_pct": 0.18,
           "cash_eur": 183.97,
           "portfolio_value_eur": 102571.16,
-          "transaction_cost_eur": 21.0
+          "transaction_cost_eur": 21
         },
         {
           "signal_date": "2024-01-31",
@@ -1983,7 +1983,7 @@
               "vol20_pct": 14.14,
               "shares": 973,
               "execution_price_proxy_eur": 21.2547,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.51,
@@ -2145,7 +2145,7 @@
               "vol20_pct": 16.91,
               "shares": 582,
               "execution_price_proxy_eur": 37.455,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "CSSPX",
@@ -2167,7 +2167,7 @@
               "vol20_pct": 14.17,
               "shares": 372,
               "execution_price_proxy_eur": 58.59,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SPY4",
@@ -2218,7 +2218,7 @@
               "momentum_score": 0.1323,
               "roc38_pct": 1.24,
               "roc63_pct": 3.19,
-              "vol20_pct": 8.0,
+              "vol20_pct": 8,
               "shares": 368,
               "execution_price_proxy_eur": 60.85,
               "actual_weight_pct": 19.98
@@ -2243,7 +2243,7 @@
               "vol20_pct": 8.21,
               "shares": 281,
               "execution_price_proxy_eur": 79.76,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.49,
@@ -2394,14 +2394,14 @@
               "vol20_pct": 18.74,
               "shares": 357,
               "execution_price_proxy_eur": 63.73,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IMEU",
               "target_weight_pct": 20,
               "momentum_score": 0.08135,
               "roc38_pct": 2.85,
-              "roc63_pct": 2.0,
+              "roc63_pct": 2,
               "vol20_pct": 11.86,
               "shares": 736,
               "execution_price_proxy_eur": 30.8912,
@@ -2535,7 +2535,7 @@
               "vol20_pct": 43.77,
               "shares": 1362,
               "execution_price_proxy_eur": 16.652,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "CSSPX",
@@ -2556,7 +2556,7 @@
               "roc63_pct": 10.02,
               "vol20_pct": 10.35,
               "shares": 257,
-              "execution_price_proxy_eur": 88.0,
+              "execution_price_proxy_eur": 88,
               "actual_weight_pct": 19.94
             },
             {
@@ -2611,7 +2611,7 @@
               "vol20_pct": 15.41,
               "shares": 308,
               "execution_price_proxy_eur": 78.46,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWQU",
@@ -2629,11 +2629,11 @@
               "target_weight_pct": 20,
               "momentum_score": 0.08062,
               "roc38_pct": 3.48,
-              "roc63_pct": 5.0,
+              "roc63_pct": 5,
               "vol20_pct": 12.59,
               "shares": 573,
               "execution_price_proxy_eur": 42.175,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.33,
@@ -2676,14 +2676,14 @@
               "vol20_pct": 35.72,
               "shares": 1429,
               "execution_price_proxy_eur": 16.662,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SPY4",
               "target_weight_pct": 20,
               "momentum_score": 0.13012,
               "roc38_pct": 5.06,
-              "roc63_pct": 8.0,
+              "roc63_pct": 8,
               "vol20_pct": 11.96,
               "shares": 253,
               "execution_price_proxy_eur": 93.79,
@@ -2719,7 +2719,7 @@
               "vol20_pct": 21.53,
               "shares": 1400,
               "execution_price_proxy_eur": 17.448,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWMO",
@@ -2730,7 +2730,7 @@
               "vol20_pct": 16.49,
               "shares": 302,
               "execution_price_proxy_eur": 80.88,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "CSSPX",
@@ -2763,12 +2763,12 @@
               "vol20_pct": 8.34,
               "shares": 772,
               "execution_price_proxy_eur": 31.6418,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.28,
           "cash_eur": 336.7,
-          "portfolio_value_eur": 122117.0,
+          "portfolio_value_eur": 122117,
           "transaction_cost_eur": 24.76
         },
         {
@@ -2795,7 +2795,7 @@
               "vol20_pct": 26.81,
               "shares": 632,
               "execution_price_proxy_eur": 39.335,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWMO",
@@ -2849,7 +2849,7 @@
               "vol20_pct": 23.83,
               "shares": 1294,
               "execution_price_proxy_eur": 18.812,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "COPA",
@@ -2902,7 +2902,7 @@
               "vol20_pct": 7.73,
               "shares": 2415,
               "execution_price_proxy_eur": 9.673,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SMEA",
@@ -2967,7 +2967,7 @@
               "vol20_pct": 9.57,
               "shares": 2414,
               "execution_price_proxy_eur": 9.582,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IBZL",
@@ -2978,7 +2978,7 @@
               "vol20_pct": 14.89,
               "shares": 1234,
               "execution_price_proxy_eur": 18.7385,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IMEU",
@@ -3011,12 +3011,12 @@
               "vol20_pct": 17.09,
               "shares": 1316,
               "execution_price_proxy_eur": 17.572,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.05,
           "cash_eur": 54.4,
-          "portfolio_value_eur": 115635.0,
+          "portfolio_value_eur": 115635,
           "transaction_cost_eur": 46.34
         },
         {
@@ -3032,7 +3032,7 @@
               "vol20_pct": 14.88,
               "shares": 1258,
               "execution_price_proxy_eur": 18.234,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IESZ",
@@ -3043,7 +3043,7 @@
               "vol20_pct": 7.43,
               "shares": 2398,
               "execution_price_proxy_eur": 9.567,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "XMME",
@@ -3097,7 +3097,7 @@
               "vol20_pct": 21.03,
               "shares": 1207,
               "execution_price_proxy_eur": 19.65,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "XMME",
@@ -3141,7 +3141,7 @@
               "vol20_pct": 21.15,
               "shares": 1234,
               "execution_price_proxy_eur": 19.2165,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.05,
@@ -3162,7 +3162,7 @@
               "vol20_pct": 16.49,
               "shares": 1174,
               "execution_price_proxy_eur": 21.09,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "XMME",
@@ -3184,7 +3184,7 @@
               "vol20_pct": 11.98,
               "shares": 302,
               "execution_price_proxy_eur": 82.01,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWVL",
@@ -3195,7 +3195,7 @@
               "vol20_pct": 8.77,
               "shares": 528,
               "execution_price_proxy_eur": 46.895,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "CSSPX",
@@ -3238,18 +3238,18 @@
               "vol20_pct": 28.64,
               "shares": 1229,
               "execution_price_proxy_eur": 20.7,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWVL",
               "target_weight_pct": 20,
               "momentum_score": 0.1738,
-              "roc38_pct": 7.0,
+              "roc38_pct": 7,
               "roc63_pct": 14.08,
               "vol20_pct": 14.15,
               "shares": 520,
               "execution_price_proxy_eur": 48.935,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "CSSPX",
@@ -3271,7 +3271,7 @@
               "vol20_pct": 19.48,
               "shares": 1222,
               "execution_price_proxy_eur": 20.8171,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.05,
@@ -3292,7 +3292,7 @@
               "vol20_pct": 19.86,
               "shares": 1156,
               "execution_price_proxy_eur": 22.0563,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWVL",
@@ -3303,7 +3303,7 @@
               "vol20_pct": 14.49,
               "shares": 513,
               "execution_price_proxy_eur": 49.69,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "XMME",
@@ -3314,7 +3314,7 @@
               "vol20_pct": 15.88,
               "shares": 400,
               "execution_price_proxy_eur": 63.748,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "COPA",
@@ -3368,7 +3368,7 @@
               "vol20_pct": 23.07,
               "shares": 616,
               "execution_price_proxy_eur": 42.375,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IBZL",
@@ -3379,7 +3379,7 @@
               "vol20_pct": 27.58,
               "shares": 1209,
               "execution_price_proxy_eur": 21.5895,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SMEA",
@@ -3401,7 +3401,7 @@
               "vol20_pct": 6.12,
               "shares": 723,
               "execution_price_proxy_eur": 36.1018,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.02,
@@ -3422,7 +3422,7 @@
               "vol20_pct": 23.48,
               "shares": 1099,
               "execution_price_proxy_eur": 25.2595,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWVL",
@@ -3433,7 +3433,7 @@
               "vol20_pct": 11.49,
               "shares": 506,
               "execution_price_proxy_eur": 54.87,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "XMME",
@@ -3498,7 +3498,7 @@
               "vol20_pct": 12.82,
               "shares": 397,
               "execution_price_proxy_eur": 72.486,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWVL",
@@ -3573,7 +3573,7 @@
               "vol20_pct": 21.16,
               "shares": 1050,
               "execution_price_proxy_eur": 26.7595,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWVL",
@@ -3614,14 +3614,14 @@
               "momentum_score": 0.11369,
               "roc38_pct": 1.92,
               "roc63_pct": 6.18,
-              "vol20_pct": 13.0,
+              "vol20_pct": 13,
               "shares": 292,
               "execution_price_proxy_eur": 96.19,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.12,
-          "cash_eur": 173.0,
+          "cash_eur": 173,
           "portfolio_value_eur": 140464.7,
           "transaction_cost_eur": 56.27
         },
@@ -3638,7 +3638,7 @@
               "vol20_pct": 20.19,
               "shares": 427,
               "execution_price_proxy_eur": 69.38,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "XMME",
@@ -3753,7 +3753,7 @@
           "cash_weight_pct": 0.17,
           "cash_eur": 247.1,
           "portfolio_value_eur": 148543.52,
-          "transaction_cost_eur": 60.0
+          "transaction_cost_eur": 60
         },
         {
           "signal_date": "2026-07-31",
@@ -3844,7 +3844,7 @@
               "vol20_pct": 15.53,
               "shares": 592,
               "execution_price_proxy_eur": 48.4,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "XMME",
@@ -3866,7 +3866,7 @@
               "vol20_pct": 6.73,
               "shares": 715,
               "execution_price_proxy_eur": 40.0924,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SJPA",
@@ -3909,7 +3909,7 @@
               "vol20_pct": 24.53,
               "shares": 585,
               "execution_price_proxy_eur": 49.58,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWMO",
@@ -3985,7 +3985,7 @@
               "vol20_pct": 10.08,
               "shares": 38,
               "execution_price_proxy_eur": 735.51,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SPY4",
@@ -4028,7 +4028,7 @@
               "vol20_pct": 15.49,
               "shares": 2347,
               "execution_price_proxy_eur": 11.964,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SPY4",
@@ -4061,7 +4061,7 @@
               "vol20_pct": 18.14,
               "shares": 695,
               "execution_price_proxy_eur": 40.4,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.14,
@@ -4071,7 +4071,7 @@
         }
       ],
       "series": [
-        100.0,
+        100,
         100.61709,
         101.03686,
         100.7287,
@@ -5644,7 +5644,7 @@
           "start_date": "2023-12-07",
           "end_date": "2023-12-29",
           "return_pct": 2.305,
-          "start_value_eur": 100000.0,
+          "start_value_eur": 100000,
           "end_value_eur": 102305.09,
           "transaction_cost_pct": -0.099,
           "contributions": [
@@ -7341,7 +7341,7 @@
               "vol20_pct": 7.46,
               "shares": 476,
               "execution_price_proxy_eur": 52.47,
-              "actual_weight_pct": 25.0
+              "actual_weight_pct": 25
             },
             {
               "ticker": "CSSPX",
@@ -7395,7 +7395,7 @@
               "vol20_pct": 14.63,
               "shares": 1414,
               "execution_price_proxy_eur": 21.7859,
-              "actual_weight_pct": 30.0
+              "actual_weight_pct": 30
             },
             {
               "ticker": "IWQU",
@@ -7406,7 +7406,7 @@
               "vol20_pct": 8.77,
               "shares": 479,
               "execution_price_proxy_eur": 53.6,
-              "actual_weight_pct": 25.0
+              "actual_weight_pct": 25
             },
             {
               "ticker": "CSSPX",
@@ -7428,7 +7428,7 @@
               "vol20_pct": 9.75,
               "shares": 1884,
               "execution_price_proxy_eur": 8.174,
-              "actual_weight_pct": 15.0
+              "actual_weight_pct": 15
             },
             {
               "ticker": "SMEA",
@@ -7493,7 +7493,7 @@
               "vol20_pct": 15.37,
               "shares": 321,
               "execution_price_proxy_eur": 48.35,
-              "actual_weight_pct": 15.0
+              "actual_weight_pct": 15
             },
             {
               "ticker": "IBZL",
@@ -7536,7 +7536,7 @@
               "vol20_pct": 12.4,
               "shares": 467,
               "execution_price_proxy_eur": 59.1,
-              "actual_weight_pct": 25.0
+              "actual_weight_pct": 25
             },
             {
               "ticker": "CSSPX",
@@ -7739,7 +7739,7 @@
               "momentum_score": 0.1323,
               "roc38_pct": 1.24,
               "roc63_pct": 3.19,
-              "vol20_pct": 8.0,
+              "vol20_pct": 8,
               "shares": 371,
               "execution_price_proxy_eur": 60.85,
               "actual_weight_pct": 19.96
@@ -7807,7 +7807,7 @@
               "vol20_pct": 6.67,
               "shares": 365,
               "execution_price_proxy_eur": 62.99,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "XMME",
@@ -7818,7 +7818,7 @@
               "vol20_pct": 12.6,
               "shares": 327,
               "execution_price_proxy_eur": 52.724,
-              "actual_weight_pct": 15.0
+              "actual_weight_pct": 15
             },
             {
               "ticker": "IMEU",
@@ -7872,7 +7872,7 @@
               "vol20_pct": 12.2,
               "shares": 362,
               "execution_price_proxy_eur": 62.51,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SPY4",
@@ -7922,7 +7922,7 @@
               "target_weight_pct": 25,
               "momentum_score": 0.08135,
               "roc38_pct": 2.85,
-              "roc63_pct": 2.0,
+              "roc63_pct": 2,
               "vol20_pct": 11.86,
               "shares": 926,
               "execution_price_proxy_eur": 30.8912,
@@ -8056,7 +8056,7 @@
               "vol20_pct": 43.77,
               "shares": 1713,
               "execution_price_proxy_eur": 16.652,
-              "actual_weight_pct": 25.0
+              "actual_weight_pct": 25
             },
             {
               "ticker": "CSSPX",
@@ -8077,7 +8077,7 @@
               "roc63_pct": 10.02,
               "vol20_pct": 10.35,
               "shares": 194,
-              "execution_price_proxy_eur": 88.0,
+              "execution_price_proxy_eur": 88,
               "actual_weight_pct": 14.96
             },
             {
@@ -8132,7 +8132,7 @@
               "vol20_pct": 15.41,
               "shares": 308,
               "execution_price_proxy_eur": 78.46,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWQU",
@@ -8150,7 +8150,7 @@
               "target_weight_pct": 10,
               "momentum_score": 0.08062,
               "roc38_pct": 3.48,
-              "roc63_pct": 5.0,
+              "roc63_pct": 5,
               "vol20_pct": 12.59,
               "shares": 286,
               "execution_price_proxy_eur": 42.175,
@@ -8197,14 +8197,14 @@
               "vol20_pct": 35.72,
               "shares": 1425,
               "execution_price_proxy_eur": 16.662,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SPY4",
               "target_weight_pct": 15,
               "momentum_score": 0.13012,
               "roc38_pct": 5.06,
-              "roc63_pct": 8.0,
+              "roc63_pct": 8,
               "vol20_pct": 11.96,
               "shares": 189,
               "execution_price_proxy_eur": 93.79,
@@ -8240,7 +8240,7 @@
               "vol20_pct": 21.53,
               "shares": 2093,
               "execution_price_proxy_eur": 17.448,
-              "actual_weight_pct": 30.0
+              "actual_weight_pct": 30
             },
             {
               "ticker": "IWMO",
@@ -8338,7 +8338,7 @@
               "vol20_pct": 9.22,
               "shares": 213,
               "execution_price_proxy_eur": 87.5,
-              "actual_weight_pct": 15.0
+              "actual_weight_pct": 15
             },
             {
               "ticker": "IMEU",
@@ -8349,7 +8349,7 @@
               "vol20_pct": 9.37,
               "shares": 372,
               "execution_price_proxy_eur": 33.4013,
-              "actual_weight_pct": 10.0
+              "actual_weight_pct": 10
             }
           ],
           "cash_weight_pct": 0.01,
@@ -8467,7 +8467,7 @@
               "vol20_pct": 15.47,
               "shares": 218,
               "execution_price_proxy_eur": 53.29,
-              "actual_weight_pct": 10.0
+              "actual_weight_pct": 10
             }
           ],
           "cash_weight_pct": 0.14,
@@ -8488,7 +8488,7 @@
               "vol20_pct": 9.57,
               "shares": 3601,
               "execution_price_proxy_eur": 9.582,
-              "actual_weight_pct": 30.0
+              "actual_weight_pct": 30
             },
             {
               "ticker": "IBZL",
@@ -8499,7 +8499,7 @@
               "vol20_pct": 14.89,
               "shares": 1534,
               "execution_price_proxy_eur": 18.7385,
-              "actual_weight_pct": 25.0
+              "actual_weight_pct": 25
             },
             {
               "ticker": "IMEU",
@@ -8651,7 +8651,7 @@
               "vol20_pct": 14.84,
               "shares": 1792,
               "execution_price_proxy_eur": 9.885,
-              "actual_weight_pct": 15.0
+              "actual_weight_pct": 15
             },
             {
               "ticker": "IBZL",
@@ -8716,7 +8716,7 @@
               "vol20_pct": 8.77,
               "shares": 397,
               "execution_price_proxy_eur": 46.895,
-              "actual_weight_pct": 15.0
+              "actual_weight_pct": 15
             },
             {
               "ticker": "CSSPX",
@@ -8748,7 +8748,7 @@
               "vol20_pct": 19.75,
               "shares": 578,
               "execution_price_proxy_eur": 65.828,
-              "actual_weight_pct": 30.0
+              "actual_weight_pct": 30
             },
             {
               "ticker": "LCCN",
@@ -8759,13 +8759,13 @@
               "vol20_pct": 28.64,
               "shares": 1532,
               "execution_price_proxy_eur": 20.7,
-              "actual_weight_pct": 25.0
+              "actual_weight_pct": 25
             },
             {
               "ticker": "IWVL",
               "target_weight_pct": 20,
               "momentum_score": 0.1738,
-              "roc38_pct": 7.0,
+              "roc38_pct": 7,
               "roc63_pct": 14.08,
               "vol20_pct": 14.15,
               "shares": 518,
@@ -8835,7 +8835,7 @@
               "vol20_pct": 15.88,
               "shares": 395,
               "execution_price_proxy_eur": 63.748,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "COPA",
@@ -8900,7 +8900,7 @@
               "vol20_pct": 27.58,
               "shares": 1189,
               "execution_price_proxy_eur": 21.5895,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SMEA",
@@ -9008,7 +9008,7 @@
               "vol20_pct": 23.59,
               "shares": 1627,
               "execution_price_proxy_eur": 26.0719,
-              "actual_weight_pct": 30.0
+              "actual_weight_pct": 30
             },
             {
               "ticker": "XMME",
@@ -9105,7 +9105,7 @@
               "vol20_pct": 17.32,
               "shares": 575,
               "execution_price_proxy_eur": 60.32,
-              "actual_weight_pct": 25.0
+              "actual_weight_pct": 25
             },
             {
               "ticker": "XMME",
@@ -9135,7 +9135,7 @@
               "momentum_score": 0.11369,
               "roc38_pct": 1.92,
               "roc63_pct": 6.18,
-              "vol20_pct": 13.0,
+              "vol20_pct": 13,
               "shares": 144,
               "execution_price_proxy_eur": 96.19,
               "actual_weight_pct": 9.98
@@ -9311,7 +9311,7 @@
               "vol20_pct": 14.94,
               "shares": 272,
               "execution_price_proxy_eur": 102.48,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IMEU",
@@ -9322,7 +9322,7 @@
               "vol20_pct": 10.33,
               "shares": 518,
               "execution_price_proxy_eur": 40.3424,
-              "actual_weight_pct": 15.0
+              "actual_weight_pct": 15
             },
             {
               "ticker": "SMEA",
@@ -9387,7 +9387,7 @@
               "vol20_pct": 6.73,
               "shares": 527,
               "execution_price_proxy_eur": 40.0924,
-              "actual_weight_pct": 15.0
+              "actual_weight_pct": 15
             },
             {
               "ticker": "SJPA",
@@ -9538,7 +9538,7 @@
               "vol20_pct": 23.12,
               "shares": 514,
               "execution_price_proxy_eur": 81.02,
-              "actual_weight_pct": 30.0
+              "actual_weight_pct": 30
             },
             {
               "ticker": "IESZ",
@@ -9549,7 +9549,7 @@
               "vol20_pct": 15.49,
               "shares": 2901,
               "execution_price_proxy_eur": 11.964,
-              "actual_weight_pct": 25.0
+              "actual_weight_pct": 25
             },
             {
               "ticker": "SPY4",
@@ -9592,7 +9592,7 @@
         }
       ],
       "series": [
-        100.0,
+        100,
         100.59151,
         100.98972,
         100.61549,
@@ -11165,7 +11165,7 @@
           "start_date": "2023-12-07",
           "end_date": "2023-12-29",
           "return_pct": 2.305,
-          "start_value_eur": 100000.0,
+          "start_value_eur": 100000,
           "end_value_eur": 102305.09,
           "transaction_cost_pct": -0.099,
           "contributions": [
@@ -12827,7 +12827,7 @@
               "vol20_pct": 7.46,
               "shares": 476,
               "execution_price_proxy_eur": 52.47,
-              "actual_weight_pct": 25.0
+              "actual_weight_pct": 25
             },
             {
               "ticker": "CSSPX",
@@ -12881,7 +12881,7 @@
               "vol20_pct": 14.63,
               "shares": 1414,
               "execution_price_proxy_eur": 21.7859,
-              "actual_weight_pct": 30.0
+              "actual_weight_pct": 30
             },
             {
               "ticker": "IWQU",
@@ -12892,7 +12892,7 @@
               "vol20_pct": 8.77,
               "shares": 479,
               "execution_price_proxy_eur": 53.6,
-              "actual_weight_pct": 25.0
+              "actual_weight_pct": 25
             },
             {
               "ticker": "CSSPX",
@@ -12914,7 +12914,7 @@
               "vol20_pct": 9.75,
               "shares": 1884,
               "execution_price_proxy_eur": 8.174,
-              "actual_weight_pct": 15.0
+              "actual_weight_pct": 15
             },
             {
               "ticker": "SMEA",
@@ -12979,7 +12979,7 @@
               "vol20_pct": 15.37,
               "shares": 321,
               "execution_price_proxy_eur": 48.35,
-              "actual_weight_pct": 15.0
+              "actual_weight_pct": 15
             },
             {
               "ticker": "IBZL",
@@ -13022,7 +13022,7 @@
               "vol20_pct": 12.4,
               "shares": 467,
               "execution_price_proxy_eur": 59.1,
-              "actual_weight_pct": 25.0
+              "actual_weight_pct": 25
             },
             {
               "ticker": "CSSPX",
@@ -13225,7 +13225,7 @@
               "momentum_score": 0.1323,
               "roc38_pct": 1.24,
               "roc63_pct": 3.19,
-              "vol20_pct": 8.0,
+              "vol20_pct": 8,
               "shares": 371,
               "execution_price_proxy_eur": 60.85,
               "actual_weight_pct": 19.96
@@ -13293,7 +13293,7 @@
               "vol20_pct": 6.67,
               "shares": 365,
               "execution_price_proxy_eur": 62.99,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "XMME",
@@ -13304,7 +13304,7 @@
               "vol20_pct": 12.6,
               "shares": 327,
               "execution_price_proxy_eur": 52.724,
-              "actual_weight_pct": 15.0
+              "actual_weight_pct": 15
             },
             {
               "ticker": "IMEU",
@@ -13358,7 +13358,7 @@
               "vol20_pct": 12.2,
               "shares": 362,
               "execution_price_proxy_eur": 62.51,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SPY4",
@@ -13408,7 +13408,7 @@
               "target_weight_pct": 25,
               "momentum_score": 0.08135,
               "roc38_pct": 2.85,
-              "roc63_pct": 2.0,
+              "roc63_pct": 2,
               "vol20_pct": 11.86,
               "shares": 926,
               "execution_price_proxy_eur": 30.8912,
@@ -13552,7 +13552,7 @@
               "roc63_pct": 10.02,
               "vol20_pct": 10.35,
               "shares": 258,
-              "execution_price_proxy_eur": 88.0,
+              "execution_price_proxy_eur": 88,
               "actual_weight_pct": 19.98
             },
             {
@@ -13564,7 +13564,7 @@
               "vol20_pct": 9.25,
               "shares": 265,
               "execution_price_proxy_eur": 64.3,
-              "actual_weight_pct": 15.0
+              "actual_weight_pct": 15
             },
             {
               "ticker": "XMME",
@@ -13618,7 +13618,7 @@
               "vol20_pct": 15.41,
               "shares": 312,
               "execution_price_proxy_eur": 78.46,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWQU",
@@ -13636,7 +13636,7 @@
               "target_weight_pct": 10,
               "momentum_score": 0.08062,
               "roc38_pct": 3.48,
-              "roc63_pct": 5.0,
+              "roc63_pct": 5,
               "vol20_pct": 12.59,
               "shares": 290,
               "execution_price_proxy_eur": 42.175,
@@ -13683,14 +13683,14 @@
               "vol20_pct": 35.72,
               "shares": 1443,
               "execution_price_proxy_eur": 16.662,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SPY4",
               "target_weight_pct": 15,
               "momentum_score": 0.13012,
               "roc38_pct": 5.06,
-              "roc63_pct": 8.0,
+              "roc63_pct": 8,
               "vol20_pct": 11.96,
               "shares": 192,
               "execution_price_proxy_eur": 93.79,
@@ -13726,7 +13726,7 @@
               "vol20_pct": 21.53,
               "shares": 2120,
               "execution_price_proxy_eur": 17.448,
-              "actual_weight_pct": 30.0
+              "actual_weight_pct": 30
             },
             {
               "ticker": "IWMO",
@@ -13791,7 +13791,7 @@
               "vol20_pct": 31.34,
               "shares": 2000,
               "execution_price_proxy_eur": 18.882,
-              "actual_weight_pct": 30.0
+              "actual_weight_pct": 30
             },
             {
               "ticker": "COPA",
@@ -13802,7 +13802,7 @@
               "vol20_pct": 26.81,
               "shares": 800,
               "execution_price_proxy_eur": 39.335,
-              "actual_weight_pct": 25.0
+              "actual_weight_pct": 25
             },
             {
               "ticker": "IWMO",
@@ -13835,7 +13835,7 @@
               "vol20_pct": 9.37,
               "shares": 377,
               "execution_price_proxy_eur": 33.4013,
-              "actual_weight_pct": 10.0
+              "actual_weight_pct": 10
             }
           ],
           "cash_weight_pct": 0.09,
@@ -13856,7 +13856,7 @@
               "vol20_pct": 23.83,
               "shares": 1984,
               "execution_price_proxy_eur": 18.812,
-              "actual_weight_pct": 30.0
+              "actual_weight_pct": 30
             },
             {
               "ticker": "COPA",
@@ -13909,7 +13909,7 @@
               "vol20_pct": 7.73,
               "shares": 3651,
               "execution_price_proxy_eur": 9.673,
-              "actual_weight_pct": 30.0
+              "actual_weight_pct": 30
             },
             {
               "ticker": "XBLC",
@@ -14050,7 +14050,7 @@
               "vol20_pct": 9.87,
               "shares": 149,
               "execution_price_proxy_eur": 77.61,
-              "actual_weight_pct": 10.0
+              "actual_weight_pct": 10
             }
           ],
           "cash_weight_pct": 0.03,
@@ -14071,7 +14071,7 @@
               "vol20_pct": 21.03,
               "shares": 1837,
               "execution_price_proxy_eur": 19.65,
-              "actual_weight_pct": 30.0
+              "actual_weight_pct": 30
             },
             {
               "ticker": "XMME",
@@ -14082,7 +14082,7 @@
               "vol20_pct": 12.67,
               "shares": 518,
               "execution_price_proxy_eur": 58.064,
-              "actual_weight_pct": 25.0
+              "actual_weight_pct": 25
             },
             {
               "ticker": "IWVL",
@@ -14104,7 +14104,7 @@
               "vol20_pct": 14.84,
               "shares": 1826,
               "execution_price_proxy_eur": 9.885,
-              "actual_weight_pct": 15.0
+              "actual_weight_pct": 15
             },
             {
               "ticker": "IBZL",
@@ -14115,7 +14115,7 @@
               "vol20_pct": 21.15,
               "shares": 626,
               "execution_price_proxy_eur": 19.2165,
-              "actual_weight_pct": 10.0
+              "actual_weight_pct": 10
             }
           ],
           "cash_weight_pct": 0.02,
@@ -14218,7 +14218,7 @@
               "ticker": "IWVL",
               "target_weight_pct": 20,
               "momentum_score": 0.1738,
-              "roc38_pct": 7.0,
+              "roc38_pct": 7,
               "roc63_pct": 14.08,
               "vol20_pct": 14.15,
               "shares": 528,
@@ -14245,7 +14245,7 @@
               "vol20_pct": 19.48,
               "shares": 621,
               "execution_price_proxy_eur": 20.8171,
-              "actual_weight_pct": 10.0
+              "actual_weight_pct": 10
             }
           ],
           "cash_weight_pct": 0.29,
@@ -14266,7 +14266,7 @@
               "vol20_pct": 19.86,
               "shares": 1745,
               "execution_price_proxy_eur": 22.0563,
-              "actual_weight_pct": 30.0
+              "actual_weight_pct": 30
             },
             {
               "ticker": "IWVL",
@@ -14342,7 +14342,7 @@
               "vol20_pct": 23.07,
               "shares": 772,
               "execution_price_proxy_eur": 42.375,
-              "actual_weight_pct": 25.0
+              "actual_weight_pct": 25
             },
             {
               "ticker": "IBZL",
@@ -14353,7 +14353,7 @@
               "vol20_pct": 27.58,
               "shares": 1212,
               "execution_price_proxy_eur": 21.5895,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SMEA",
@@ -14396,7 +14396,7 @@
               "vol20_pct": 23.48,
               "shares": 1656,
               "execution_price_proxy_eur": 25.2595,
-              "actual_weight_pct": 30.0
+              "actual_weight_pct": 30
             },
             {
               "ticker": "IWVL",
@@ -14418,7 +14418,7 @@
               "vol20_pct": 13.44,
               "shares": 403,
               "execution_price_proxy_eur": 69.176,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IMEU",
@@ -14461,7 +14461,7 @@
               "vol20_pct": 23.59,
               "shares": 1658,
               "execution_price_proxy_eur": 26.0719,
-              "actual_weight_pct": 30.0
+              "actual_weight_pct": 30
             },
             {
               "ticker": "XMME",
@@ -14472,7 +14472,7 @@
               "vol20_pct": 12.82,
               "shares": 497,
               "execution_price_proxy_eur": 72.486,
-              "actual_weight_pct": 25.0
+              "actual_weight_pct": 25
             },
             {
               "ticker": "IWVL",
@@ -14494,7 +14494,7 @@
               "vol20_pct": 14.9,
               "shares": 327,
               "execution_price_proxy_eur": 66.09,
-              "actual_weight_pct": 15.0
+              "actual_weight_pct": 15
             },
             {
               "ticker": "SMEA",
@@ -14588,10 +14588,10 @@
               "momentum_score": 0.11369,
               "roc38_pct": 1.92,
               "roc63_pct": 6.18,
-              "vol20_pct": 13.0,
+              "vol20_pct": 13,
               "shares": 147,
               "execution_price_proxy_eur": 96.19,
-              "actual_weight_pct": 10.0
+              "actual_weight_pct": 10
             }
           ],
           "cash_weight_pct": 0.02,
@@ -14645,7 +14645,7 @@
               "vol20_pct": 28.17,
               "shares": 455,
               "execution_price_proxy_eur": 48.765,
-              "actual_weight_pct": 15.0
+              "actual_weight_pct": 15
             },
             {
               "ticker": "CSSPX",
@@ -14699,7 +14699,7 @@
               "vol20_pct": 31.85,
               "shares": 361,
               "execution_price_proxy_eur": 82.142,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SJPA",
@@ -14775,7 +14775,7 @@
               "vol20_pct": 10.33,
               "shares": 528,
               "execution_price_proxy_eur": 40.3424,
-              "actual_weight_pct": 15.0
+              "actual_weight_pct": 15
             },
             {
               "ticker": "SMEA",
@@ -14964,7 +14964,7 @@
           ],
           "cash_weight_pct": 25.31,
           "cash_eur": 35905.79,
-          "portfolio_value_eur": 141887.0,
+          "portfolio_value_eur": 141887,
           "transaction_cost_eur": 109.65
         },
         {
@@ -14991,7 +14991,7 @@
               "vol20_pct": 15.49,
               "shares": 2972,
               "execution_price_proxy_eur": 11.964,
-              "actual_weight_pct": 25.0
+              "actual_weight_pct": 25
             },
             {
               "ticker": "SPY4",
@@ -15024,7 +15024,7 @@
               "vol20_pct": 18.14,
               "shares": 352,
               "execution_price_proxy_eur": 40.4,
-              "actual_weight_pct": 10.0
+              "actual_weight_pct": 10
             }
           ],
           "cash_weight_pct": 0.07,
@@ -15034,7 +15034,7 @@
         }
       ],
       "series": [
-        100.0,
+        100,
         100.59151,
         100.98972,
         100.61549,
@@ -16607,7 +16607,7 @@
           "start_date": "2023-12-07",
           "end_date": "2023-12-29",
           "return_pct": 2.12,
-          "start_value_eur": 100000.0,
+          "start_value_eur": 100000,
           "end_value_eur": 102120.19,
           "transaction_cost_pct": -0.1,
           "contributions": [
@@ -18427,7 +18427,7 @@
               "vol20_pct": 9.75,
               "shares": 2510,
               "execution_price_proxy_eur": 8.174,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SMEA",
@@ -18444,7 +18444,7 @@
           "cash_weight_pct": 0.18,
           "cash_eur": 183.97,
           "portfolio_value_eur": 102571.16,
-          "transaction_cost_eur": 21.0
+          "transaction_cost_eur": 21
         },
         {
           "signal_date": "2024-01-31",
@@ -18503,7 +18503,7 @@
               "vol20_pct": 9.78,
               "shares": 743,
               "execution_price_proxy_eur": 27.8278,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.5,
@@ -18557,7 +18557,7 @@
               "vol20_pct": 9.64,
               "shares": 431,
               "execution_price_proxy_eur": 50.83,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SPY4",
@@ -18633,7 +18633,7 @@
               "vol20_pct": 14.6,
               "shares": 438,
               "execution_price_proxy_eur": 50.97,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.59,
@@ -18654,7 +18654,7 @@
               "vol20_pct": 16.91,
               "shares": 582,
               "execution_price_proxy_eur": 37.455,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "XMME",
@@ -18665,7 +18665,7 @@
               "vol20_pct": 12.92,
               "shares": 425,
               "execution_price_proxy_eur": 51.278,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "LCCN",
@@ -18716,7 +18716,7 @@
               "momentum_score": 0.1323,
               "roc38_pct": 1.24,
               "roc63_pct": 3.19,
-              "vol20_pct": 8.0,
+              "vol20_pct": 8,
               "shares": 357,
               "execution_price_proxy_eur": 60.85,
               "actual_weight_pct": 19.96
@@ -18806,7 +18806,7 @@
               "vol20_pct": 12.93,
               "shares": 444,
               "execution_price_proxy_eur": 49.96,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.18,
@@ -18838,7 +18838,7 @@
               "vol20_pct": 9.33,
               "shares": 551,
               "execution_price_proxy_eur": 39.795,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SJPA",
@@ -18860,7 +18860,7 @@
               "vol20_pct": 3.66,
               "shares": 142,
               "execution_price_proxy_eur": 154.4,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 20.02,
@@ -18881,14 +18881,14 @@
               "vol20_pct": 18.74,
               "shares": 346,
               "execution_price_proxy_eur": 63.73,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IMEU",
               "target_weight_pct": 20,
               "momentum_score": 0.08135,
               "roc38_pct": 2.85,
-              "roc63_pct": 2.0,
+              "roc63_pct": 2,
               "vol20_pct": 11.86,
               "shares": 714,
               "execution_price_proxy_eur": 30.8912,
@@ -19032,7 +19032,7 @@
               "roc63_pct": 10.02,
               "vol20_pct": 10.35,
               "shares": 249,
-              "execution_price_proxy_eur": 88.0,
+              "execution_price_proxy_eur": 88,
               "actual_weight_pct": 19.94
             }
           ],
@@ -19094,11 +19094,11 @@
               "target_weight_pct": 20,
               "momentum_score": 0.08062,
               "roc38_pct": 3.48,
-              "roc63_pct": 5.0,
+              "roc63_pct": 5,
               "vol20_pct": 12.59,
               "shares": 550,
               "execution_price_proxy_eur": 42.175,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.63,
@@ -19130,7 +19130,7 @@
               "vol20_pct": 9.31,
               "shares": 291,
               "execution_price_proxy_eur": 78.52,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "LCCN",
@@ -19217,7 +19217,7 @@
               "vol20_pct": 8.34,
               "shares": 736,
               "execution_price_proxy_eur": 31.6418,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.34,
@@ -19238,7 +19238,7 @@
               "vol20_pct": 31.34,
               "shares": 1255,
               "execution_price_proxy_eur": 18.882,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "COPA",
@@ -19303,10 +19303,10 @@
               "vol20_pct": 26.37,
               "shares": 559,
               "execution_price_proxy_eur": 41.845,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
-          "cash_weight_pct": 80.0,
+          "cash_weight_pct": 80,
           "cash_eur": 93553.39,
           "portfolio_value_eur": 116944.74,
           "transaction_cost_eur": 46.75
@@ -19345,7 +19345,7 @@
               "vol20_pct": 7.73,
               "shares": 2357,
               "execution_price_proxy_eur": 9.673,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SMEA",
@@ -19475,7 +19475,7 @@
               "vol20_pct": 14.88,
               "shares": 1243,
               "execution_price_proxy_eur": 18.234,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IESZ",
@@ -19486,7 +19486,7 @@
               "vol20_pct": 7.43,
               "shares": 2369,
               "execution_price_proxy_eur": 9.567,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "XMME",
@@ -19519,7 +19519,7 @@
               "vol20_pct": 9.87,
               "shares": 292,
               "execution_price_proxy_eur": 77.61,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.18,
@@ -19605,7 +19605,7 @@
               "vol20_pct": 16.49,
               "shares": 1146,
               "execution_price_proxy_eur": 21.09,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "XMME",
@@ -19676,7 +19676,7 @@
               "ticker": "IWVL",
               "target_weight_pct": 20,
               "momentum_score": 0.1738,
-              "roc38_pct": 7.0,
+              "roc38_pct": 7,
               "roc63_pct": 14.08,
               "vol20_pct": 14.15,
               "shares": 507,
@@ -19703,7 +19703,7 @@
               "vol20_pct": 19.48,
               "shares": 1193,
               "execution_price_proxy_eur": 20.8171,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SJPA",
@@ -19714,7 +19714,7 @@
               "vol20_pct": 20.54,
               "shares": 419,
               "execution_price_proxy_eur": 59.26,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.06,
@@ -19735,7 +19735,7 @@
               "vol20_pct": 19.86,
               "shares": 1130,
               "execution_price_proxy_eur": 22.0563,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWVL",
@@ -19800,7 +19800,7 @@
               "vol20_pct": 7.04,
               "shares": 498,
               "execution_price_proxy_eur": 51.66,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "COPA",
@@ -19811,7 +19811,7 @@
               "vol20_pct": 23.07,
               "shares": 607,
               "execution_price_proxy_eur": 42.375,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SMEA",
@@ -19844,7 +19844,7 @@
               "vol20_pct": 7.25,
               "shares": 2503,
               "execution_price_proxy_eur": 10.276,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.07,
@@ -19865,7 +19865,7 @@
               "vol20_pct": 23.48,
               "shares": 1054,
               "execution_price_proxy_eur": 25.2595,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWVL",
@@ -19887,7 +19887,7 @@
               "vol20_pct": 13.44,
               "shares": 385,
               "execution_price_proxy_eur": 69.176,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IMEU",
@@ -19986,7 +19986,7 @@
           "signal_date": "2026-03-31",
           "effective_date": "2026-04-01",
           "holdings": [],
-          "cash_weight_pct": 100.0,
+          "cash_weight_pct": 100,
           "cash_eur": 134330.34,
           "portfolio_value_eur": 134330.34,
           "transaction_cost_eur": 67.1
@@ -20045,7 +20045,7 @@
               "momentum_score": 0.11369,
               "roc38_pct": 1.92,
               "roc63_pct": 6.18,
-              "vol20_pct": 13.0,
+              "vol20_pct": 13,
               "shares": 279,
               "execution_price_proxy_eur": 96.19,
               "actual_weight_pct": 19.99
@@ -20145,7 +20145,7 @@
               "vol20_pct": 20.41,
               "shares": 400,
               "execution_price_proxy_eur": 70.99,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SPY4",
@@ -20221,7 +20221,7 @@
               "vol20_pct": 16.33,
               "shares": 1091,
               "execution_price_proxy_eur": 25.3355,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 39.98,
@@ -20436,7 +20436,7 @@
         }
       ],
       "series": [
-        100.0,
+        100,
         100.61709,
         101.03686,
         100.7287,
@@ -22009,7 +22009,7 @@
           "start_date": "2023-12-07",
           "end_date": "2023-12-29",
           "return_pct": 2.12,
-          "start_value_eur": 100000.0,
+          "start_value_eur": 100000,
           "end_value_eur": 102120.19,
           "transaction_cost_pct": -0.1,
           "contributions": [
@@ -22225,7 +22225,7 @@
           "end_date": "2024-05-31",
           "return_pct": 0.143,
           "start_value_eur": 109615.65,
-          "end_value_eur": 109772.0,
+          "end_value_eur": 109772,
           "transaction_cost_pct": -0.099,
           "contributions": [
             {
@@ -22287,7 +22287,7 @@
           "start_date": "2024-05-31",
           "end_date": "2024-06-28",
           "return_pct": 0.476,
-          "start_value_eur": 109772.0,
+          "start_value_eur": 109772,
           "end_value_eur": 110294.7,
           "transaction_cost_pct": -0.04,
           "contributions": [
@@ -23814,7 +23814,7 @@
               "vol20_pct": 9.75,
               "shares": 2510,
               "execution_price_proxy_eur": 8.174,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SMEA",
@@ -23831,7 +23831,7 @@
           "cash_weight_pct": 0.18,
           "cash_eur": 183.97,
           "portfolio_value_eur": 102571.16,
-          "transaction_cost_eur": 21.0
+          "transaction_cost_eur": 21
         },
         {
           "signal_date": "2024-01-31",
@@ -23890,7 +23890,7 @@
               "vol20_pct": 9.78,
               "shares": 743,
               "execution_price_proxy_eur": 27.8278,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.5,
@@ -23944,7 +23944,7 @@
               "vol20_pct": 9.64,
               "shares": 431,
               "execution_price_proxy_eur": 50.83,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SPY4",
@@ -24020,7 +24020,7 @@
               "vol20_pct": 14.6,
               "shares": 438,
               "execution_price_proxy_eur": 50.97,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.59,
@@ -24052,7 +24052,7 @@
               "vol20_pct": 12.92,
               "shares": 425,
               "execution_price_proxy_eur": 51.278,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SMEA",
@@ -24214,7 +24214,7 @@
               "vol20_pct": 9.33,
               "shares": 548,
               "execution_price_proxy_eur": 39.795,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SJPA",
@@ -24225,7 +24225,7 @@
               "vol20_pct": 15.61,
               "shares": 435,
               "execution_price_proxy_eur": 50.14,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "XBLC",
@@ -24264,11 +24264,11 @@
               "target_weight_pct": 20,
               "momentum_score": 0.08135,
               "roc38_pct": 2.85,
-              "roc63_pct": 2.0,
+              "roc63_pct": 2,
               "vol20_pct": 11.86,
               "shares": 711,
               "execution_price_proxy_eur": 30.8912,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SMEA",
@@ -24355,7 +24355,7 @@
               "vol20_pct": 17.33,
               "shares": 398,
               "execution_price_proxy_eur": 55.06,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IESZ",
@@ -24378,7 +24378,7 @@
           "signal_date": "2024-10-31",
           "effective_date": "2024-11-01",
           "holdings": [],
-          "cash_weight_pct": 100.0,
+          "cash_weight_pct": 100,
           "cash_eur": 109457.24,
           "portfolio_value_eur": 109457.24,
           "transaction_cost_eur": 54.7
@@ -24429,14 +24429,14 @@
               "vol20_pct": 13.87,
               "shares": 319,
               "execution_price_proxy_eur": 68.6,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWVL",
               "target_weight_pct": 20,
               "momentum_score": 0.08062,
               "roc38_pct": 3.48,
-              "roc63_pct": 5.0,
+              "roc63_pct": 5,
               "vol20_pct": 12.59,
               "shares": 519,
               "execution_price_proxy_eur": 42.175,
@@ -24547,7 +24547,7 @@
               "vol20_pct": 31.34,
               "shares": 1172,
               "execution_price_proxy_eur": 18.882,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SMEA",
@@ -24676,7 +24676,7 @@
               "vol20_pct": 9.07,
               "shares": 634,
               "execution_price_proxy_eur": 32.933,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "XBLC",
@@ -24752,7 +24752,7 @@
               "vol20_pct": 8.88,
               "shares": 484,
               "execution_price_proxy_eur": 42.7,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "XBLC",
@@ -24806,7 +24806,7 @@
               "vol20_pct": 11.9,
               "shares": 363,
               "execution_price_proxy_eur": 56.758,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "CSSPX",
@@ -24849,7 +24849,7 @@
               "vol20_pct": 21.03,
               "shares": 1084,
               "execution_price_proxy_eur": 19.65,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWVL",
@@ -24871,7 +24871,7 @@
               "vol20_pct": 14.84,
               "shares": 2155,
               "execution_price_proxy_eur": 9.885,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IBZL",
@@ -24899,7 +24899,7 @@
           "cash_weight_pct": 0.05,
           "cash_eur": 56.87,
           "portfolio_value_eur": 106500.19,
-          "transaction_cost_eur": 43.0
+          "transaction_cost_eur": 43
         },
         {
           "signal_date": "2025-09-30",
@@ -24914,7 +24914,7 @@
               "vol20_pct": 16.49,
               "shares": 1046,
               "execution_price_proxy_eur": 21.09,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "XMME",
@@ -24925,7 +24925,7 @@
               "vol20_pct": 8.06,
               "shares": 354,
               "execution_price_proxy_eur": 62.326,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWMO",
@@ -24936,7 +24936,7 @@
               "vol20_pct": 11.98,
               "shares": 269,
               "execution_price_proxy_eur": 82.01,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWVL",
@@ -24985,7 +24985,7 @@
               "ticker": "IWVL",
               "target_weight_pct": 20,
               "momentum_score": 0.1738,
-              "roc38_pct": 7.0,
+              "roc38_pct": 7,
               "roc63_pct": 14.08,
               "vol20_pct": 14.15,
               "shares": 463,
@@ -25012,7 +25012,7 @@
               "vol20_pct": 19.48,
               "shares": 1089,
               "execution_price_proxy_eur": 20.8171,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SJPA",
@@ -25066,7 +25066,7 @@
               "vol20_pct": 16.12,
               "shares": 573,
               "execution_price_proxy_eur": 39.725,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SJPA",
@@ -25077,7 +25077,7 @@
               "vol20_pct": 14.18,
               "shares": 388,
               "execution_price_proxy_eur": 58.67,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "CSSPX",
@@ -25109,7 +25109,7 @@
               "vol20_pct": 7.04,
               "shares": 448,
               "execution_price_proxy_eur": 51.66,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "COPA",
@@ -25153,7 +25153,7 @@
               "vol20_pct": 7.25,
               "shares": 2253,
               "execution_price_proxy_eur": 10.276,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.07,
@@ -25207,7 +25207,7 @@
               "vol20_pct": 9.33,
               "shares": 642,
               "execution_price_proxy_eur": 37.3302,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SJPA",
@@ -25304,10 +25304,10 @@
               "vol20_pct": 30.3,
               "shares": 918,
               "execution_price_proxy_eur": 26.3408,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
-          "cash_weight_pct": 80.0,
+          "cash_weight_pct": 80,
           "cash_eur": 96718.51,
           "portfolio_value_eur": 120899.4,
           "transaction_cost_eur": 48.28
@@ -25347,7 +25347,7 @@
               "vol20_pct": 24.95,
               "shares": 263,
               "execution_price_proxy_eur": 92.19,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SPY4",
@@ -25355,10 +25355,10 @@
               "momentum_score": 0.11369,
               "roc38_pct": 1.92,
               "roc63_pct": 6.18,
-              "vol20_pct": 13.0,
+              "vol20_pct": 13,
               "shares": 252,
               "execution_price_proxy_eur": 96.19,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "CSSPX",
@@ -25390,7 +25390,7 @@
               "vol20_pct": 20.19,
               "shares": 379,
               "execution_price_proxy_eur": 69.38,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "XMME",
@@ -25520,7 +25520,7 @@
               "vol20_pct": 10.33,
               "shares": 627,
               "execution_price_proxy_eur": 40.3424,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SMEA",
@@ -25596,7 +25596,7 @@
               "vol20_pct": 20.55,
               "shares": 311,
               "execution_price_proxy_eur": 80.92,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IESZ",
@@ -25758,7 +25758,7 @@
               "vol20_pct": 2.26,
               "shares": 151,
               "execution_price_proxy_eur": 162.13,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 40.04,
@@ -25768,7 +25768,7 @@
         }
       ],
       "series": [
-        100.0,
+        100,
         100.61709,
         101.03686,
         100.7287,
@@ -27341,7 +27341,7 @@
           "start_date": "2023-12-07",
           "end_date": "2023-12-29",
           "return_pct": 2.12,
-          "start_value_eur": 100000.0,
+          "start_value_eur": 100000,
           "end_value_eur": 102120.19,
           "transaction_cost_pct": -0.1,
           "contributions": [
@@ -29125,7 +29125,7 @@
               "vol20_pct": 9.75,
               "shares": 2510,
               "execution_price_proxy_eur": 8.174,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SMEA",
@@ -29142,7 +29142,7 @@
           "cash_weight_pct": 0.18,
           "cash_eur": 183.97,
           "portfolio_value_eur": 102571.16,
-          "transaction_cost_eur": 21.0
+          "transaction_cost_eur": 21
         },
         {
           "signal_date": "2024-01-31",
@@ -29436,10 +29436,10 @@
               "momentum_score": 0.1323,
               "roc38_pct": 1.24,
               "roc63_pct": 3.19,
-              "vol20_pct": 8.0,
+              "vol20_pct": 8,
               "shares": 363,
               "execution_price_proxy_eur": 60.85,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "CSSPX",
@@ -29461,13 +29461,13 @@
               "vol20_pct": 8.21,
               "shares": 277,
               "execution_price_proxy_eur": 79.76,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.22,
           "cash_eur": 239.18,
           "portfolio_value_eur": 110464.36,
-          "transaction_cost_eur": 33.0
+          "transaction_cost_eur": 33
         },
         {
           "signal_date": "2024-06-28",
@@ -29515,7 +29515,7 @@
               "vol20_pct": 12.6,
               "shares": 427,
               "execution_price_proxy_eur": 52.724,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IMEU",
@@ -29619,11 +29619,11 @@
               "target_weight_pct": 20,
               "momentum_score": 0.08135,
               "roc38_pct": 2.85,
-              "roc63_pct": 2.0,
+              "roc63_pct": 2,
               "vol20_pct": 11.86,
               "shares": 723,
               "execution_price_proxy_eur": 30.8912,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SMEA",
@@ -29688,7 +29688,7 @@
               "vol20_pct": 21.55,
               "shares": 311,
               "execution_price_proxy_eur": 71.69,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "CSSPX",
@@ -29774,8 +29774,8 @@
               "roc63_pct": 10.02,
               "vol20_pct": 10.35,
               "shares": 253,
-              "execution_price_proxy_eur": 88.0,
-              "actual_weight_pct": 20.0
+              "execution_price_proxy_eur": 88,
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWQU",
@@ -29807,7 +29807,7 @@
               "vol20_pct": 25.42,
               "shares": 240,
               "execution_price_proxy_eur": 98.39,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "CSSPX",
@@ -29847,7 +29847,7 @@
               "target_weight_pct": 20,
               "momentum_score": 0.08062,
               "roc38_pct": 3.48,
-              "roc63_pct": 5.0,
+              "roc63_pct": 5,
               "vol20_pct": 12.59,
               "shares": 559,
               "execution_price_proxy_eur": 42.175,
@@ -29894,18 +29894,18 @@
               "vol20_pct": 35.72,
               "shares": 1396,
               "execution_price_proxy_eur": 16.662,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SPY4",
               "target_weight_pct": 10,
               "momentum_score": 0.13012,
               "roc38_pct": 5.06,
-              "roc63_pct": 8.0,
+              "roc63_pct": 8,
               "vol20_pct": 11.96,
               "shares": 124,
               "execution_price_proxy_eur": 93.79,
-              "actual_weight_pct": 10.0
+              "actual_weight_pct": 10
             },
             {
               "ticker": "IWQU",
@@ -29916,7 +29916,7 @@
               "vol20_pct": 8.55,
               "shares": 172,
               "execution_price_proxy_eur": 67.61,
-              "actual_weight_pct": 10.0
+              "actual_weight_pct": 10
             }
           ],
           "cash_weight_pct": 20.08,
@@ -29937,7 +29937,7 @@
               "vol20_pct": 21.53,
               "shares": 1362,
               "execution_price_proxy_eur": 17.448,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWMO",
@@ -29981,7 +29981,7 @@
               "vol20_pct": 8.34,
               "shares": 751,
               "execution_price_proxy_eur": 31.6418,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 0.36,
@@ -30002,7 +30002,7 @@
               "vol20_pct": 31.34,
               "shares": 1281,
               "execution_price_proxy_eur": 18.882,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "COPA",
@@ -30013,7 +30013,7 @@
               "vol20_pct": 26.81,
               "shares": 615,
               "execution_price_proxy_eur": 39.335,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWMO",
@@ -30067,7 +30067,7 @@
               "vol20_pct": 23.83,
               "shares": 635,
               "execution_price_proxy_eur": 18.812,
-              "actual_weight_pct": 10.0
+              "actual_weight_pct": 10
             },
             {
               "ticker": "COPA",
@@ -30099,10 +30099,10 @@
               "vol20_pct": 4.21,
               "shares": 145,
               "execution_price_proxy_eur": 159.15,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
-          "cash_weight_pct": 80.0,
+          "cash_weight_pct": 80,
           "cash_eur": 92326.62,
           "portfolio_value_eur": 115403.37,
           "transaction_cost_eur": 27.44
@@ -30120,7 +30120,7 @@
               "vol20_pct": 7.73,
               "shares": 2389,
               "execution_price_proxy_eur": 9.673,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SMEA",
@@ -30185,7 +30185,7 @@
               "vol20_pct": 9.57,
               "shares": 1193,
               "execution_price_proxy_eur": 9.582,
-              "actual_weight_pct": 10.0
+              "actual_weight_pct": 10
             },
             {
               "ticker": "IBZL",
@@ -30250,7 +30250,7 @@
               "vol20_pct": 14.88,
               "shares": 1248,
               "execution_price_proxy_eur": 18.234,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IESZ",
@@ -30315,7 +30315,7 @@
               "vol20_pct": 21.03,
               "shares": 1197,
               "execution_price_proxy_eur": 19.65,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "XMME",
@@ -30348,7 +30348,7 @@
               "vol20_pct": 14.84,
               "shares": 2380,
               "execution_price_proxy_eur": 9.885,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IBZL",
@@ -30359,7 +30359,7 @@
               "vol20_pct": 21.15,
               "shares": 1224,
               "execution_price_proxy_eur": 19.2165,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 10.05,
@@ -30380,7 +30380,7 @@
               "vol20_pct": 16.49,
               "shares": 1156,
               "execution_price_proxy_eur": 21.09,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "XMME",
@@ -30413,7 +30413,7 @@
               "vol20_pct": 8.77,
               "shares": 520,
               "execution_price_proxy_eur": 46.895,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "CSSPX",
@@ -30456,18 +30456,18 @@
               "vol20_pct": 28.64,
               "shares": 605,
               "execution_price_proxy_eur": 20.7,
-              "actual_weight_pct": 10.0
+              "actual_weight_pct": 10
             },
             {
               "ticker": "IWVL",
               "target_weight_pct": 20,
               "momentum_score": 0.1738,
-              "roc38_pct": 7.0,
+              "roc38_pct": 7,
               "roc63_pct": 14.08,
               "vol20_pct": 14.15,
               "shares": 512,
               "execution_price_proxy_eur": 48.935,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "CSSPX",
@@ -30489,7 +30489,7 @@
               "vol20_pct": 19.48,
               "shares": 1204,
               "execution_price_proxy_eur": 20.8171,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 10.26,
@@ -30510,7 +30510,7 @@
               "vol20_pct": 19.86,
               "shares": 1141,
               "execution_price_proxy_eur": 22.0563,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWVL",
@@ -30575,7 +30575,7 @@
               "vol20_pct": 7.04,
               "shares": 497,
               "execution_price_proxy_eur": 51.66,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "COPA",
@@ -30586,7 +30586,7 @@
               "vol20_pct": 23.07,
               "shares": 606,
               "execution_price_proxy_eur": 42.375,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IBZL",
@@ -30640,7 +30640,7 @@
               "vol20_pct": 23.48,
               "shares": 1064,
               "execution_price_proxy_eur": 25.2595,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWVL",
@@ -30705,7 +30705,7 @@
               "vol20_pct": 23.59,
               "shares": 1068,
               "execution_price_proxy_eur": 26.0719,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "XMME",
@@ -30727,7 +30727,7 @@
               "vol20_pct": 11.05,
               "shares": 495,
               "execution_price_proxy_eur": 56.24,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "SJPA",
@@ -30791,7 +30791,7 @@
               "vol20_pct": 21.16,
               "shares": 1014,
               "execution_price_proxy_eur": 26.7595,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "IWVL",
@@ -30802,7 +30802,7 @@
               "vol20_pct": 17.32,
               "shares": 450,
               "execution_price_proxy_eur": 60.32,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "XMME",
@@ -30832,7 +30832,7 @@
               "momentum_score": 0.11369,
               "roc38_pct": 1.92,
               "roc63_pct": 6.18,
-              "vol20_pct": 13.0,
+              "vol20_pct": 13,
               "shares": 282,
               "execution_price_proxy_eur": 96.19,
               "actual_weight_pct": 19.99
@@ -30889,7 +30889,7 @@
               "vol20_pct": 28.17,
               "shares": 587,
               "execution_price_proxy_eur": 48.765,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             },
             {
               "ticker": "CSSPX",
@@ -31019,7 +31019,7 @@
               "vol20_pct": 10.33,
               "shares": 344,
               "execution_price_proxy_eur": 40.3424,
-              "actual_weight_pct": 10.0
+              "actual_weight_pct": 10
             },
             {
               "ticker": "SMEA",
@@ -31084,7 +31084,7 @@
               "vol20_pct": 6.73,
               "shares": 347,
               "execution_price_proxy_eur": 40.0924,
-              "actual_weight_pct": 10.0
+              "actual_weight_pct": 10
             },
             {
               "ticker": "SJPA",
@@ -31214,7 +31214,7 @@
               "vol20_pct": 13.03,
               "shares": 263,
               "execution_price_proxy_eur": 103.48,
-              "actual_weight_pct": 20.0
+              "actual_weight_pct": 20
             }
           ],
           "cash_weight_pct": 30.27,
@@ -31246,7 +31246,7 @@
               "vol20_pct": 15.49,
               "shares": 1142,
               "execution_price_proxy_eur": 11.964,
-              "actual_weight_pct": 10.0
+              "actual_weight_pct": 10
             },
             {
               "ticker": "SPY4",
@@ -31289,7 +31289,7 @@
         }
       ],
       "series": [
-        100.0,
+        100,
         100.61709,
         101.03686,
         100.7287,
@@ -32873,7 +32873,7 @@
         "final_index": 153.651
       },
       "series": [
-        100.0,
+        100,
         100.51481,
         100.84736,
         100.63146,
@@ -33641,7 +33641,7 @@
         152.71142,
         153.65139
       ],
-      "reference_capital_eur": 100000.0,
+      "reference_capital_eur": 100000,
       "cash_eur": 613.31,
       "initial_holdings": [
         {
@@ -33708,7 +33708,7 @@
         "final_index": 159.724
       },
       "series": [
-        100.0,
+        100,
         100.60956,
         101.00765,
         100.95789,
@@ -34476,7 +34476,7 @@
         158.76656,
         159.72444
       ],
-      "reference_capital_eur": 100000.0,
+      "reference_capital_eur": 100000,
       "cash_eur": 44.6,
       "initial_holdings": [
         {
@@ -35264,7 +35264,7 @@
         "name": "ADVICE",
         "type": "buy_and_hold",
         "values": [
-          100.0,
+          100,
           100.51481,
           100.84736,
           100.63146,
@@ -36045,796 +36045,11 @@
         }
       },
       {
-        "id": "global-equity-swda",
-        "name": "Azionario globale · iShares Core MSCI World (SWDA)",
-        "type": "buy_and_hold",
-        "values": [
-          100.0,
-          100.60956,
-          101.00765,
-          100.95789,
-          101.3684,
-          101.28132,
-          102.02773,
-          102.06504,
-          102.20189,
-          102.488,
-          101.69184,
-          102.12724,
-          101.76648,
-          102.15212,
-          101.85356,
-          102.33873,
-          101.85356,
-          101.77892,
-          101.59232,
-          101.77892,
-          102.5502,
-          102.58752,
-          102.177,
-          102.89852,
-          102.97316,
-          103.25928,
-          102.5502,
-          102.93584,
-          103.30904,
-          104.4784,
-          104.61524,
-          105.19992,
-          105.62289,
-          105.74728,
-          106.18268,
-          106.45636,
-          105.80948,
-          105.42384,
-          107.06592,
-          107.2152,
-          107.47644,
-          107.93673,
-          107.98648,
-          108.2104,
-          109.10608,
-          108.03624,
-          108.18552,
-          108.72044,
-          109.19316,
-          108.95681,
-          107.8372,
-          107.70036,
-          109.56636,
-          109.97689,
-          109.59124,
-          109.44196,
-          109.46684,
-          109.72808,
-          110.52424,
-          110.51181,
-          109.7032,
-          110.11373,
-          110.62376,
-          110.6362,
-          109.91468,
-          110.86012,
-          110.87256,
-          110.93476,
-          110.25056,
-          111.23332,
-          111.43236,
-          111.66873,
-          113.26104,
-          113.23616,
-          112.88784,
-          113.13665,
-          113.07444,
-          113.79596,
-          112.8754,
-          112.98736,
-          113.03712,
-          112.24096,
-          112.51465,
-          111.85532,
-          112.36536,
-          112.48976,
-          113.07444,
-          112.8132,
-          111.04673,
-          110.42473,
-          110.72328,
-          109.641,
-          109.87736,
-          111.09648,
-          111.14624,
-          109.7654,
-          111.74336,
-          111.75581,
-          111.48212,
-          110.64865,
-          111.60652,
-          112.37781,
-          113.19884,
-          113.14908,
-          113.4352,
-          113.79596,
-          113.64668,
-          113.53473,
-          114.39308,
-          114.87824,
-          114.48016,
-          115.12704,
-          114.84092,
-          114.95289,
-          114.95289,
-          114.59212,
-          114.76628,
-          114.34332,
-          113.89548,
-          113.58448,
-          112.86296,
-          113.69644,
-          113.46008,
-          114.82848,
-          115.20168,
-          115.84856,
-          116.33373,
-          116.13468,
-          116.74424,
-          116.70692,
-          117.06768,
-          117.09256,
-          117.727,
-          117.88873,
-          118.36144,
-          117.92604,
-          118.14996,
-          118.08776,
-          118.01312,
-          118.01312,
-          118.44852,
-          117.7892,
-          117.97581,
-          118.33656,
-          118.57292,
-          118.64756,
-          118.8466,
-          119.0332,
-          119.53081,
-          119.30689,
-          119.86668,
-          119.89156,
-          120.06573,
-          118.83416,
-          118.11265,
-          117.42844,
-          117.97581,
-          119.07052,
-          117.00548,
-          116.43324,
-          116.61984,
-          116.84376,
-          116.95573,
-          118.68489,
-          117.52796,
-          112.76344,
-          110.27544,
-          111.23332,
-          112.80076,
-          112.82565,
-          113.26104,
-          113.47252,
-          114.57968,
-          114.86581,
-          114.86581,
-          117.04281,
-          117.35381,
-          117.08012,
-          117.20452,
-          117.40356,
-          117.44089,
-          117.36624,
-          117.416,
-          117.42844,
-          118.74708,
-          118.31168,
-          119.0954,
-          117.87628,
-          116.483,
-          115.6744,
-          114.1816,
-          115.51268,
-          115.7366,
-          115.18924,
-          117.34136,
-          118.21216,
-          117.70212,
-          118.38632,
-          117.82652,
-          119.41884,
-          118.73465,
-          119.4686,
-          119.51836,
-          119.53081,
-          119.87912,
-          120.25232,
-          119.95376,
-          120.19012,
-          120.57576,
-          120.3394,
-          121.09824,
-          121.42168,
-          121.38436,
-          122.29248,
-          122.54128,
-          122.97668,
-          123.93456,
-          123.71065,
-          123.64844,
-          124.74316,
-          124.569,
-          124.12116,
-          124.24556,
-          123.83504,
-          123.72308,
-          124.1336,
-          124.04652,
-          124.17092,
-          123.54892,
-          121.39681,
-          122.32981,
-          121.28484,
-          121.86952,
-          125.71348,
-          126.52208,
-          127.38044,
-          128.76128,
-          128.301,
-          128.77373,
-          128.71152,
-          127.1192,
-          127.40532,
-          127.26848,
-          127.39289,
-          129.07228,
-          130.52776,
-          130.26652,
-          130.41581,
-          129.34596,
-          129.93065,
-          130.46556,
-          131.54784,
-          131.4732,
-          131.83396,
-          131.70956,
-          131.7842,
-          131.34881,
-          131.58516,
-          132.36889,
-          132.0952,
-          131.411,
-          131.65981,
-          131.26173,
-          131.5354,
-          129.40816,
-          129.6694,
-          129.43304,
-          129.43304,
-          130.0426,
-          129.33352,
-          129.33352,
-          131.03781,
-          130.81389,
-          131.64736,
-          130.68948,
-          130.76412,
-          130.8512,
-          129.56989,
-          129.40816,
-          129.20912,
-          131.2244,
-          131.62248,
-          132.79184,
-          132.10765,
-          132.23204,
-          133.37652,
-          133.56312,
-          132.966,
-          130.81389,
-          132.50573,
-          132.89136,
-          133.25212,
-          134.63296,
-          133.4636,
-          133.42628,
-          133.0282,
-          134.57076,
-          134.30952,
-          135.04348,
-          134.73248,
-          133.84924,
-          134.53344,
-          134.24732,
-          134.8942,
-          134.99373,
-          135.42912,
-          134.09804,
-          134.21,
-          132.70476,
-          130.70192,
-          132.39376,
-          132.655,
-          131.19952,
-          131.58516,
-          127.2436,
-          125.36516,
-          125.76324,
-          123.41208,
-          122.54128,
-          119.97865,
-          121.2102,
-          120.38916,
-          121.70781,
-          122.25516,
-          121.79489,
-          123.02644,
-          123.43696,
-          123.16328,
-          125.3154,
-          125.47712,
-          124.86756,
-          124.40728,
-          121.74512,
-          120.84944,
-          122.50396,
-          122.37956,
-          116.38348,
-          110.82281,
-          107.75012,
-          111.40748,
-          106.14536,
-          110.36252,
-          109.25536,
-          112.42756,
-          113.46008,
-          112.16632,
-          111.08404,
-          110.16348,
-          113.5596,
-          114.39308,
-          115.00265,
-          115.21412,
-          115.81124,
-          116.15956,
-          118.99589,
-          119.14516,
-          118.59781,
-          118.00068,
-          119.92889,
-          119.85424,
-          123.78528,
-          124.569,
-          124.22068,
-          124.71828,
-          125.6264,
-          124.85512,
-          125.191,
-          124.20824,
-          123.2006,
-          121.8944,
-          123.06376,
-          124.0092,
-          124.15848,
-          123.58624,
-          123.53648,
-          122.95181,
-          124.51924,
-          124.50681,
-          124.65608,
-          125.05416,
-          125.0044,
-          125.07904,
-          124.97952,
-          123.93456,
-          123.47428,
-          123.947,
-          123.67332,
-          123.61112,
-          122.66568,
-          122.98912,
-          122.7652,
-          123.90968,
-          123.77284,
-          123.84748,
-          124.90489,
-          124.6312,
-          124.4446,
-          124.73073,
-          125.97473,
-          125.15368,
-          125.53932,
-          125.53932,
-          125.96228,
-          126.88284,
-          126.08668,
-          126.26084,
-          127.00724,
-          125.17856,
-          127.57948,
-          127.20628,
-          127.34312,
-          126.47232,
-          127.57948,
-          127.85316,
-          128.1144,
-          129.19668,
-          129.7316,
-          130.30384,
-          130.57752,
-          126.746,
-          128.18904,
-          127.90292,
-          128.22636,
-          128.50004,
-          128.88568,
-          129.64452,
-          129.6694,
-          129.84356,
-          130.46556,
-          130.46556,
-          130.3536,
-          130.32873,
-          129.6072,
-          130.10481,
-          130.789,
-          130.71436,
-          130.42824,
-          131.39856,
-          131.11244,
-          130.167,
-          130.49044,
-          129.05984,
-          129.9182,
-          130.98804,
-          130.10481,
-          130.90096,
-          130.93828,
-          131.64736,
-          132.49328,
-          132.54304,
-          132.69232,
-          131.61004,
-          131.51052,
-          132.99089,
-          133.06552,
-          133.38896,
-          133.50092,
-          133.25212,
-          133.11528,
-          133.25212,
-          133.61289,
-          133.43873,
-          134.44636,
-          134.90665,
-          135.47889,
-          135.93916,
-          135.72768,
-          136.89704,
-          136.97168,
-          134.29708,
-          135.34204,
-          134.67028,
-          135.54108,
-          135.42912,
-          134.01096,
-          136.27504,
-          136.80996,
-          136.02624,
-          136.61092,
-          136.61092,
-          138.57644,
-          138.82524,
-          139.08648,
-          139.28552,
-          139.14868,
-          139.3104,
-          138.80036,
-          139.0616,
-          137.15828,
-          135.30473,
-          138.04152,
-          138.55156,
-          139.32284,
-          137.53148,
-          137.17073,
-          136.59848,
-          134.75736,
-          135.11812,
-          135.96404,
-          134.55832,
-          136.32481,
-          136.62336,
-          138.24056,
-          138.14104,
-          138.66352,
-          138.1286,
-          138.17836,
-          138.16592,
-          138.51424,
-          138.9994,
-          138.76304,
-          138.89989,
-          138.58889,
-          138.07884,
-          137.30756,
-          137.48173,
-          136.56116,
-          135.9516,
-          137.41952,
-          138.0664,
-          138.35252,
-          138.6262,
-          138.6262,
-          138.80036,
-          139.13624,
-          139.13624,
-          138.564,
-          140.25584,
-          140.76589,
-          141.18884,
-          140.96492,
-          142.1094,
-          142.08452,
-          142.25868,
-          141.46252,
-          143.0424,
-          142.83092,
-          140.76589,
-          139.57165,
-          139.70848,
-          140.64148,
-          140.31804,
-          139.79556,
-          139.6214,
-          139.75824,
-          138.63865,
-          139.60896,
-          141.16396,
-          140.5544,
-          140.2434,
-          138.77548,
-          140.15632,
-          140.91516,
-          141.16396,
-          141.1764,
-          139.84532,
-          139.72092,
-          139.42236,
-          139.72092,
-          141.26348,
-          141.15152,
-          141.49984,
-          140.51708,
-          141.1142,
-          142.13428,
-          141.91036,
-          141.33812,
-          141.72376,
-          140.14389,
-          141.69889,
-          140.9276,
-          140.9276,
-          138.77548,
-          140.62904,
-          140.13144,
-          139.40992,
-          139.23576,
-          139.57165,
-          139.88265,
-          138.9994,
-          136.698,
-          135.31716,
-          135.8272,
-          135.9516,
-          137.0712,
-          135.62816,
-          133.7746,
-          134.68273,
-          134.54589,
-          137.30756,
-          137.35732,
-          136.56116,
-          140.04436,
-          140.2434,
-          140.60416,
-          140.56684,
-          142.05965,
-          142.6692,
-          143.50268,
-          145.19452,
-          144.60984,
-          144.473,
-          145.04524,
-          145.56773,
-          145.2816,
-          145.11989,
-          144.68448,
-          144.77156,
-          145.67968,
-          146.1524,
-          147.09784,
-          148.80212,
-          148.86432,
-          148.71504,
-          149.24996,
-          148.30452,
-          149.85952,
-          151.80016,
-          150.60592,
-          149.80976,
-          149.69781,
-          151.004,
-          151.20304,
-          152.83268,
-          153.72836,
-          153.21832,
-          152.88244,
-          153.25565,
-          153.59152,
-          154.00204,
-          154.63648,
-          154.1762,
-          154.18865,
-          153.47956,
-          152.64608,
-          150.41932,
-          150.23273,
-          150.43176,
-          152.83268,
-          154.62404,
-          154.43744,
-          154.51208,
-          155.13408,
-          155.32068,
-          155.59436,
-          154.20108,
-          155.20873,
-          154.40012,
-          153.96473,
-          154.15132,
-          155.65656,
-          156.65176,
-          155.83073,
-          156.44028,
-          157.21156,
-          156.0422,
-          154.89773,
-          156.44028,
-          156.98765,
-          157.19912,
-          156.90056,
-          157.14936,
-          157.12448,
-          155.37044,
-          155.8556,
-          156.46516,
-          156.81348,
-          154.8604,
-          155.89292,
-          155.27092,
-          155.75608,
-          154.69868,
-          153.91496,
-          154.58673,
-          156.92544,
-          159.02781,
-          159.60004,
-          159.38856,
-          160.11008,
-          160.2096,
-          160.17228,
-          160.27181,
-          160.99333,
-          160.34644,
-          160.15985,
-          158.57996,
-          158.02016,
-          157.01252,
-          157.4106,
-          157.07473,
-          157.44792,
-          157.63452,
-          158.2192,
-          159.53785,
-          157.75892,
-          157.51012,
-          157.80868,
-          159.07756,
-          158.57996,
-          158.44312,
-          158.24408,
-          156.82592,
-          156.06708,
-          157.58476,
-          157.32352,
-          156.53981,
-          157.3484,
-          158.54265,
-          158.09481,
-          160.02301,
-          160.99333,
-          160.66988,
-          159.74933,
-          160.42108,
-          159.98569,
-          160.13496,
-          160.69476,
-          160.28424,
-          161.81435,
-          163.23251,
-          164.06601,
-          163.59328,
-          162.98372,
-          163.84208,
-          164.58849,
-          163.92917,
-          163.99135,
-          162.66028,
-          162.44881,
-          162.62296,
-          162.34928,
-          163.2574,
-          161.67751,
-          161.62776,
-          162.39904,
-          163.76744,
-          163.91672,
-          163.60572,
-          161.37896,
-          161.7024,
-          160.47085,
-          162.41149,
-          158.74168,
-          158.5302,
-          159.8986,
-          160.13496,
-          162.9464,
-          163.71769,
-          162.33685,
-          161.78949,
-          158.24408,
-          158.2192,
-          157.63452,
-          152.73316,
-          157.67184,
-          155.03456,
-          152.21068,
-          156.602,
-          158.24408,
-          160.08519,
-          161.71485,
-          162.41149,
-          162.92151,
-          161.34165,
-          158.9656,
-          158.76656,
-          159.72444
-        ],
-        "metrics": {
-          "start_date": "2023-12-07",
-          "end_date": "2026-12-09",
-          "sessions": 767,
-          "total_return_pct": 59.724,
-          "cagr_pct": 16.856,
-          "annualized_volatility_pct": 13.654,
-          "max_drawdown_pct": -21.623,
-          "sharpe_rf0": 1.197,
-          "final_index": 159.724
-        }
-      },
-      {
         "id": "equal",
         "name": "Rotazione mensile · pesi uguali",
         "type": "dynamic",
         "values": [
-          100.0,
+          100,
           100.61709,
           101.03686,
           100.7287,
@@ -37619,7 +36834,7 @@
         "name": "Rotazione mensile · pesi modulati",
         "type": "dynamic",
         "values": [
-          100.0,
+          100,
           100.59151,
           100.98972,
           100.61549,
@@ -38404,7 +37619,7 @@
         "name": "Rotazione modulata · filtro rischio severo",
         "type": "dynamic",
         "values": [
-          100.0,
+          100,
           100.59151,
           100.98972,
           100.61549,
@@ -39189,7 +38404,7 @@
         "name": "SPERIMENTALE · filtro ROC20 positivo",
         "type": "dynamic",
         "values": [
-          100.0,
+          100,
           100.61709,
           101.03686,
           100.7287,
@@ -39974,7 +39189,7 @@
         "name": "SPERIMENTALE · prezzo sopra MA20 e MA38",
         "type": "dynamic",
         "values": [
-          100.0,
+          100,
           100.61709,
           101.03686,
           100.7287,
@@ -40759,7 +39974,7 @@
         "name": "SPERIMENTALE · dimezza peso con ROC20 negativo",
         "type": "dynamic",
         "values": [
-          100.0,
+          100,
           100.61709,
           101.03686,
           100.7287,
@@ -41538,12 +40753,798 @@
           "sharpe_rf0": 0.956,
           "final_index": 138.82
         }
+      },
+      {
+        "id": "global-equity-swda",
+        "name": "Azionario globale · iShares Core MSCI World (SWDA)",
+        "type": "buy_and_hold",
+        "values": [
+          100,
+          100.60956,
+          101.00765,
+          100.95789,
+          101.3684,
+          101.28132,
+          102.02773,
+          102.06504,
+          102.20189,
+          102.488,
+          101.69184,
+          102.12724,
+          101.76648,
+          102.15212,
+          101.85356,
+          102.33873,
+          101.85356,
+          101.77892,
+          101.59232,
+          101.77892,
+          102.5502,
+          102.58752,
+          102.177,
+          102.89852,
+          102.97316,
+          103.25928,
+          102.5502,
+          102.93584,
+          103.30904,
+          104.4784,
+          104.61524,
+          105.19992,
+          105.62289,
+          105.74728,
+          106.18268,
+          106.45636,
+          105.80948,
+          105.42384,
+          107.06592,
+          107.2152,
+          107.47644,
+          107.93673,
+          107.98648,
+          108.2104,
+          109.10608,
+          108.03624,
+          108.18552,
+          108.72044,
+          109.19316,
+          108.95681,
+          107.8372,
+          107.70036,
+          109.56636,
+          109.97689,
+          109.59124,
+          109.44196,
+          109.46684,
+          109.72808,
+          110.52424,
+          110.51181,
+          109.7032,
+          110.11373,
+          110.62376,
+          110.6362,
+          109.91468,
+          110.86012,
+          110.87256,
+          110.93476,
+          110.25056,
+          111.23332,
+          111.43236,
+          111.66873,
+          113.26104,
+          113.23616,
+          112.88784,
+          113.13665,
+          113.07444,
+          113.79596,
+          112.8754,
+          112.98736,
+          113.03712,
+          112.24096,
+          112.51465,
+          111.85532,
+          112.36536,
+          112.48976,
+          113.07444,
+          112.8132,
+          111.04673,
+          110.42473,
+          110.72328,
+          109.641,
+          109.87736,
+          111.09648,
+          111.14624,
+          109.7654,
+          111.74336,
+          111.75581,
+          111.48212,
+          110.64865,
+          111.60652,
+          112.37781,
+          113.19884,
+          113.14908,
+          113.4352,
+          113.79596,
+          113.64668,
+          113.53473,
+          114.39308,
+          114.87824,
+          114.48016,
+          115.12704,
+          114.84092,
+          114.95289,
+          114.95289,
+          114.59212,
+          114.76628,
+          114.34332,
+          113.89548,
+          113.58448,
+          112.86296,
+          113.69644,
+          113.46008,
+          114.82848,
+          115.20168,
+          115.84856,
+          116.33373,
+          116.13468,
+          116.74424,
+          116.70692,
+          117.06768,
+          117.09256,
+          117.727,
+          117.88873,
+          118.36144,
+          117.92604,
+          118.14996,
+          118.08776,
+          118.01312,
+          118.01312,
+          118.44852,
+          117.7892,
+          117.97581,
+          118.33656,
+          118.57292,
+          118.64756,
+          118.8466,
+          119.0332,
+          119.53081,
+          119.30689,
+          119.86668,
+          119.89156,
+          120.06573,
+          118.83416,
+          118.11265,
+          117.42844,
+          117.97581,
+          119.07052,
+          117.00548,
+          116.43324,
+          116.61984,
+          116.84376,
+          116.95573,
+          118.68489,
+          117.52796,
+          112.76344,
+          110.27544,
+          111.23332,
+          112.80076,
+          112.82565,
+          113.26104,
+          113.47252,
+          114.57968,
+          114.86581,
+          114.86581,
+          117.04281,
+          117.35381,
+          117.08012,
+          117.20452,
+          117.40356,
+          117.44089,
+          117.36624,
+          117.416,
+          117.42844,
+          118.74708,
+          118.31168,
+          119.0954,
+          117.87628,
+          116.483,
+          115.6744,
+          114.1816,
+          115.51268,
+          115.7366,
+          115.18924,
+          117.34136,
+          118.21216,
+          117.70212,
+          118.38632,
+          117.82652,
+          119.41884,
+          118.73465,
+          119.4686,
+          119.51836,
+          119.53081,
+          119.87912,
+          120.25232,
+          119.95376,
+          120.19012,
+          120.57576,
+          120.3394,
+          121.09824,
+          121.42168,
+          121.38436,
+          122.29248,
+          122.54128,
+          122.97668,
+          123.93456,
+          123.71065,
+          123.64844,
+          124.74316,
+          124.569,
+          124.12116,
+          124.24556,
+          123.83504,
+          123.72308,
+          124.1336,
+          124.04652,
+          124.17092,
+          123.54892,
+          121.39681,
+          122.32981,
+          121.28484,
+          121.86952,
+          125.71348,
+          126.52208,
+          127.38044,
+          128.76128,
+          128.301,
+          128.77373,
+          128.71152,
+          127.1192,
+          127.40532,
+          127.26848,
+          127.39289,
+          129.07228,
+          130.52776,
+          130.26652,
+          130.41581,
+          129.34596,
+          129.93065,
+          130.46556,
+          131.54784,
+          131.4732,
+          131.83396,
+          131.70956,
+          131.7842,
+          131.34881,
+          131.58516,
+          132.36889,
+          132.0952,
+          131.411,
+          131.65981,
+          131.26173,
+          131.5354,
+          129.40816,
+          129.6694,
+          129.43304,
+          129.43304,
+          130.0426,
+          129.33352,
+          129.33352,
+          131.03781,
+          130.81389,
+          131.64736,
+          130.68948,
+          130.76412,
+          130.8512,
+          129.56989,
+          129.40816,
+          129.20912,
+          131.2244,
+          131.62248,
+          132.79184,
+          132.10765,
+          132.23204,
+          133.37652,
+          133.56312,
+          132.966,
+          130.81389,
+          132.50573,
+          132.89136,
+          133.25212,
+          134.63296,
+          133.4636,
+          133.42628,
+          133.0282,
+          134.57076,
+          134.30952,
+          135.04348,
+          134.73248,
+          133.84924,
+          134.53344,
+          134.24732,
+          134.8942,
+          134.99373,
+          135.42912,
+          134.09804,
+          134.21,
+          132.70476,
+          130.70192,
+          132.39376,
+          132.655,
+          131.19952,
+          131.58516,
+          127.2436,
+          125.36516,
+          125.76324,
+          123.41208,
+          122.54128,
+          119.97865,
+          121.2102,
+          120.38916,
+          121.70781,
+          122.25516,
+          121.79489,
+          123.02644,
+          123.43696,
+          123.16328,
+          125.3154,
+          125.47712,
+          124.86756,
+          124.40728,
+          121.74512,
+          120.84944,
+          122.50396,
+          122.37956,
+          116.38348,
+          110.82281,
+          107.75012,
+          111.40748,
+          106.14536,
+          110.36252,
+          109.25536,
+          112.42756,
+          113.46008,
+          112.16632,
+          111.08404,
+          110.16348,
+          113.5596,
+          114.39308,
+          115.00265,
+          115.21412,
+          115.81124,
+          116.15956,
+          118.99589,
+          119.14516,
+          118.59781,
+          118.00068,
+          119.92889,
+          119.85424,
+          123.78528,
+          124.569,
+          124.22068,
+          124.71828,
+          125.6264,
+          124.85512,
+          125.191,
+          124.20824,
+          123.2006,
+          121.8944,
+          123.06376,
+          124.0092,
+          124.15848,
+          123.58624,
+          123.53648,
+          122.95181,
+          124.51924,
+          124.50681,
+          124.65608,
+          125.05416,
+          125.0044,
+          125.07904,
+          124.97952,
+          123.93456,
+          123.47428,
+          123.947,
+          123.67332,
+          123.61112,
+          122.66568,
+          122.98912,
+          122.7652,
+          123.90968,
+          123.77284,
+          123.84748,
+          124.90489,
+          124.6312,
+          124.4446,
+          124.73073,
+          125.97473,
+          125.15368,
+          125.53932,
+          125.53932,
+          125.96228,
+          126.88284,
+          126.08668,
+          126.26084,
+          127.00724,
+          125.17856,
+          127.57948,
+          127.20628,
+          127.34312,
+          126.47232,
+          127.57948,
+          127.85316,
+          128.1144,
+          129.19668,
+          129.7316,
+          130.30384,
+          130.57752,
+          126.746,
+          128.18904,
+          127.90292,
+          128.22636,
+          128.50004,
+          128.88568,
+          129.64452,
+          129.6694,
+          129.84356,
+          130.46556,
+          130.46556,
+          130.3536,
+          130.32873,
+          129.6072,
+          130.10481,
+          130.789,
+          130.71436,
+          130.42824,
+          131.39856,
+          131.11244,
+          130.167,
+          130.49044,
+          129.05984,
+          129.9182,
+          130.98804,
+          130.10481,
+          130.90096,
+          130.93828,
+          131.64736,
+          132.49328,
+          132.54304,
+          132.69232,
+          131.61004,
+          131.51052,
+          132.99089,
+          133.06552,
+          133.38896,
+          133.50092,
+          133.25212,
+          133.11528,
+          133.25212,
+          133.61289,
+          133.43873,
+          134.44636,
+          134.90665,
+          135.47889,
+          135.93916,
+          135.72768,
+          136.89704,
+          136.97168,
+          134.29708,
+          135.34204,
+          134.67028,
+          135.54108,
+          135.42912,
+          134.01096,
+          136.27504,
+          136.80996,
+          136.02624,
+          136.61092,
+          136.61092,
+          138.57644,
+          138.82524,
+          139.08648,
+          139.28552,
+          139.14868,
+          139.3104,
+          138.80036,
+          139.0616,
+          137.15828,
+          135.30473,
+          138.04152,
+          138.55156,
+          139.32284,
+          137.53148,
+          137.17073,
+          136.59848,
+          134.75736,
+          135.11812,
+          135.96404,
+          134.55832,
+          136.32481,
+          136.62336,
+          138.24056,
+          138.14104,
+          138.66352,
+          138.1286,
+          138.17836,
+          138.16592,
+          138.51424,
+          138.9994,
+          138.76304,
+          138.89989,
+          138.58889,
+          138.07884,
+          137.30756,
+          137.48173,
+          136.56116,
+          135.9516,
+          137.41952,
+          138.0664,
+          138.35252,
+          138.6262,
+          138.6262,
+          138.80036,
+          139.13624,
+          139.13624,
+          138.564,
+          140.25584,
+          140.76589,
+          141.18884,
+          140.96492,
+          142.1094,
+          142.08452,
+          142.25868,
+          141.46252,
+          143.0424,
+          142.83092,
+          140.76589,
+          139.57165,
+          139.70848,
+          140.64148,
+          140.31804,
+          139.79556,
+          139.6214,
+          139.75824,
+          138.63865,
+          139.60896,
+          141.16396,
+          140.5544,
+          140.2434,
+          138.77548,
+          140.15632,
+          140.91516,
+          141.16396,
+          141.1764,
+          139.84532,
+          139.72092,
+          139.42236,
+          139.72092,
+          141.26348,
+          141.15152,
+          141.49984,
+          140.51708,
+          141.1142,
+          142.13428,
+          141.91036,
+          141.33812,
+          141.72376,
+          140.14389,
+          141.69889,
+          140.9276,
+          140.9276,
+          138.77548,
+          140.62904,
+          140.13144,
+          139.40992,
+          139.23576,
+          139.57165,
+          139.88265,
+          138.9994,
+          136.698,
+          135.31716,
+          135.8272,
+          135.9516,
+          137.0712,
+          135.62816,
+          133.7746,
+          134.68273,
+          134.54589,
+          137.30756,
+          137.35732,
+          136.56116,
+          140.04436,
+          140.2434,
+          140.60416,
+          140.56684,
+          142.05965,
+          142.6692,
+          143.50268,
+          145.19452,
+          144.60984,
+          144.473,
+          145.04524,
+          145.56773,
+          145.2816,
+          145.11989,
+          144.68448,
+          144.77156,
+          145.67968,
+          146.1524,
+          147.09784,
+          148.80212,
+          148.86432,
+          148.71504,
+          149.24996,
+          148.30452,
+          149.85952,
+          151.80016,
+          150.60592,
+          149.80976,
+          149.69781,
+          151.004,
+          151.20304,
+          152.83268,
+          153.72836,
+          153.21832,
+          152.88244,
+          153.25565,
+          153.59152,
+          154.00204,
+          154.63648,
+          154.1762,
+          154.18865,
+          153.47956,
+          152.64608,
+          150.41932,
+          150.23273,
+          150.43176,
+          152.83268,
+          154.62404,
+          154.43744,
+          154.51208,
+          155.13408,
+          155.32068,
+          155.59436,
+          154.20108,
+          155.20873,
+          154.40012,
+          153.96473,
+          154.15132,
+          155.65656,
+          156.65176,
+          155.83073,
+          156.44028,
+          157.21156,
+          156.0422,
+          154.89773,
+          156.44028,
+          156.98765,
+          157.19912,
+          156.90056,
+          157.14936,
+          157.12448,
+          155.37044,
+          155.8556,
+          156.46516,
+          156.81348,
+          154.8604,
+          155.89292,
+          155.27092,
+          155.75608,
+          154.69868,
+          153.91496,
+          154.58673,
+          156.92544,
+          159.02781,
+          159.60004,
+          159.38856,
+          160.11008,
+          160.2096,
+          160.17228,
+          160.27181,
+          160.99333,
+          160.34644,
+          160.15985,
+          158.57996,
+          158.02016,
+          157.01252,
+          157.4106,
+          157.07473,
+          157.44792,
+          157.63452,
+          158.2192,
+          159.53785,
+          157.75892,
+          157.51012,
+          157.80868,
+          159.07756,
+          158.57996,
+          158.44312,
+          158.24408,
+          156.82592,
+          156.06708,
+          157.58476,
+          157.32352,
+          156.53981,
+          157.3484,
+          158.54265,
+          158.09481,
+          160.02301,
+          160.99333,
+          160.66988,
+          159.74933,
+          160.42108,
+          159.98569,
+          160.13496,
+          160.69476,
+          160.28424,
+          161.81435,
+          163.23251,
+          164.06601,
+          163.59328,
+          162.98372,
+          163.84208,
+          164.58849,
+          163.92917,
+          163.99135,
+          162.66028,
+          162.44881,
+          162.62296,
+          162.34928,
+          163.2574,
+          161.67751,
+          161.62776,
+          162.39904,
+          163.76744,
+          163.91672,
+          163.60572,
+          161.37896,
+          161.7024,
+          160.47085,
+          162.41149,
+          158.74168,
+          158.5302,
+          159.8986,
+          160.13496,
+          162.9464,
+          163.71769,
+          162.33685,
+          161.78949,
+          158.24408,
+          158.2192,
+          157.63452,
+          152.73316,
+          157.67184,
+          155.03456,
+          152.21068,
+          156.602,
+          158.24408,
+          160.08519,
+          161.71485,
+          162.41149,
+          162.92151,
+          161.34165,
+          158.9656,
+          158.76656,
+          159.72444
+        ],
+        "metrics": {
+          "start_date": "2023-12-07",
+          "end_date": "2026-12-09",
+          "sessions": 767,
+          "total_return_pct": 59.724,
+          "cagr_pct": 16.856,
+          "annualized_volatility_pct": 13.654,
+          "max_drawdown_pct": -21.623,
+          "sharpe_rf0": 1.197,
+          "final_index": 159.724
+        }
       }
     ]
   },
   "notes": [
     "Backtest simulato, non rendimento di un conto reale.",
     "I portafogli statici sono benchmark buy-and-hold con quote intere; SWDA è il benchmark azionario globale passivo (MSCI World, sviluppati) e le varianti dinamiche sono ribilanciate solo mensilmente.",
-    "Se uno strumento benchmark non dispone di almeno la storia richiesta, il relativo benchmark è marcato incompleto e non viene ricostruito."
+    "Se uno strumento benchmark non dispone di almeno la storia richiesta, il relativo benchmark è marcato incompleto e non viene ricostruito.",
+    "Benchmark globale SWDA aggiunto come buy-and-hold; fondo avviato nel 2009, serie prezzi disponibile nell'archivio da 2023-12-07."
   ]
 }
