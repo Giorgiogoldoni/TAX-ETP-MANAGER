@@ -108,7 +108,7 @@ function drawPortfolioComparison(performance){
  svg.innerHTML=grid+paths+'<text x="'+L+'" y="'+(H-7)+'" font-size="12" fill="#697586">'+dates[0]+'</text><text x="'+(W-R)+'" y="'+(H-7)+'" text-anchor="end" font-size="12" fill="#697586">'+dates.at(-1)+'</text>';
  $('comparison-period').textContent=dates[0]+' → '+dates.at(-1)+' · '+dates.length+' sedute comuni';
  $('portfolio-comparison-legend').innerHTML=series.map((x,i)=>'<span><i style="background:'+colors[i%colors.length]+'"></i>'+esc(x.name)+'</span>').join('');
- $('portfolio-comparison-body').innerHTML=series.map((x,i)=>{const m=x.metrics||{};const ret=m.total_return_pct,cagr=m.cagr_pct,vol=m.annualized_volatility_pct,mdd=m.max_drawdown_pct;return '<tr><td>'+esc(x.name)+'</td><td class="'+(ret>=0?'positive':'negative')+'">'+pct(ret)+'</td><td>'+pct(cagr)+'</td><td>'+pct(vol)+'</td><td class="negative">'+pct(mdd)+'</td></tr>'}).join('');
+ $('portfolio-comparison-body').innerHTML=series.map((x,i)=>{const m=x.metrics||{};const ret=m.total_return_pct,cagr=m.cagr_pct,vol=m.annualized_volatility_pct,mdd=m.max_drawdown_pct;return '<tr><td>'+esc(x.name)+'</td><td class="'+(ret>=0?'positive':'negative')+'">'+pct(ret)+'</td><td>'+pct(cagr)+'</td><td>'+(Number.isFinite(vol)?vol.toFixed(2)+'%':'—')+'</td><td class="negative">'+pct(mdd)+'</td></tr>'}).join('');
 }
 
 function drawPerformance(portfolio,hist){
