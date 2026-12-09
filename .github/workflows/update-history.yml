@@ -11,6 +11,7 @@ on:
       - 'scripts/fetch_history.py'
       - 'scripts/fetch_quotes.py'
       - 'scripts/fetch_observatory_etfs.py'
+      - 'scripts/calculate_portfolio_performance.py'
       - 'data/observatory.json'
       - '.github/workflows/update-history.yml'
   schedule:
@@ -45,11 +46,13 @@ jobs:
       - name: Update accumulating ETF verification history
         if: github.event_name != 'schedule' || github.event.schedule == '0 23 * * *'
         run: python scripts/fetch_observatory_etfs.py
-      - name: Commit updated market data
+      - name: Calculate model portfolio returns and track allocation changes
+        run: python scripts/calculate_portfolio_performance.py
+      - name: Commit updated market data and portfolio analytics
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/history.json data/observatory_etf_history.json
+          git add data/history.json data/observatory_etf_history.json data/portfolio_performance.json data/target_changes.json
           if git diff --cached --quiet; then
             echo "No market data changes."
           else
