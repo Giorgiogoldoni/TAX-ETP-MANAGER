@@ -66,9 +66,9 @@ Il file `data/portfolio_performance.json` include anche `monthly_comparison`: re
 Strumento di supporto informativo, non consulenza finanziaria o fiscale personalizzata. Le regole fiscali vanno verificate con l'intermediario o un professionista. Non inserire credenziali, dati bancari o documenti personali nel repository pubblico.
 
 
-## Audit quinquennale e rotazione dinamica
+## Audit triennale e rotazione dinamica
 
-Il workflow estende lo storico prezzi dal **1 gennaio 2020**, così da disporre di quasi due anni di riscaldamento e testare esattamente il quinquennio **7 dicembre 2021 – 7 dicembre 2026**. Esegue anche `scripts/calculate_dynamic_rotation.py` e pubblica `data/dynamic_rotation.json`.
+Il workflow estende lo storico prezzi dal **1 gennaio 2020**, così da disporre di quasi due anni di riscaldamento e testare esattamente il triennio **7 dicembre 2023 – 7 dicembre 2026**. Esegue anche `scripts/calculate_dynamic_rotation.py` e pubblica `data/dynamic_rotation.json`.
 
 Il motore confronta tre varianti:
 1. **Rotazione mensile a pesi uguali:** massimo cinque strumenti, 20% ciascuno; liquidità residua se i candidati sono meno di cinque.
@@ -79,7 +79,7 @@ L'universo dinamico include esclusivamente strumenti marcati `unleveraged` in `d
 
 I quattro portafogli statici esistenti sono mantenuti come benchmark buy-and-hold. L'audit riporta rendimento totale, CAGR, volatilità annualizzata, massimo drawdown, Sharpe a tasso zero, turnover e una sensibilità netta ipotetica con costo di 10 bps per turnover. Nessuna interpolazione dei prezzi; i giorni di chiusura del singolo mercato non generano rendimento per quello strumento. Costi effettivi, spread, imposte e commissioni non sono inclusi. Se un benchmark non dispone dello storico necessario, viene marcato incompleto anziché ricostruito.
 
-**Nota:** l'estensione a cinque anni è subordinata al completamento del primo download storico da Yahoo Finance. Finché il nuovo workflow non termina, la dashboard può mostrare l'audit come non ancora disponibile. I risultati sono simulazioni e non performance di un conto reale.
+**Nota:** l'estensione a tre anni è subordinata al completamento del primo download storico da Yahoo Finance. Finché il nuovo workflow non termina, la dashboard può mostrare l'audit come non ancora disponibile. I risultati sono simulazioni e non performance di un conto reale.
 
 
 **Limiti dell'audit storico:** l'universo dinamico deriva dall'anagrafica attuale e non ricostruisce le disponibilità storiche degli strumenti (possibile survivorship bias). I portafogli statici sono pesi obiettivo attuali riapplicati al passato, non registrazioni di portafogli realmente detenuti nel 2021. La comparazione va quindi letta come test metodologico esplorativo, non come prova di rendimento ottenibile ex ante.
