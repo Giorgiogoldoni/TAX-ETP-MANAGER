@@ -49,7 +49,7 @@ jobs:
         run: python scripts/fetch_observatory_etfs.py
       - name: Calculate model portfolio returns and track allocation changes
         run: python scripts/calculate_portfolio_performance.py
-      - name: Calculate five-year dynamic rotation audit
+      - name: Calculate three-year dynamic rotation audit
         run: python scripts/calculate_dynamic_rotation.py
       - name: Commit updated market data and portfolio analytics
         run: |
