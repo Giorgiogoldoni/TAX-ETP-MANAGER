@@ -12,7 +12,7 @@ HISTORY = ROOT / "data" / "history.json"
 INSTRUMENTS = ROOT / "data" / "instruments.json"
 TARGETS = ROOT / "data" / "targets.json"
 OUT = ROOT / "data" / "dynamic_rotation.json"
-AUDIT_START = "2021-12-07"
+AUDIT_START = "2023-12-07"
 MAX_HOLDINGS = 5
 COST_BPS = 10
 
