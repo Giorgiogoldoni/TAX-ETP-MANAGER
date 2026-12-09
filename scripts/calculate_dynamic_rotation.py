@@ -12,7 +12,7 @@ HISTORY = ROOT / "data" / "history.json"
 INSTRUMENTS = ROOT / "data" / "instruments.json"
 TARGETS = ROOT / "data" / "targets.json"
 OUT = ROOT / "data" / "dynamic_rotation.json"
-AUDIT_START = "2021-01-01"
+AUDIT_START = "2021-12-07"
 MAX_HOLDINGS = 5
 COST_BPS = 10
 
@@ -156,12 +156,29 @@ def main():
             month_ends[day[:7]] = (i,day)
     schedules = {"equal":{}, "modulated":{}, "strict":{}}
     rebalance_log = {"equal":[], "modulated":[], "strict":[]}
+    first_audit_idx = bisect.bisect_left(all_dates, AUDIT_START)
+    if first_audit_idx == 0 or first_audit_idx >= len(all_dates):
+        raise SystemExit("Impossibile inizializzare il portafoglio all'inizio del quinquennio.")
+    first_audit_day = all_dates[first_audit_idx]
+    initial_signal_day = all_dates[first_audit_idx-1]
+    initial_ranked = rank_candidates(initial_signal_day, universe, prices, date_lists, False)
+    initial_strict = rank_candidates(initial_signal_day, universe, prices, date_lists, True)
+    for mode, candidates in (("equal",initial_ranked),("modulated",initial_ranked),("strict",initial_strict)):
+        weights = assign_weights(candidates, mode)
+        schedules[mode][first_audit_day] = weights
+        rebalance_log[mode].append({
+            "signal_date":initial_signal_day,"effective_date":first_audit_day,
+            "holdings":[{"ticker":x["ticker"],"momentum_score":round(x["momentum"],5),
+                         "roc38_pct":round(x["roc38"]*100,2),"roc63_pct":round(x["roc63"]*100,2),
+                         "vol20_pct":round(x["vol20"]*100,2)} for x in candidates[:MAX_HOLDINGS]],
+            "cash_weight_pct":round(100-sum(weights.values()),3)
+        })
     for _,(idx,day) in sorted(month_ends.items()):
         next_idx = idx+1
         if next_idx >= len(all_dates):
             continue
         next_day = all_dates[next_idx]
-        if next_day < AUDIT_START:
+        if next_day <= first_audit_day:
             continue
         ranked = rank_candidates(day, universe, prices, date_lists, False)
         strict_ranked = rank_candidates(day, universe, prices, date_lists, True)
