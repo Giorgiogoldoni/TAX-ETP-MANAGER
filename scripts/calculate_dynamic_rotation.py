@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Five-year monthly rotation audit; no leverage, look-ahead or price filling."""
+"""Three-year monthly rotation audit with integer ETF units and no look-ahead."""
 import bisect
 import json
 import math
