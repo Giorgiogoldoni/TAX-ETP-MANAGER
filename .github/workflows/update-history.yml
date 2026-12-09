@@ -12,6 +12,7 @@ on:
       - 'scripts/fetch_quotes.py'
       - 'scripts/fetch_observatory_etfs.py'
       - 'scripts/calculate_portfolio_performance.py'
+      - 'scripts/calculate_dynamic_rotation.py'
       - 'data/observatory.json'
       - '.github/workflows/update-history.yml'
   schedule:
@@ -48,11 +49,13 @@ jobs:
         run: python scripts/fetch_observatory_etfs.py
       - name: Calculate model portfolio returns and track allocation changes
         run: python scripts/calculate_portfolio_performance.py
+      - name: Calculate five-year dynamic rotation audit
+        run: python scripts/calculate_dynamic_rotation.py
       - name: Commit updated market data and portfolio analytics
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/history.json data/observatory_etf_history.json data/portfolio_performance.json data/target_changes.json
+          git add data/history.json data/observatory_etf_history.json data/portfolio_performance.json data/target_changes.json data/dynamic_rotation.json
           if git diff --cached --quiet; then
             echo "No market data changes."
           else
