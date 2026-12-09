@@ -114,7 +114,7 @@ def assign_weights(ranked, mode):
         raw = [30.0,25.0,20.0,15.0,10.0][:len(selected)]
     total = sum(raw)
     scale = min(1.0, 100.0/total) if total else 0.0
-    return {x["ticker"]: round(w*scale, 6) for x,w in zip(selected,raw)}
+    return {x["ticker"]: int(round(w*scale)) for x,w in zip(selected,raw)}
 
 def portfolio_path(dates, returns, weights_by_start, start_date):
     active = {}
@@ -168,7 +168,7 @@ def main():
         schedules[mode][first_audit_day] = weights
         rebalance_log[mode].append({
             "signal_date":initial_signal_day,"effective_date":first_audit_day,
-            "holdings":[{"ticker":x["ticker"],"momentum_score":round(x["momentum"],5),
+            "holdings":[{"ticker":x["ticker"],"target_weight_pct":weights.get(x["ticker"],0),"momentum_score":round(x["momentum"],5),
                          "roc38_pct":round(x["roc38"]*100,2),"roc63_pct":round(x["roc63"]*100,2),
                          "vol20_pct":round(x["vol20"]*100,2)} for x in candidates[:MAX_HOLDINGS]],
             "cash_weight_pct":round(100-sum(weights.values()),3)
@@ -192,50 +192,156 @@ def main():
                              "vol20_pct":round(x["vol20"]*100,2)} for x in candidates[:MAX_HOLDINGS]],
                 "cash_weight_pct":round(100-sum(weights.values()),3)
             })
+    # Integer-share execution: target weights are whole percentages and are traded
+    # only at monthly effective dates. Positions drift naturally between rebalances.
+    REFERENCE_CAPITAL_EUR = 100000.0
+
+    def simulate_integer_portfolio(mode, cost_bps):
+        log_by_date = {x["effective_date"]: x for x in rebalance_log[mode]}
+        shares = {}
+        cash = REFERENCE_CAPITAL_EUR
+        previous_prices = {}
+        out_dates, values = [], []
+        monthly = {}
+        turnover_total = 0.0
+        rebalance_count = 0
+        for day in all_dates:
+            if day < AUDIT_START:
+                continue
+            current_prices = {}
+            for ticker in universe:
+                rows = prices.get(ticker, [])
+                ds = date_lists.get(ticker, [])
+                idx = bisect.bisect_right(ds, day) - 1
+                if idx >= 0:
+                    current_prices[ticker] = rows[idx][1]
+            month = day[:7]
+            nav_before_move = cash + sum(q * previous_prices.get(t, current_prices.get(t, 0.0)) for t,q in shares.items())
+            if month not in monthly:
+                monthly[month] = {
+                    "month": month,
+                    "start_date": previous_day if out_dates else day,
+                    "start_value_eur": nav_before_move,
+                    "end_date": day,
+                    "end_value_eur": nav_before_move,
+                    "contributions_eur": defaultdict(float),
+                    "held_tickers": set(),
+                    "transaction_cost_eur": 0.0
+                }
+            stats = monthly[month]
+            # Mark existing integer units to the latest adjusted close; no daily rebalance.
+            for ticker, quantity in shares.items():
+                old_price = previous_prices.get(ticker)
+                new_price = current_prices.get(ticker, old_price)
+                if old_price is not None and new_price is not None:
+                    stats["contributions_eur"][ticker] += quantity * (new_price - old_price)
+                if quantity:
+                    stats["held_tickers"].add(ticker)
+            nav_marked = cash + sum(q * current_prices.get(t, previous_prices.get(t, 0.0)) for t,q in shares.items())
+
+            if day in schedules[mode]:
+                target_weights = schedules[mode][day]
+                desired = {}
+                for ticker, weight in target_weights.items():
+                    px = current_prices.get(ticker)
+                    if px is None or px <= 0:
+                        continue
+                    desired[ticker] = int(math.floor((nav_marked * weight / 100.0) / px))
+                buys = 0.0
+                sells = 0.0
+                for ticker in set(shares) | set(desired):
+                    px = current_prices.get(ticker, previous_prices.get(ticker))
+                    if px is None or px <= 0:
+                        continue
+                    delta = desired.get(ticker, 0) - shares.get(ticker, 0)
+                    if delta > 0:
+                        buys += delta * px
+                    elif delta < 0:
+                        sells += (-delta) * px
+                one_way_notional = buys if rebalance_count == 0 else (buys + sells) / 2.0
+                transaction_cost = one_way_notional * cost_bps / 10000.0
+                cash += sells - buys - transaction_cost
+                shares = {t:q for t,q in desired.items() if q > 0}
+                turnover_total += (one_way_notional / nav_marked * 100.0) if nav_marked > 0 else 0.0
+                rebalance_count += 1
+                nav_after_trade = cash + sum(q * current_prices.get(t, 0.0) for t,q in shares.items())
+                stats["transaction_cost_eur"] += transaction_cost
+                log = log_by_date.get(day)
+                if log is not None:
+                    enriched = []
+                    for item in log.get("holdings", []):
+                        ticker = item["ticker"]
+                        px = current_prices.get(ticker)
+                        q = shares.get(ticker, 0)
+                        value = q * px if px is not None else 0.0
+                        enriched.append({
+                            **item,
+                            "shares": q,
+                            "execution_price_proxy_eur": round(px, 4) if px is not None else None,
+                            "actual_weight_pct": round(value / nav_after_trade * 100.0, 2) if nav_after_trade > 0 else 0.0
+                        })
+                    log["holdings"] = enriched
+                    log["cash_weight_pct"] = round(cash / nav_after_trade * 100.0, 2) if nav_after_trade > 0 else 100.0
+                    log["cash_eur"] = round(cash, 2)
+                    log["portfolio_value_eur"] = round(nav_after_trade, 2)
+                    log["transaction_cost_eur"] = round(transaction_cost, 2)
+                for ticker,q in shares.items():
+                    if q:
+                        stats["held_tickers"].add(ticker)
+                nav_marked = nav_after_trade
+
+            stats["end_date"] = day
+            stats["end_value_eur"] = nav_marked
+            out_dates.append(day)
+            values.append(nav_marked)
+            previous_prices = current_prices
+            previous_day = day
+
+        monthly_rows = []
+        for month, item in sorted(monthly.items()):
+            start_value = item["start_value_eur"] or REFERENCE_CAPITAL_EUR
+            contribs = [
+                {"ticker": t, "contribution_pct": round(v / start_value * 100.0, 3)}
+                for t,v in item["contributions_eur"].items() if abs(v) > 0.005
+            ]
+            contribs.sort(key=lambda x: abs(x["contribution_pct"]), reverse=True)
+            cost_pct = -(item["transaction_cost_eur"] / start_value * 100.0) if start_value else 0.0
+            return_pct = ((item["end_value_eur"] / start_value) - 1.0) * 100.0 if start_value else 0.0
+            monthly_rows.append({
+                "month": month,
+                "start_date": item["start_date"],
+                "end_date": item["end_date"],
+                "return_pct": round(return_pct, 3),
+                "start_value_eur": round(start_value, 2),
+                "end_value_eur": round(item["end_value_eur"], 2),
+                "transaction_cost_pct": round(cost_pct, 3),
+                "contributions": contribs,
+                "held_tickers": sorted(item["held_tickers"])
+            })
+        return out_dates, values, turnover_total, rebalance_count, monthly_rows
+
     variants = []
     variant_series = {}
     for mode,label in (("equal","Rotazione mensile · pesi uguali"),("modulated","Rotazione mensile · pesi modulati"),("strict","Rotazione modulata · filtro rischio severo")):
-        ds,vs,turnover,changes = portfolio_path(all_dates,returns,schedules[mode],AUDIT_START)
-        if len(vs)<2:
+        ds, gross_values, turnover, count, _ = simulate_integer_portfolio(mode, 0)
+        nds, net_values, net_turnover, _, monthly_rows = simulate_integer_portfolio(mode, COST_BPS)
+        if len(gross_values) < 2 or len(net_values) != len(gross_values):
             continue
-        # Apply an explicit 10 bps one-way turnover estimate to a parallel net index.
-        net = 100.0
-        active = {}
-        starts = schedules[mode]
-        for day in ds:
-            if day in starts:
-                new = starts[day]
-                traded = sum(abs(new.get(t,0)-active.get(t,0)) for t in set(new)|set(active))/2/100
-                net *= max(0.0,1.0-traded*COST_BPS/10000)
-                active = new
-            daily = sum(w/100.0*returns.get(t,{}).get(day,0.0) for t,w in active.items())
-            net *= 1.0+daily
         variants.append({
-            "id":mode,"name":label,"metrics":metric(ds,vs),
-            "net_10bps":metric(ds,[100.0*netv/vs[-1] for netv in []]) if False else None,
-            "turnover_total_pct":round(turnover,2),
-            "rebalance_count":len(changes),
-            "average_monthly_turnover_pct":round(turnover/max(1,len(changes)),2),
-            "estimated_cost_bps_per_turnover":COST_BPS,
-            "rebalance_log":rebalance_log[mode]
+            "id": mode,
+            "name": label,
+            "metrics": metric(ds, gross_values),
+            "net_metrics": metric(nds, net_values),
+            "turnover_total_pct": round(turnover, 2),
+            "rebalance_count": count,
+            "average_monthly_turnover_pct": round(turnover / max(1, count), 2),
+            "estimated_cost_bps_per_turnover": COST_BPS,
+            "monthly_audit": monthly_rows,
+            "rebalance_log": rebalance_log[mode],
+            "series": [round(x / gross_values[0] * 100, 5) for x in gross_values],
+            "net_series": [round(x / net_values[0] * 100, 5) for x in net_values]
         })
-        variants[-1]["net_metrics"] = metric(ds, [v for v in ([])]) if False else None
-        variant_series[mode] = {"dates":ds,"values":vs}
-    # Rebuild net paths with the same schedule and exact date series.
-    for item in variants:
-        mode=item["id"]; active={}; val=100.0; net_values=[]
-        for day in variant_series[mode]["dates"]:
-            if day in schedules[mode]:
-                new=schedules[mode][day]
-                traded=sum(abs(new.get(t,0)-active.get(t,0)) for t in set(new)|set(active))/2/100
-                val*=max(0.0,1.0-traded*COST_BPS/10000)
-                active=new
-            daily=sum(w/100.0*returns.get(t,{}).get(day,0.0) for t,w in active.items())
-            val*=1.0+daily
-            net_values.append(val)
-        item["net_metrics"]=metric(variant_series[mode]["dates"],net_values)
-        item.pop("net_10bps",None)
-        item["series"]=[round(x/variant_series[mode]["values"][0]*100,5) for x in variant_series[mode]["values"]]
+        variant_series[mode] = {"dates": ds, "values": gross_values}
     # Four fixed target portfolios are buy-and-hold benchmarks, recomputed on the same calendar.
     benchmarks=[]
     for p in targets.get("portfolios",[]):
@@ -270,7 +376,8 @@ def main():
         "history_period_start":history.get("period_start"),"history_latest_date":history.get("latest_date"),
         "audit_start_requested":AUDIT_START,"audit_start_actual":comparison["dates"][0] if comparison["dates"] else None,
         "universe":{"eligible_count":len(universe),"eligible_tickers":universe,"excluded":excluded,"rule":"solo strumenti classificati unleveraged; almeno 1.100 sedute e storico dal periodo di warm-up"},
-        "methodology":{"rebalance":"mensile; segnale calcolato alla chiusura del mese e applicato dalla seduta successiva","lookahead":"nessuno: indicatori usano solo prezzi disponibili alla data del segnale","momentum":"ROC63 40% + ROC126 35% + ROC252 25%; ranking relativo","base_filter":"prezzo sopra MA200 e ROC38 positivo","equal_variant":"massimo 5 strumenti al 20% ciascuno; residuo in liquidità","modulated_variant":"pesi lordi 30/25/20/15/10 sui primi cinque; residuo in liquidità se meno di cinque","strict_variant":"filtro base più ROC63 positivo, volatilità 20 sedute <=40% e drawdown dal massimo 63 sedute non inferiore a -18%","price_basis":"adjusted close se disponibile, altrimenti close","missing_data":"nessuna interpolazione o riempimento prezzi; rendimento strumento calcolato solo tra sue osservazioni consecutive; giorni di chiusura mercato non generano rendimento per quello strumento","cash_return_pct":0,"costs":"metriche lorde; sensitività netta con costo ipotetico di 10 bps per turnover","taxes":"escluse","universe_excludes_leveraged":True},
+        "methodology":{"rebalance":"mensile; segnale calcolato alla chiusura del mese e applicato dalla seduta successiva","lookahead":"nessuno: indicatori usano solo prezzi disponibili alla data del segnale","momentum":"ROC63 40% + ROC126 35% + ROC252 25%; ranking relativo","base_filter":"prezzo sopra MA200 e ROC38 positivo","equal_variant":"massimo 5 strumenti al 20% ciascuno; residuo in liquidità; pesi in percentuali intere","modulated_variant":"pesi lordi 30/25/20/15/10 sui primi cinque; residuo in liquidità se meno di cinque; pesi in percentuali intere","strict_variant":"filtro base più ROC63 positivo, volatilità 20 sedute <=40% e drawdown dal massimo 63 sedute non inferiore a -18%","price_basis":"adjusted close se disponibile, altrimenti close","missing_data":"nessuna interpolazione o riempimento prezzi; rendimento strumento calcolato solo tra sue osservazioni consecutive; giorni di chiusura mercato non generano rendimento per quello strumento","cash_return_pct":0,"execution":"capitale di riferimento EUR 100.000; acquisto di sole quote intere (arrotondamento sempre per difetto); prezzi adjusted close usati come proxy esecutiva e di valorizzazione; liquidità residua non investita; pesi obiettivo in percentuali intere; ribilanciamento solo alla seduta mensile prevista; pesi effettivi liberi di derivare tra i ribilanciamenti",
+        "costs":"metriche lorde; sensitività netta con costo ipotetico di 10 bps sul turnover one-way; commissioni, spread e imposte reali esclusi","taxes":"escluse","universe_excludes_leveraged":True},
         "variants":variants,"benchmarks":benchmarks,"comparison":comparison,
         "notes":["Backtest simulato, non rendimento di un conto reale.","I quattro portafogli statici sono benchmark buy-and-hold; le tre varianti dinamiche sono confrontate sullo stesso calendario di mercato.","Se uno strumento benchmark non dispone di almeno la storia richiesta, il relativo benchmark è marcato incompleto e non viene ricostruito."]
     }
