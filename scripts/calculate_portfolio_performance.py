@@ -256,29 +256,27 @@ def main():
         output_portfolios.append(item)
 
     # Strictly common calendar for the cross-portfolio chart: no forward-fill.
-    all_maps = []
+    maps_by_ticker = {}
     for portfolio, _ in valid_series.values():
         for asset in portfolio.get("allocations", []):
             ticker = asset.get("ticker")
-            if ticker:
+            if ticker and ticker not in maps_by_ticker:
                 values = {}
                 for row in instruments[ticker].get("prices", []):
                     value = price_value(row)
                     if value is not None:
                         values[row["date"]] = value
-                all_maps.append(values)
+                maps_by_ticker[ticker] = values
     comparison = {"dates": [], "series": []}
-    if all_maps and len(valid_series) == len(targets["portfolios"]):
-        common_dates = sorted(set.intersection(*(set(m.keys()) for m in all_maps)))
+    if maps_by_ticker and len(valid_series) == len(targets["portfolios"]):
+        common_dates = sorted(set.intersection(*(set(m.keys()) for m in maps_by_ticker.values())))
         if len(common_dates) >= 2:
             for portfolio, _ in valid_series.values():
                 assets = [x for x in portfolio.get("allocations", []) if x.get("ticker")]
                 cash = sum(float(x.get("weight", 0)) for x in portfolio.get("allocations", []) if not x.get("ticker"))
                 value_path = [cash / 100.0 for _ in common_dates]
                 for asset in assets:
-                    price_map = next(m for m in all_maps if asset["ticker"] in instruments and
-                                     all(row["date"] in m for row in instruments[asset["ticker"]].get("prices", []))
-                                     and len(m) == len({row["date"] for row in instruments[asset["ticker"]].get("prices", [])}))
+                    price_map = maps_by_ticker[asset["ticker"]]
                     base = price_map[common_dates[0]]
                     for i, day in enumerate(common_dates):
                         value_path[i] += float(asset["weight"]) / 100.0 * price_map[day] / base
