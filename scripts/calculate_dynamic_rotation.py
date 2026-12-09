@@ -419,7 +419,41 @@ def main():
                 "cash_eur":round(cash,2),
                 "initial_holdings":initial_holdings
             })
-    valid_variants=[{"id":x["id"],"name":x["name"],"metrics":x["metrics"],"net_metrics":x["net_metrics"],"series":x["series"]} for x in variants]
+    # Broad global-equity reference benchmark: SWDA.MI (iShares Core MSCI World UCITS ETF).
+    # Fund launched in 2009; local EUR price history is available from 2020.
+    # Kept outside the rotation universe: it is a passive buy-and-hold yardstick.
+    global_ticker = "SWDA"
+    if global_ticker in prices and date_lists.get(global_ticker):
+        first_idx = bisect.bisect_right(date_lists[global_ticker], AUDIT_START) - 1
+        if first_idx >= 0:
+            first_day = date_lists[global_ticker][first_idx]
+            first_price = prices[global_ticker][first_idx][1]
+            quantity = int(math.floor(REFERENCE_CAPITAL_EUR / first_price))
+            cash = REFERENCE_CAPITAL_EUR - quantity * first_price
+            ds = [d for d in all_dates if d >= first_day]
+            values = []
+            for day in ds:
+                idx = bisect.bisect_right(date_lists[global_ticker], day) - 1
+                px = prices[global_ticker][idx][1] if idx >= 0 else first_price
+                values.append(cash + quantity * px)
+            if len(values) > 1:
+                benchmarks.append({
+                    "id": "global-equity-swda",
+                    "name": "Azionario globale · iShares Core MSCI World (SWDA)",
+                    "ticker": global_ticker,
+                    "isin": "IE00B4L5Y983",
+                    "index": "MSCI World (mercati sviluppati)",
+                    "status": "ok",
+                    "start_date": first_day,
+                    "metrics": metric(ds, values),
+                    "series": [round(x / values[0] * 100, 5) for x in values],
+                    "reference_capital_eur": REFERENCE_CAPITAL_EUR,
+                    "cash_eur": round(cash, 2),
+                    "initial_holdings": [{"ticker": global_ticker, "shares": quantity,
+                        "execution_price_proxy_eur": round(first_price, 4)}],
+                    "method": "buy-and-hold; quote intere; liquidità residua; nessun ribilanciamento"
+                })
+        valid_variants=[{"id":x["id"],"name":x["name"],"metrics":x["metrics"],"net_metrics":x["net_metrics"],"series":x["series"]} for x in variants]
     comparison={"dates":[d for d in all_dates if d>=AUDIT_START],"series":[]}
     for b in benchmarks:
         if b.get("status")=="ok":
@@ -434,7 +468,7 @@ def main():
         "methodology":{"rebalance":"mensile; segnale calcolato alla chiusura del mese e applicato dalla seduta successiva","lookahead":"nessuno: indicatori usano solo prezzi disponibili alla data del segnale","momentum":"ROC63 40% + ROC126 35% + ROC252 25%; ranking relativo","base_filter":"prezzo sopra MA200 e ROC38 positivo","equal_variant":"massimo 5 strumenti al 20% ciascuno; residuo in liquidità; pesi in percentuali intere","modulated_variant":"pesi lordi 30/25/20/15/10 sui primi cinque; residuo in liquidità se meno di cinque; pesi in percentuali intere","strict_variant":"filtro base più ROC63 positivo, volatilità 20 sedute <=40% e drawdown dal massimo 63 sedute non inferiore a -18%","price_basis":"adjusted close se disponibile, altrimenti close","missing_data":"nessuna interpolazione o riempimento prezzi; rendimento strumento calcolato solo tra sue osservazioni consecutive; giorni di chiusura mercato non generano rendimento per quello strumento","cash_return_pct":0,"integer_shares":True,"whole_percentage_weights":True,"reference_capital_eur":100000,"execution":"capitale di riferimento EUR 100.000; acquisto di sole quote intere (arrotondamento sempre per difetto); prezzi adjusted close usati come proxy esecutiva e di valorizzazione; liquidità residua non investita; pesi obiettivo in percentuali intere; ribilanciamento solo alla seduta mensile prevista; pesi effettivi liberi di derivare tra i ribilanciamenti","benchmark_execution":"portafogli statici acquistati una sola volta con quote intere e poi mantenuti; nessun ribilanciamento quotidiano o mensile",
         "costs":"metriche lorde; sensitività netta con costo ipotetico di 10 bps sul turnover one-way; commissioni, spread e imposte reali esclusi","taxes":"escluse","universe_excludes_leveraged":True},
         "variants":variants,"benchmarks":benchmarks,"comparison":comparison,
-        "notes":["Backtest simulato, non rendimento di un conto reale.","I quattro portafogli statici sono benchmark buy-and-hold con quote intere; le tre varianti dinamiche sono ribilanciate solo mensilmente e confrontate sullo stesso calendario di mercato.","Se uno strumento benchmark non dispone di almeno la storia richiesta, il relativo benchmark è marcato incompleto e non viene ricostruito."]
+        "notes":["Backtest simulato, non rendimento di un conto reale.","I portafogli statici sono benchmark buy-and-hold con quote intere; SWDA è il benchmark azionario globale passivo (MSCI World, sviluppati) e le varianti dinamiche sono ribilanciate solo mensilmente.","Se uno strumento benchmark non dispone di almeno la storia richiesta, il relativo benchmark è marcato incompleto e non viene ricostruito."]
     }
     OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("DYNAMIC ROTATION: universo "+str(len(universe))+" strumenti; audit "+str(payload["audit_start_actual"])+" — "+str(history.get("latest_date")))
