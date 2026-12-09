@@ -339,7 +339,7 @@ def main():
             "monthly_audit": monthly_rows,
             "rebalance_log": rebalance_log[mode],
             "series": [round(x / gross_values[0] * 100, 5) for x in gross_values],
-            "net_series": [round(x / net_values[0] * 100, 5) for x in net_values]
+            "net_series": [round(x / REFERENCE_CAPITAL_EUR * 100, 5) for x in net_values]
         })
         variant_series[mode] = {"dates": ds, "values": gross_values}
     # Static model portfolios are true buy-and-hold: integer units bought once,
