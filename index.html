@@ -68,6 +68,8 @@ table{width:100%;border-collapse:collapse;font-size:13px;min-width:650px}th,td{t
  <p class="hint"><b>Nota operativa:</b> questa è una lettura qualitativa delle esposizioni e dello scenario, non una previsione certa né una raccomandazione di acquisto. I pesi sono obiettivi modello, non posizioni reali; prima di intervenire occorre verificare KID, ISIN, valuta, collateralizzazione e rischio emittente di ogni ETN.</p>
 </section>
 
+<section class="panel performance-panel" id="portfolio-comparison"><div class="head"><div><h2>Confronto rendimenti dei quattro portafogli</h2><div class="hint">Base 100 · stessi giorni di mercato · pesi iniziali buy-and-hold</div></div><span class="muted" id="comparison-period">—</span></div><svg id="portfolio-comparison-chart" class="performance-chart" viewBox="0 0 1100 360" role="img" aria-label="Grafico comparativo dei quattro portafogli modello"></svg><div id="portfolio-comparison-legend" class="performance-legend"></div><div style="overflow-x:auto"><table class="contribution-table"><thead><tr><th>Portafoglio</th><th>Rendimento</th><th>CAGR</th><th>Volatilità</th><th>Max drawdown</th></tr></thead><tbody id="portfolio-comparison-body"><tr><td colspan="5">Calcolo in corso…</td></tr></tbody></table></div><div class="hint">Il confronto usa esclusivamente le date disponibili per tutti gli strumenti dei quattro modelli: nessun prezzo viene interpolato o riportato in avanti. Rendimenti in EUR; costi, imposte e commissioni esclusi.</div></section>
+
 <section class="panel performance-panel"><div class="head"><div><h2>Performance e contributo dei singoli ETF/ETN</h2><div class="hint">Base 100 · confronto omogeneo · linea portafoglio ponderata sui pesi iniziali</div></div><span class="muted" id="performance-period">—</span></div><div class="performance-toolbar"><label for="performance-select">Portafoglio da analizzare</label><select id="performance-select"></select><span class="muted" id="performance-status">Calcolo serie…</span></div><svg id="performance-chart" class="performance-chart" viewBox="0 0 1100 360" role="img" aria-label="Confronto della performance del portafoglio e dei singoli strumenti"></svg><div id="performance-legend" class="performance-legend"></div><div class="hint">La linea del portafoglio rappresenta un investimento iniziale a pesi fissi, con liquidità stabile e pesi che evolvono con i prezzi (buy-and-hold, senza ribilanciamenti). La performance usa il prezzo rettificato quando disponibile; include le rettifiche per distribuzioni registrate dalla fonte, ma non costi, imposte o commissioni. È una simulazione dei pesi obiettivo, non il rendimento del conto reale.</div><h3 style="font-size:14px;margin:16px 0 6px">Contributo alla performance del portafoglio</h3><div style="overflow-x:auto"><table class="contribution-table"><thead><tr><th>Strumento</th><th>Peso iniziale</th><th>Rendimento</th><th>Contributo (punti %)</th></tr></thead><tbody id="contribution-body"><tr><td colspan="4">Calcolo…</td></tr></tbody></table></div></section>
 <section class="two">
 <div class="panel"><div class="head"><h2>Rischio di mercato</h2><span class="muted" id="risk-date">—</span></div><div class="risk-grid" id="risk-grid"></div><div class="hint">VIX e VSTOXX misurano la volatilità implicita attesa. Sono indicatori di contesto, non segnali autonomi di acquisto o vendita.</div></div>
@@ -97,6 +99,18 @@ function sparkline(points){
  return '<svg class="chart" viewBox="0 0 '+w+' '+h+'"><line class="chart-grid" x1="0" y1="42" x2="'+w+'" y2="42"/><path class="chart-line" d="'+line+'"/></svg>';
 }
 
+function drawPortfolioComparison(performance){
+ const svg=$('portfolio-comparison-chart'),comparison=performance?.comparison||{},dates=comparison.dates||[],series=comparison.series||[];
+ if(dates.length<2||!series.length){svg.innerHTML='<text x="24" y="35" font-size="14" fill="#697586">Serie comparative non ancora disponibili. Attendere il completamento del workflow.</text>';return}
+ const vals=series.flatMap(x=>x.values||[]).filter(Number.isFinite),min=Math.min(...vals),max=Math.max(...vals),span=max-min||1,lo=min-span*.08,hi=max+span*.08,W=1100,H=360,L=68,R=18,T=18,B=36;
+ let grid='';for(let k=0;k<5;k++){const y=T+k*(H-T-B)/4,v=hi-k*(hi-lo)/4;grid+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#e8edf2"/><text x="'+(L-9)+'" y="'+(y+4)+'" text-anchor="end" font-size="12" fill="#697586">'+v.toFixed(1)+'</text>'}
+ const paths=series.map((item,i)=>{const d=item.values.map((v,j)=>{const x=L+j*(W-L-R)/(dates.length-1),y=H-B-(v-lo)/(hi-lo)*(H-T-B);return (j?'L':'M')+x.toFixed(1)+','+y.toFixed(1)}).join(' ');return '<path d="'+d+'" fill="none" stroke="'+colors[i%colors.length]+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'}).join('');
+ svg.innerHTML=grid+paths+'<text x="'+L+'" y="'+(H-7)+'" font-size="12" fill="#697586">'+dates[0]+'</text><text x="'+(W-R)+'" y="'+(H-7)+'" text-anchor="end" font-size="12" fill="#697586">'+dates.at(-1)+'</text>';
+ $('comparison-period').textContent=dates[0]+' → '+dates.at(-1)+' · '+dates.length+' sedute comuni';
+ $('portfolio-comparison-legend').innerHTML=series.map((x,i)=>'<span><i style="background:'+colors[i%colors.length]+'"></i>'+esc(x.name)+'</span>').join('');
+ $('portfolio-comparison-body').innerHTML=series.map((x,i)=>{const m=x.metrics||{};const ret=m.total_return_pct,cagr=m.cagr_pct,vol=m.annualized_volatility_pct,mdd=m.max_drawdown_pct;return '<tr><td>'+esc(x.name)+'</td><td class="'+(ret>=0?'positive':'negative')+'">'+pct(ret)+'</td><td>'+pct(cagr)+'</td><td>'+pct(vol)+'</td><td class="negative">'+pct(mdd)+'</td></tr>'}).join('');
+}
+
 function drawPerformance(portfolio,hist){
  const svg=$('performance-chart'),allocations=(portfolio.allocations||[]).filter(x=>x.ticker&&Number(x.weight)>0);
  const allDates=allocations.map(a=>new Map((hist.instruments?.[a.ticker]?.prices||[]).map(p=>[p.date,p])));
@@ -124,11 +138,12 @@ function portfolioCard(portfolio,index){
 }
 (async()=>{
  try{
-  const [targets,hist,instruments,watchData]=await Promise.all([
+  const [targets,hist,instruments,watchData,performance]=await Promise.all([
    fetch('./data/targets.json').then(r=>{if(!r.ok)throw Error('targets.json');return r.json()}),
    fetch('./data/history.json').then(r=>{if(!r.ok)throw Error('history.json');return r.json()}),
    fetch('./data/instruments.json').then(r=>{if(!r.ok)throw Error('instruments.json');return r.json()}),
-   fetch('./data/watchlist.json').then(r=>r.ok?r.json():{tickers:[]})
+   fetch('./data/watchlist.json').then(r=>r.ok?r.json():{tickers:[]}),
+   fetch('./data/portfolio_performance.json').then(r=>r.ok?r.json():null)
   ]);
   const portfolios=targets.portfolios||[],allItems=portfolios.flatMap(p=>p.allocations||[]),watchTickers=watchData.tickers||[],master=(instruments.instruments||[]),tickers=[...new Set([...allItems.map(x=>x.ticker),...watchTickers,...master.map(x=>x.ticker)].filter(Boolean))];
   $('portfolios').innerHTML=portfolios.map(portfolioCard).join('');
