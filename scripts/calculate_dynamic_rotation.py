@@ -187,7 +187,7 @@ def main():
             schedules[mode][next_day] = weights
             rebalance_log[mode].append({
                 "signal_date":day,"effective_date":next_day,
-                "holdings":[{"ticker":x["ticker"],"momentum_score":round(x["momentum"],5),
+                "holdings":[{"ticker":x["ticker"],"target_weight_pct":weights.get(x["ticker"],0),"momentum_score":round(x["momentum"],5),
                              "roc38_pct":round(x["roc38"]*100,2),"roc63_pct":round(x["roc63"]*100,2),
                              "vol20_pct":round(x["vol20"]*100,2)} for x in candidates[:MAX_HOLDINGS]],
                 "cash_weight_pct":round(100-sum(weights.values()),3)
@@ -342,28 +342,53 @@ def main():
             "net_series": [round(x / net_values[0] * 100, 5) for x in net_values]
         })
         variant_series[mode] = {"dates": ds, "values": gross_values}
-    # Four fixed target portfolios are buy-and-hold benchmarks, recomputed on the same calendar.
+    # Static model portfolios are true buy-and-hold: integer units bought once,
+    # then held without daily reweighting. Residual capital remains in cash.
     benchmarks=[]
     for p in targets.get("portfolios",[]):
         alloc=[x for x in p.get("allocations",[]) if x.get("ticker") and float(x.get("weight",0))>0]
-        missing=[x["ticker"] for x in alloc if x["ticker"] not in returns or not date_lists[x["ticker"]] or date_lists[x["ticker"]][0] > AUDIT_START]
+        missing=[x["ticker"] for x in alloc if x["ticker"] not in prices or not date_lists.get(x["ticker"]) or date_lists[x["ticker"]][0] > AUDIT_START]
         if missing:
             benchmarks.append({"id":p.get("id"),"name":p.get("short_name") or p.get("name"),"status":"incomplete","missing_or_late_tickers":missing})
             continue
-        cash=sum(float(x.get("weight",0)) for x in p.get("allocations",[]) if not x.get("ticker"))
-        total=cash+sum(float(x.get("weight",0)) for x in alloc)
+        cash_weight=sum(float(x.get("weight",0)) for x in p.get("allocations",[]) if not x.get("ticker"))
+        total=cash_weight+sum(float(x.get("weight",0)) for x in alloc)
         if abs(total-100)>0.02:
             benchmarks.append({"id":p.get("id"),"name":p.get("short_name") or p.get("name"),"status":"invalid_weights","weight_total":round(total,3)})
             continue
-        values=[]; val=100.0
-        for day in all_dates:
-            if day < AUDIT_START: continue
-            daily=sum(float(x["weight"])/100*returns[x["ticker"]].get(day,0.0) for x in alloc)
-            val*=1+daily
-            values.append(val)
+        shares={}
+        cash=REFERENCE_CAPITAL_EUR
+        initial_holdings=[]
+        for item in alloc:
+            ticker=item["ticker"]
+            idx=bisect.bisect_right(date_lists[ticker],AUDIT_START)-1
+            if idx<0:
+                continue
+            px=prices[ticker][idx][1]
+            quantity=int(math.floor((REFERENCE_CAPITAL_EUR*float(item["weight"])/100.0)/px))
+            shares[ticker]=quantity
+            cash-=quantity*px
+            initial_holdings.append({"ticker":ticker,"target_weight_pct":float(item["weight"]),"shares":quantity,"execution_price_proxy_eur":round(px,4)})
+        values=[]
         ds=[d for d in all_dates if d>=AUDIT_START]
+        for day in ds:
+            value=cash
+            for ticker,quantity in shares.items():
+                idx=bisect.bisect_right(date_lists[ticker],day)-1
+                if idx>=0:
+                    value+=quantity*prices[ticker][idx][1]
+            values.append(value)
         if len(values)>1:
-            benchmarks.append({"id":p.get("id"),"name":p.get("short_name") or p.get("name"),"status":"ok","metrics":metric(ds,values),"series":[round(x/values[0]*100,5) for x in values]})
+            benchmarks.append({
+                "id":p.get("id"),
+                "name":p.get("short_name") or p.get("name"),
+                "status":"ok",
+                "metrics":metric(ds,values),
+                "series":[round(x/values[0]*100,5) for x in values],
+                "reference_capital_eur":REFERENCE_CAPITAL_EUR,
+                "cash_eur":round(cash,2),
+                "initial_holdings":initial_holdings
+            })
     valid_variants=[{"id":x["id"],"name":x["name"],"metrics":x["metrics"],"net_metrics":x["net_metrics"],"series":x["series"]} for x in variants]
     comparison={"dates":[d for d in all_dates if d>=AUDIT_START],"series":[]}
     for b in benchmarks:
