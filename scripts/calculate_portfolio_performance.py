@@ -5,6 +5,7 @@ Method: buy-and-hold from the first common available close, no rebalancing.
 Use adjusted close when supplied by Yahoo Finance, otherwise close. Cash earns 0%.
 No missing prices are interpolated; each portfolio uses common observations.
 """
+import calendar
 import hashlib
 import json
 import math
@@ -288,6 +289,35 @@ def main():
                 })
             comparison["dates"] = common_dates
 
+    monthly_comparison = {"periods": [], "series": []}
+    if comparison.get("dates") and comparison.get("series"):
+        month_indices = {}
+        for i, day in enumerate(comparison["dates"]):
+            month_indices.setdefault(day[:7], []).append(i)
+        month_keys = sorted(month_indices)
+        monthly_comparison["periods"] = [{
+            "month": key,
+            "end_date": comparison["dates"][month_indices[key][-1]],
+            "partial_start": pos == 0,
+            "partial_end": (
+                pos == len(month_keys) - 1
+                and int(comparison["dates"][month_indices[key][-1]][8:10])
+                < calendar.monthrange(int(key[:4]), int(key[5:7]))[1]
+            ),
+        } for pos, key in enumerate(month_keys)]
+        for item in comparison["series"]:
+            month_values = []
+            previous_value = item["values"][0]
+            for key in month_keys:
+                month_end_value = item["values"][month_indices[key][-1]]
+                month_values.append(round((month_end_value / previous_value - 1) * 100, 4))
+                previous_value = month_end_value
+            monthly_comparison["series"].append({
+                "id": item["id"],
+                "name": item["name"],
+                "returns_pct": month_values,
+            })
+
     payload = {
         "schema_version": 1,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -307,6 +337,7 @@ def main():
         "target_change_count": len(target_state.get("changes", [])),
         "portfolios": output_portfolios,
         "comparison": comparison,
+        "monthly_comparison": monthly_comparison,
     }
     PERFORMANCE.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("PORTFOLIO PERFORMANCE: " + str(len(output_portfolios)) + " model portfolios processed.")
