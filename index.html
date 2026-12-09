@@ -189,6 +189,7 @@ function portfolioCard(portfolio,index){
    fetch('./data/portfolio_performance.json').then(r=>r.ok?r.json():null),
    fetch('./data/dynamic_rotation.json').then(r=>r.ok?r.json():null)
   ]);
+  drawPortfolioComparison(performance);drawMonthlyComparison(performance);drawDynamicAudit(dynamicAudit);
   const portfolios=targets.portfolios||[],allItems=portfolios.flatMap(p=>p.allocations||[]),watchTickers=watchData.tickers||[],master=(instruments.instruments||[]),tickers=[...new Set([...allItems.map(x=>x.ticker),...watchTickers,...master.map(x=>x.ticker)].filter(Boolean))];
   $('portfolios').innerHTML=portfolios.map(portfolioCard).join('');
   const performanceSelect=$('performance-select');performanceSelect.innerHTML=portfolios.map((p,i)=>'<option value="'+i+'">'+esc(p.name)+'</option>').join('');performanceSelect.addEventListener('change',()=>drawPerformance(portfolios[Number(performanceSelect.value)],hist));if(portfolios.length)drawPerformance(portfolios[0],hist);
