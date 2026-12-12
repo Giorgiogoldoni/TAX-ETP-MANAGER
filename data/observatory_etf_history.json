@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "fetched_at": "2026-12-11T11:29:00+00:00",
+  "fetched_at": "2026-12-12T11:47:04+00:00",
   "start": "2024-01-01",
   "latest_date": "2026-12-11",
   "status": "ok",
@@ -4487,8 +4487,8 @@
         },
         {
           "date": "2026-12-11",
-          "close": 703.90997314,
-          "quote_close": 703.90997314,
+          "close": 713.55999756,
+          "quote_close": 713.55999756,
           "quote_currency": "EUR"
         }
       ],
@@ -8978,8 +8978,8 @@
         },
         {
           "date": "2026-12-11",
-          "close": 55.84000015,
-          "quote_close": 55.84000015,
+          "close": 57.02000046,
+          "quote_close": 57.02000046,
           "quote_currency": "EUR"
         }
       ],
@@ -13463,8 +13463,8 @@
         },
         {
           "date": "2026-12-11",
-          "close": 104.41999817,
-          "quote_close": 104.41999817,
+          "close": 105.22000122,
+          "quote_close": 105.22000122,
           "quote_currency": "EUR"
         }
       ],
@@ -17954,8 +17954,8 @@
         },
         {
           "date": "2026-12-11",
-          "close": 73.48200226,
-          "quote_close": 73.48200226,
+          "close": 74.30999756,
+          "quote_close": 74.30999756,
           "quote_currency": "EUR"
         }
       ],
@@ -23204,10 +23204,10 @@
         },
         {
           "date": "2026-12-11",
-          "close": 113.57203808,
+          "close": 114.27302456,
           "quote_close": 122.98000336,
           "quote_currency": "USD",
-          "eurusd": 1.08283699
+          "eurusd": 1.07619452
         }
       ],
       "first_date": "2024-01-02",
@@ -27696,8 +27696,8 @@
         },
         {
           "date": "2026-12-11",
-          "close": 163.21000671,
-          "quote_close": 163.21000671,
+          "close": 163.36999512,
+          "quote_close": 163.36999512,
           "quote_currency": "EUR"
         }
       ],
@@ -32187,8 +32187,8 @@
         },
         {
           "date": "2026-12-11",
-          "close": 61.90999985,
-          "quote_close": 61.90999985,
+          "close": 62.36999893,
+          "quote_close": 62.36999893,
           "quote_currency": "EUR"
         }
       ],
@@ -37437,10 +37437,10 @@
         },
         {
           "date": "2026-12-11",
-          "close": 9.76959639,
-          "quote_close": 10.57888031,
+          "close": 9.78261795,
+          "quote_close": 10.52799988,
           "quote_currency": "USD",
-          "eurusd": 1.08283699
+          "eurusd": 1.07619452
         }
       ],
       "first_date": "2024-01-02",
@@ -41929,8 +41929,8 @@
         },
         {
           "date": "2026-12-11",
-          "close": 125.16999817,
-          "quote_close": 125.16999817,
+          "close": 126.69000244,
+          "quote_close": 126.69000244,
           "quote_currency": "EUR"
         }
       ],

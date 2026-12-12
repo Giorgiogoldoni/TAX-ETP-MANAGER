@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T02:58:47+00:00",
-  "source_history_fetched_at": "2026-12-11T11:28:57+00:00",
+  "generated_at": "2026-12-12T11:47:05+00:00",
+  "source_history_fetched_at": "2026-12-12T11:47:02+00:00",
   "source_history_latest_date": "2026-12-11",
   "source": "Yahoo Finance chart history",
   "methodology": {
@@ -23,14 +23,14 @@
       "targets_as_of": "2026-11-18",
       "status": "ok",
       "start_date": "2025-12-15",
-      "end_date": "2026-12-10",
-      "sessions": 250,
-      "total_return_pct": 15.6568,
-      "cagr_pct": 15.9024,
-      "annualized_volatility_pct": 10.7882,
+      "end_date": "2026-12-11",
+      "sessions": 251,
+      "total_return_pct": 15.2374,
+      "cagr_pct": 15.43,
+      "annualized_volatility_pct": 10.7749,
       "max_drawdown_pct": -6.4247,
-      "sharpe_rf0": 1.4186,
-      "final_index": 115.6568,
+      "sharpe_rf0": 1.3807,
+      "final_index": 115.2374,
       "cash_weight": 15.0,
       "components": [
         {
@@ -38,56 +38,56 @@
           "name": "iShares Core MSCI Europe",
           "weight": 25.0,
           "price_field": "adjclose",
-          "return_pct": 14.4046,
-          "contribution_pp": 3.6012
+          "return_pct": 13.7094,
+          "contribution_pp": 3.4273
         },
         {
           "ticker": "SPY4",
           "name": "SPDR S&P 400 US Mid Cap",
           "weight": 20.0,
           "price_field": "adjclose",
-          "return_pct": 16.8501,
-          "contribution_pp": 3.37
+          "return_pct": 17.1224,
+          "contribution_pp": 3.4245
         },
         {
           "ticker": "IESZ",
           "name": "iShares MSCI Europe Mid-Cap Equal Weight",
           "weight": 15.0,
           "price_field": "adjclose",
-          "return_pct": 20.4853,
-          "contribution_pp": 3.0728
+          "return_pct": 18.934,
+          "contribution_pp": 2.8401
         },
         {
           "ticker": "IWVL",
           "name": "iShares Edge MSCI World Value",
           "weight": 10.0,
           "price_field": "adjclose",
-          "return_pct": 35.8721,
-          "contribution_pp": 3.5872
+          "return_pct": 35.7735,
+          "contribution_pp": 3.5773
         },
         {
           "ticker": "WWRD",
           "name": "WisdomTree World",
           "weight": 5.0,
           "price_field": "adjclose",
-          "return_pct": 13.5993,
-          "contribution_pp": 0.68
+          "return_pct": 13.214,
+          "contribution_pp": 0.6607
         },
         {
           "ticker": "WRTY",
           "name": "WisdomTree Russell 2000",
           "weight": 5.0,
           "price_field": "adjclose",
-          "return_pct": 18.3577,
-          "contribution_pp": 0.9179
+          "return_pct": 18.4878,
+          "contribution_pp": 0.9244
         },
         {
           "ticker": "WS5X",
           "name": "WisdomTree Euro Stoxx 50",
           "weight": 5.0,
           "price_field": "adjclose",
-          "return_pct": 8.5549,
-          "contribution_pp": 0.4277
+          "return_pct": 7.6607,
+          "contribution_pp": 0.383
         }
       ]
     },
@@ -100,12 +100,12 @@
       "start_date": "2025-12-15",
       "end_date": "2026-12-11",
       "sessions": 251,
-      "total_return_pct": 11.7368,
-      "cagr_pct": 11.8828,
-      "annualized_volatility_pct": 13.7407,
+      "total_return_pct": 13.3995,
+      "cagr_pct": 13.5675,
+      "annualized_volatility_pct": 13.6236,
       "max_drawdown_pct": -8.512,
-      "sharpe_rf0": 0.8827,
-      "final_index": 111.7368,
+      "sharpe_rf0": 0.9984,
+      "final_index": 113.3995,
       "cash_weight": 0,
       "components": [
         {
@@ -113,40 +113,40 @@
           "name": "WisdomTree World",
           "weight": 35.0,
           "price_field": "adjclose",
-          "return_pct": 12.5113,
-          "contribution_pp": 4.379
+          "return_pct": 13.214,
+          "contribution_pp": 4.6249
         },
         {
           "ticker": "WSPX",
           "name": "WisdomTree S&P 500",
           "weight": 25.0,
           "price_field": "adjclose",
-          "return_pct": 12.6811,
-          "contribution_pp": 3.1703
+          "return_pct": 14.4561,
+          "contribution_pp": 3.614
         },
         {
           "ticker": "WNAS",
           "name": "WisdomTree Nasdaq-100",
           "weight": 15.0,
           "price_field": "adjclose",
-          "return_pct": 12.1555,
-          "contribution_pp": 1.8233
+          "return_pct": 14.4177,
+          "contribution_pp": 2.1627
         },
         {
           "ticker": "WS5X",
           "name": "WisdomTree Euro Stoxx 50",
           "weight": 15.0,
           "price_field": "adjclose",
-          "return_pct": 6.7424,
-          "contribution_pp": 1.0114
+          "return_pct": 7.6607,
+          "contribution_pp": 1.1491
         },
         {
           "ticker": "WRTY",
           "name": "WisdomTree Russell 2000",
           "weight": 10.0,
           "price_field": "adjclose",
-          "return_pct": 13.5285,
-          "contribution_pp": 1.3528
+          "return_pct": 18.4878,
+          "contribution_pp": 1.8488
         }
       ]
     },
@@ -159,12 +159,12 @@
       "start_date": "2026-12-02",
       "end_date": "2026-12-11",
       "sessions": 8,
-      "total_return_pct": -3.0678,
-      "cagr_pct": -71.7623,
-      "annualized_volatility_pct": 12.1466,
-      "max_drawdown_pct": -3.5759,
-      "sharpe_rf0": -9.1619,
-      "final_index": 96.9322,
+      "total_return_pct": -2.1927,
+      "cagr_pct": -59.3332,
+      "annualized_volatility_pct": 11.0366,
+      "max_drawdown_pct": -2.7054,
+      "sharpe_rf0": -7.1729,
+      "final_index": 97.8073,
       "cash_weight": 0,
       "components": [
         {
@@ -172,64 +172,64 @@
           "name": "iShares Core S&P 500 UCITS ETF USD (Acc)",
           "weight": 28.0,
           "price_field": "adjclose",
-          "return_pct": -4.6015,
-          "contribution_pp": -1.2884
+          "return_pct": -3.2854,
+          "contribution_pp": -0.9199
         },
         {
           "ticker": "SMEA",
           "name": "iShares Core MSCI Europe UCITS ETF EUR (Acc)",
           "weight": 17.0,
           "price_field": "adjclose",
-          "return_pct": -2.5933,
-          "contribution_pp": -0.4409
+          "return_pct": -1.847,
+          "contribution_pp": -0.314
         },
         {
           "ticker": "SJPA",
           "name": "iShares Core MSCI Japan IMI UCITS ETF",
           "weight": 8.0,
           "price_field": "adjclose",
-          "return_pct": -4.2641,
-          "contribution_pp": -0.3411
+          "return_pct": -3.3563,
+          "contribution_pp": -0.2685
         },
         {
           "ticker": "XMME",
           "name": "Xtrackers MSCI Emerging Markets UCITS ETF 1C",
           "weight": 17.0,
           "price_field": "adjclose",
-          "return_pct": -4.3751,
-          "contribution_pp": -0.7438
+          "return_pct": -3.2976,
+          "contribution_pp": -0.5606
         },
         {
           "ticker": "IWQU",
           "name": "iShares Edge MSCI World Quality Factor UCITS ETF (Acc)",
           "weight": 10.0,
           "price_field": "adjclose",
-          "return_pct": -4.1256,
-          "contribution_pp": -0.4126
+          "return_pct": -2.8818,
+          "contribution_pp": -0.2882
         },
         {
           "ticker": "CEMK",
           "name": "iShares € Govt Bond 0-1yr UCITS ETF",
           "weight": 10.0,
           "price_field": "adjclose",
-          "return_pct": 0.0663,
-          "contribution_pp": 0.0066
+          "return_pct": 0.0819,
+          "contribution_pp": 0.0082
         },
         {
           "ticker": "XBLC",
           "name": "Xtrackers II EUR Corporate Bond UCITS ETF 1C",
           "weight": 5.0,
           "price_field": "adjclose",
-          "return_pct": 0.4369,
-          "contribution_pp": 0.0218
+          "return_pct": 0.5354,
+          "contribution_pp": 0.0268
         },
         {
           "ticker": "SGLN",
           "name": "iShares Physical Gold ETC",
           "weight": 5.0,
           "price_field": "adjclose",
-          "return_pct": 2.6094,
-          "contribution_pp": 0.1305
+          "return_pct": 2.4712,
+          "contribution_pp": 0.1236
         }
       ]
     },
@@ -240,14 +240,14 @@
       "targets_as_of": "2026-11-18",
       "status": "ok",
       "start_date": "2020-01-02",
-      "end_date": "2026-12-10",
-      "sessions": 1766,
-      "total_return_pct": 100.2788,
-      "cagr_pct": 10.5293,
-      "annualized_volatility_pct": 15.3918,
+      "end_date": "2026-12-11",
+      "sessions": 1767,
+      "total_return_pct": 99.6339,
+      "cagr_pct": 10.4736,
+      "annualized_volatility_pct": 15.3881,
       "max_drawdown_pct": -33.5719,
-      "sharpe_rf0": 0.7218,
-      "final_index": 200.2788,
+      "sharpe_rf0": 0.7186,
+      "final_index": 199.6339,
       "cash_weight": 0,
       "components": [
         {
@@ -255,56 +255,56 @@
           "name": "iShares J.P. Morgan $ EM Bond UCITS ETF EUR (Dist)",
           "weight": 3.31,
           "price_field": "adjclose",
-          "return_pct": 8.9671,
-          "contribution_pp": 0.2968
+          "return_pct": 8.8997,
+          "contribution_pp": 0.2946
         },
         {
           "ticker": "HYLD",
           "name": "iShares Global High Yield Corp Bond UCITS ETF EUR (Dist)",
           "weight": 3.72,
           "price_field": "adjclose",
-          "return_pct": 26.592,
-          "contribution_pp": 0.9892
+          "return_pct": 26.3813,
+          "contribution_pp": 0.9814
         },
         {
           "ticker": "EROX",
           "name": "State Street SPDR MSCI Europe UCITS ETF",
           "weight": 18.32,
           "price_field": "adjclose",
-          "return_pct": 85.5166,
-          "contribution_pp": 15.6666
+          "return_pct": 84.0661,
+          "contribution_pp": 15.4009
         },
         {
           "ticker": "CSSPX",
           "name": "iShares Core S&P 500 UCITS ETF EUR (Acc)",
           "weight": 21.99,
           "price_field": "adjclose",
-          "return_pct": 148.3196,
-          "contribution_pp": 32.6155
+          "return_pct": 147.9964,
+          "contribution_pp": 32.5444
         },
         {
           "ticker": "SWDA",
           "name": "iShares Core MSCI World UCITS ETF EUR (Acc)",
           "weight": 31.14,
           "price_field": "adjclose",
-          "return_pct": 124.0169,
-          "contribution_pp": 38.6189
+          "return_pct": 123.3998,
+          "contribution_pp": 38.4267
         },
         {
           "ticker": "EIMI",
           "name": "iShares Core MSCI EM IMI UCITS ETF",
           "weight": 8.82,
           "price_field": "adjclose",
-          "return_pct": 60.0438,
-          "contribution_pp": 5.2959
+          "return_pct": 60.1531,
+          "contribution_pp": 5.3055
         },
         {
           "ticker": "SMCX",
           "name": "State Street SPDR MSCI Europe Small Cap UCITS ETF",
           "weight": 12.7,
           "price_field": "adjclose",
-          "return_pct": 53.5113,
-          "contribution_pp": 6.7959
+          "return_pct": 52.602,
+          "contribution_pp": 6.6805
         }
       ]
     }
@@ -317,7 +317,8 @@
       "2026-12-07",
       "2026-12-08",
       "2026-12-09",
-      "2026-12-10"
+      "2026-12-10",
+      "2026-12-11"
     ],
     "series": [
       {
@@ -330,18 +331,19 @@
           99.452259,
           99.042054,
           99.587997,
-          98.976661
+          98.976661,
+          98.617948
         ],
         "metrics": {
           "start_date": "2026-12-02",
-          "end_date": "2026-12-10",
-          "sessions": 7,
-          "total_return_pct": -1.0233,
-          "cagr_pct": -37.4764,
-          "annualized_volatility_pct": 8.7014,
-          "max_drawdown_pct": -1.4681,
-          "sharpe_rf0": -4.9244,
-          "final_index": 98.9767
+          "end_date": "2026-12-11",
+          "sessions": 8,
+          "total_return_pct": -1.3821,
+          "cagr_pct": -43.1523,
+          "annualized_volatility_pct": 8.0267,
+          "max_drawdown_pct": -1.8252,
+          "sharpe_rf0": -6.2012,
+          "final_index": 98.6179
         }
       },
       {
@@ -354,18 +356,19 @@
           97.991693,
           97.601281,
           98.205391,
-          97.583064
+          97.583064,
+          97.283151
         ],
         "metrics": {
           "start_date": "2026-12-02",
-          "end_date": "2026-12-10",
-          "sessions": 7,
-          "total_return_pct": -2.4169,
-          "cagr_pct": -67.2752,
-          "annualized_volatility_pct": 12.8342,
-          "max_drawdown_pct": -2.8742,
-          "sharpe_rf0": -7.9366,
-          "final_index": 97.5831
+          "end_date": "2026-12-11",
+          "sessions": 8,
+          "total_return_pct": -2.7168,
+          "cagr_pct": -67.3016,
+          "annualized_volatility_pct": 11.7304,
+          "max_drawdown_pct": -3.1727,
+          "sharpe_rf0": -8.3862,
+          "final_index": 97.2832
         }
       },
       {
@@ -378,18 +381,19 @@
           98.501172,
           98.430821,
           98.977176,
-          98.077114
+          98.077114,
+          97.807335
         ],
         "metrics": {
           "start_date": "2026-12-02",
-          "end_date": "2026-12-10",
-          "sessions": 7,
-          "total_return_pct": -1.9229,
-          "cagr_pct": -58.7891,
-          "annualized_volatility_pct": 12.0863,
-          "max_drawdown_pct": -2.437,
-          "sharpe_rf0": -6.6857,
-          "final_index": 98.0771
+          "end_date": "2026-12-11",
+          "sessions": 8,
+          "total_return_pct": -2.1927,
+          "cagr_pct": -59.3332,
+          "annualized_volatility_pct": 11.0366,
+          "max_drawdown_pct": -2.7054,
+          "sharpe_rf0": -7.1729,
+          "final_index": 97.8073
         }
       },
       {
@@ -402,18 +406,19 @@
           98.526236,
           98.37588,
           98.974976,
-          98.029148
+          98.029148,
+          97.698789
         ],
         "metrics": {
           "start_date": "2026-12-02",
-          "end_date": "2026-12-10",
-          "sessions": 7,
-          "total_return_pct": -1.9709,
-          "cagr_pct": -59.6993,
-          "annualized_volatility_pct": 11.3958,
-          "max_drawdown_pct": -2.3435,
-          "sharpe_rf0": -7.2765,
-          "final_index": 98.0291
+          "end_date": "2026-12-11",
+          "sessions": 8,
+          "total_return_pct": -2.3012,
+          "cagr_pct": -61.1251,
+          "annualized_volatility_pct": 10.403,
+          "max_drawdown_pct": -2.6726,
+          "sharpe_rf0": -7.9984,
+          "final_index": 97.6988
         }
       }
     ]
@@ -422,7 +427,7 @@
     "periods": [
       {
         "month": "2026-12",
-        "end_date": "2026-12-10",
+        "end_date": "2026-12-11",
         "partial_start": true,
         "partial_end": true
       }
@@ -432,28 +437,28 @@
         "id": "core-satellite",
         "name": "Core + satellite",
         "returns_pct": [
-          -1.0233
+          -1.3821
         ]
       },
       {
         "id": "etp-no-leverage",
         "name": "ETP senza leva",
         "returns_pct": [
-          -2.4169
+          -2.7168
         ]
       },
       {
         "id": "global-balanced-3",
         "name": "Globale bilanciato",
         "returns_pct": [
-          -1.9229
+          -2.1927
         ]
       },
       {
         "id": "advice",
         "name": "ADVICE",
         "returns_pct": [
-          -1.9709
+          -2.3012
         ]
       }
     ]
