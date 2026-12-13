@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T01:42:23+00:00",
-  "source_history_fetched_at": "2026-12-12T11:47:02+00:00",
+  "generated_at": "2026-12-13T09:31:33+00:00",
+  "source_history_fetched_at": "2026-12-13T09:31:30+00:00",
   "source_history_latest_date": "2026-12-11",
   "source": "Yahoo Finance chart history",
   "methodology": {
@@ -255,7 +255,7 @@
           "name": "iShares J.P. Morgan $ EM Bond UCITS ETF EUR (Dist)",
           "weight": 3.31,
           "price_field": "adjclose",
-          "return_pct": 8.8997,
+          "return_pct": 8.8996,
           "contribution_pp": 0.2946
         },
         {
