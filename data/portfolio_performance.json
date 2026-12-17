@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T19:44:31+00:00",
-  "source_history_fetched_at": "2026-12-16T09:44:37+00:00",
+  "generated_at": "2026-12-17T02:07:40+00:00",
+  "source_history_fetched_at": "2026-12-17T02:07:37+00:00",
   "source_history_latest_date": "2026-12-16",
   "source": "Yahoo Finance chart history",
   "methodology": {
@@ -23,14 +23,14 @@
       "targets_as_of": "2026-11-18",
       "status": "ok",
       "start_date": "2025-12-15",
-      "end_date": "2026-12-16",
-      "sessions": 254,
-      "total_return_pct": 13.2611,
-      "cagr_pct": 13.2322,
-      "annualized_volatility_pct": 10.7886,
+      "end_date": "2026-12-15",
+      "sessions": 253,
+      "total_return_pct": 13.707,
+      "cagr_pct": 13.717,
+      "annualized_volatility_pct": 10.8009,
       "max_drawdown_pct": -6.4247,
-      "sharpe_rf0": 1.2036,
-      "final_index": 113.2611,
+      "sharpe_rf0": 1.2433,
+      "final_index": 113.707,
       "cash_weight": 15.0,
       "components": [
         {
@@ -38,32 +38,32 @@
           "name": "iShares Core MSCI Europe",
           "weight": 25.0,
           "price_field": "adjclose",
-          "return_pct": 11.6378,
-          "contribution_pp": 2.9095
+          "return_pct": 12.1628,
+          "contribution_pp": 3.0407
         },
         {
           "ticker": "SPY4",
           "name": "SPDR S&P 400 US Mid Cap",
           "weight": 20.0,
           "price_field": "adjclose",
-          "return_pct": 14.4673,
-          "contribution_pp": 2.8935
+          "return_pct": 14.8531,
+          "contribution_pp": 2.9706
         },
         {
           "ticker": "IESZ",
           "name": "iShares MSCI Europe Mid-Cap Equal Weight",
           "weight": 15.0,
           "price_field": "adjclose",
-          "return_pct": 17.1639,
-          "contribution_pp": 2.5746
+          "return_pct": 17.681,
+          "contribution_pp": 2.6521
         },
         {
           "ticker": "IWVL",
           "name": "iShares Edge MSCI World Value",
           "weight": 10.0,
           "price_field": "adjclose",
-          "return_pct": 33.5833,
-          "contribution_pp": 3.3583
+          "return_pct": 33.7411,
+          "contribution_pp": 3.3741
         },
         {
           "ticker": "WWRD",
@@ -78,16 +78,16 @@
           "name": "WisdomTree Russell 2000",
           "weight": 5.0,
           "price_field": "adjclose",
-          "return_pct": 13.0569,
-          "contribution_pp": 0.6528
+          "return_pct": 15.3821,
+          "contribution_pp": 0.7691
         },
         {
           "ticker": "WS5X",
           "name": "WisdomTree Euro Stoxx 50",
           "weight": 5.0,
           "price_field": "adjclose",
-          "return_pct": 6.1624,
-          "contribution_pp": 0.3081
+          "return_pct": 6.7182,
+          "contribution_pp": 0.3359
         }
       ]
     },
@@ -98,14 +98,14 @@
       "targets_as_of": "2026-11-18",
       "status": "ok",
       "start_date": "2025-12-15",
-      "end_date": "2026-12-16",
-      "sessions": 254,
-      "total_return_pct": 11.2838,
-      "cagr_pct": 11.2594,
-      "annualized_volatility_pct": 13.6526,
+      "end_date": "2026-12-15",
+      "sessions": 253,
+      "total_return_pct": 11.4427,
+      "cagr_pct": 11.451,
+      "annualized_volatility_pct": 13.6785,
       "max_drawdown_pct": -8.512,
-      "sharpe_rf0": 0.8481,
-      "final_index": 111.2838,
+      "sharpe_rf0": 0.8603,
+      "final_index": 111.4427,
       "cash_weight": 0,
       "components": [
         {
@@ -121,32 +121,32 @@
           "name": "WisdomTree S&P 500",
           "weight": 25.0,
           "price_field": "adjclose",
-          "return_pct": 12.326,
-          "contribution_pp": 3.0815
+          "return_pct": 12.042,
+          "contribution_pp": 3.0105
         },
         {
           "ticker": "WNAS",
           "name": "WisdomTree Nasdaq-100",
           "weight": 15.0,
           "price_field": "adjclose",
-          "return_pct": 13.4778,
-          "contribution_pp": 2.0217
+          "return_pct": 12.9043,
+          "contribution_pp": 1.9356
         },
         {
           "ticker": "WS5X",
           "name": "WisdomTree Euro Stoxx 50",
           "weight": 15.0,
           "price_field": "adjclose",
-          "return_pct": 6.1624,
-          "contribution_pp": 0.9244
+          "return_pct": 6.7182,
+          "contribution_pp": 1.0077
         },
         {
           "ticker": "WRTY",
           "name": "WisdomTree Russell 2000",
           "weight": 10.0,
           "price_field": "adjclose",
-          "return_pct": 13.0569,
-          "contribution_pp": 1.3057
+          "return_pct": 15.3821,
+          "contribution_pp": 1.5382
         }
       ]
     },
@@ -157,14 +157,14 @@
       "targets_as_of": "2026-11-18",
       "status": "ok",
       "start_date": "2026-12-02",
-      "end_date": "2026-12-16",
-      "sessions": 11,
-      "total_return_pct": -3.6151,
-      "cagr_pct": -61.7345,
-      "annualized_volatility_pct": 10.4289,
+      "end_date": "2026-12-15",
+      "sessions": 10,
+      "total_return_pct": -3.6907,
+      "cagr_pct": -65.2355,
+      "annualized_volatility_pct": 10.7449,
       "max_drawdown_pct": -4.1956,
-      "sharpe_rf0": -8.8337,
-      "final_index": 96.3849,
+      "sharpe_rf0": -9.7312,
+      "final_index": 96.3093,
       "cash_weight": 0,
       "components": [
         {
@@ -172,64 +172,64 @@
           "name": "iShares Core S&P 500 UCITS ETF USD (Acc)",
           "weight": 28.0,
           "price_field": "adjclose",
-          "return_pct": -4.9946,
-          "contribution_pp": -1.3985
+          "return_pct": -5.2318,
+          "contribution_pp": -1.4649
         },
         {
           "ticker": "SMEA",
           "name": "iShares Core MSCI Europe UCITS ETF EUR (Acc)",
           "weight": 17.0,
           "price_field": "adjclose",
-          "return_pct": -3.7127,
-          "contribution_pp": -0.6312
+          "return_pct": -3.2836,
+          "contribution_pp": -0.5582
         },
         {
           "ticker": "SJPA",
           "name": "iShares Core MSCI Japan IMI UCITS ETF",
           "weight": 8.0,
           "price_field": "adjclose",
-          "return_pct": -4.663,
-          "contribution_pp": -0.373
+          "return_pct": -4.5117,
+          "contribution_pp": -0.3609
         },
         {
           "ticker": "XMME",
           "name": "Xtrackers MSCI Emerging Markets UCITS ETF 1C",
           "weight": 17.0,
           "price_field": "adjclose",
-          "return_pct": -4.8852,
-          "contribution_pp": -0.8305
+          "return_pct": -5.5958,
+          "contribution_pp": -0.9513
         },
         {
           "ticker": "IWQU",
           "name": "iShares Edge MSCI World Quality Factor UCITS ETF (Acc)",
           "weight": 10.0,
           "price_field": "adjclose",
-          "return_pct": -5.0123,
-          "contribution_pp": -0.5012
+          "return_pct": -5.0985,
+          "contribution_pp": -0.5099
         },
         {
           "ticker": "CEMK",
           "name": "iShares € Govt Bond 0-1yr UCITS ETF",
           "weight": 10.0,
           "price_field": "adjclose",
-          "return_pct": 0.1287,
-          "contribution_pp": 0.0129
+          "return_pct": 0.1209,
+          "contribution_pp": 0.0121
         },
         {
           "ticker": "XBLC",
           "name": "Xtrackers II EUR Corporate Bond UCITS ETF 1C",
           "weight": 5.0,
           "price_field": "adjclose",
-          "return_pct": 0.6092,
-          "contribution_pp": 0.0305
+          "return_pct": 0.5292,
+          "contribution_pp": 0.0265
         },
         {
           "ticker": "SGLN",
           "name": "iShares Physical Gold ETC",
           "weight": 5.0,
           "price_field": "adjclose",
-          "return_pct": 1.5196,
-          "contribution_pp": 0.076
+          "return_pct": 2.3177,
+          "contribution_pp": 0.1159
         }
       ]
     },
@@ -255,7 +255,7 @@
           "name": "iShares J.P. Morgan $ EM Bond UCITS ETF EUR (Dist)",
           "weight": 3.31,
           "price_field": "adjclose",
-          "return_pct": 8.9807,
+          "return_pct": 8.9806,
           "contribution_pp": 0.2973
         },
         {
@@ -263,7 +263,7 @@
           "name": "iShares Global High Yield Corp Bond UCITS ETF EUR (Dist)",
           "weight": 3.72,
           "price_field": "adjclose",
-          "return_pct": 26.5595,
+          "return_pct": 26.5596,
           "contribution_pp": 0.988
         },
         {
