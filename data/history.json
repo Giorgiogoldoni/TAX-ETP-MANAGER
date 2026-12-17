@@ -412371,5 +412371,250 @@
       "last_date": "2026-12-16"
     }
   },
-  "unresolved": []
+  "unresolved": [],
+  "latest_quotes": {
+    "3BAL": {
+      "symbol": "3BAL.MI",
+      "price": 56.65999985,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:55:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "3EML": {
+      "symbol": "3EML.MI",
+      "price": 94.66000366,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T15:03:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "BNK": {
+      "symbol": "BNK.MI",
+      "price": 63.70999908,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:12:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "CEMK": {
+      "symbol": "CEMK.DE",
+      "price": 5.1342001,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T14:29:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "COPA": {
+      "symbol": "COPA.MI",
+      "price": 43.09500122,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:53:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "CSSPX": {
+      "symbol": "CSSPX.MI",
+      "price": 720.9699707,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:54:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "DJLEV": {
+      "symbol": "DJLEV.MI",
+      "price": 77.5,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:17:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "EIMI": {
+      "symbol": "EIMI.MI",
+      "price": 44.64500046,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:51:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "EROX": {
+      "symbol": "EROX.MI",
+      "price": 406.6000061,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:36:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "HSTE": {
+      "symbol": "HSTE.MI",
+      "price": 4.67199993,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:51:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "HYLD": {
+      "symbol": "HYLD.MI",
+      "price": 77.18000031,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:45:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "IBZL": {
+      "symbol": "IBZL.MI",
+      "price": 22.39999962,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T10:53:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "IEMB": {
+      "symbol": "IEMB.MI",
+      "price": 80.68000031,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:53:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "IMEU": {
+      "symbol": "IMEU.AS",
+      "price": 39.56999969,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:56:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "IWMO": {
+      "symbol": "IWMO.MI",
+      "price": 92.81999969,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:51:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "IWQU": {
+      "symbol": "IWQU.MI",
+      "price": 78.90000153,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:55:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "IWVL": {
+      "symbol": "IWVL.MI",
+      "price": 69.30999756,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:56:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "LCCN": {
+      "symbol": "LCCN.MI",
+      "price": 16.83799934,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:00:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "LCFE": {
+      "symbol": "LCFE.MI",
+      "price": 2.58999991,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T15:26:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "LCOC": {
+      "symbol": "LCOC.MI",
+      "price": 15.39000034,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:51:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "SGLN": {
+      "symbol": "SGLN.MI",
+      "price": 66.61000061,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:54:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "SJPA": {
+      "symbol": "SJPA.MI",
+      "price": 71.33999634,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:42:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "SMCX": {
+      "symbol": "SMCX.MI",
+      "price": 393.20001221,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T15:45:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "SMEA": {
+      "symbol": "SMEA.MI",
+      "price": 103.86000061,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:51:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "SPY4": {
+      "symbol": "SPY4.PA",
+      "price": 102.54000092,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T15:57:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "SWDA": {
+      "symbol": "SWDA.MI",
+      "price": 127.41999817,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:55:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "WNAS": {
+      "symbol": "WNAS.MI",
+      "price": 37.04000092,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:41:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "WRTY": {
+      "symbol": "WRTY.MI",
+      "price": 35.22000122,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T14:05:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "WS5X": {
+      "symbol": "WS5X.MI",
+      "price": 44.43500137,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:48:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "WSPE": {
+      "symbol": "WSPE.MI",
+      "price": 26.375,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T15:44:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "WSPX": {
+      "symbol": "WSPX.MI",
+      "price": 40.70000076,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:47:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "WWRD": {
+      "symbol": "WWRD.MI",
+      "price": 25.14999962,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:55:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "XBLC": {
+      "symbol": "XBLC.MI",
+      "price": 163.11000061,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:56:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    },
+    "XMME": {
+      "symbol": "XMME.MI",
+      "price": 75.52799988,
+      "currency": "EUR",
+      "timestamp": "2026-12-17T16:52:00+01:00",
+      "source": "Yahoo Finance intraday (1m)"
+    }
+  },
+  "quotes_fetched_at": "2026-12-17T16:11:47+00:00",
+  "quotes_status": "partial",
+  "quotes_unresolved": [
+    "IESZ"
+  ]
 }
