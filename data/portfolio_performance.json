@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T17:20:29+00:00",
-  "source_history_fetched_at": "2026-12-22T03:10:55+00:00",
-  "source_history_latest_date": "2026-12-21",
+  "generated_at": "2026-12-23T02:02:30+00:00",
+  "source_history_fetched_at": "2026-12-23T02:02:26+00:00",
+  "source_history_latest_date": "2026-12-22",
   "source": "Yahoo Finance chart history",
   "methodology": {
     "portfolio_model": "buy_and_hold_initial_weights_no_rebalancing",
