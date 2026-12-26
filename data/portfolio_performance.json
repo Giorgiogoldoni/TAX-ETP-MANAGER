@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T16:57:27+00:00",
-  "source_history_fetched_at": "2026-12-25T02:18:05+00:00",
+  "generated_at": "2026-12-26T02:08:29+00:00",
+  "source_history_fetched_at": "2026-12-26T02:08:27+00:00",
   "source_history_latest_date": "2026-12-24",
   "source": "Yahoo Finance chart history",
   "methodology": {
@@ -38,7 +38,7 @@
           "name": "iShares Core MSCI Europe",
           "weight": 25.0,
           "price_field": "adjclose",
-          "return_pct": 16.0364,
+          "return_pct": 16.0363,
           "contribution_pp": 4.0091
         },
         {
@@ -255,7 +255,7 @@
           "name": "iShares J.P. Morgan $ EM Bond UCITS ETF EUR (Dist)",
           "weight": 3.31,
           "price_field": "adjclose",
-          "return_pct": 10.3207,
+          "return_pct": 10.3208,
           "contribution_pp": 0.3416
         },
         {
