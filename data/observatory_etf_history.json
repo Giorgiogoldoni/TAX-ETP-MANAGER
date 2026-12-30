@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "fetched_at": "2026-12-29T04:10:14+00:00",
+  "fetched_at": "2026-12-30T02:33:31+00:00",
   "start": "2024-01-01",
-  "latest_date": "2026-12-24",
+  "latest_date": "2026-12-28",
   "status": "ok",
   "instruments": {
     "V_USA": {
@@ -23458,15 +23458,15 @@
           "eurusd": 1.06746376
         },
         {
-          "date": "2026-12-28",
-          "close": 115.19750545,
-          "quote_close": 123.24279785,
+          "date": "2026-12-29",
+          "close": 115.40143137,
+          "quote_close": 123.19999695,
           "quote_currency": "USD",
-          "eurusd": 1.06983912
+          "eurusd": 1.06757772
         }
       ],
       "first_date": "2024-01-02",
-      "last_date": "2026-12-28",
+      "last_date": "2026-12-29",
       "fx_missing_rows": 0
     },
     "V_IG": {
@@ -37848,10 +37848,17 @@
           "quote_close": 10.67000008,
           "quote_currency": "USD",
           "eurusd": 1.06746376
+        },
+        {
+          "date": "2026-12-29",
+          "close": 9.85970373,
+          "quote_close": 10.52600002,
+          "quote_currency": "USD",
+          "eurusd": 1.06757772
         }
       ],
       "first_date": "2024-01-02",
-      "last_date": "2026-12-24",
+      "last_date": "2026-12-29",
       "fx_missing_rows": 0
     },
     "V_WORLD": {
